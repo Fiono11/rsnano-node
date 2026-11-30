@@ -21,7 +21,7 @@ Figure~\ref{fig:pipeline} shows one epoch transition. Three committees are invol
 RAI's rules keep three invariants. \emph{I1 (closure):} every block an epoch may still finalize is held by the checkpoint that closes it, and no block finalized during the overlap contradicts that checkpoint. \emph{I2 (exposure):} every vote that can count toward a certificate reaches the next close, in a frozen report or as evidence its signer holds and reports. \emph{I3 (decision):} once a checkpoint keeps a block at a position, correct validators vote only for that block there. I1 is safety across the boundary (Theorem~\ref{thm:closure}, Lemma~\ref{lem:verdict}); I2 is what lets any $N-f$ reports check I1 (Lemmas~4 and~5); I3 is termination (Theorem~\ref{thm:live}). Table~\ref{tab:rules} lists each rule with the invariant it serves and what model checking finds without it.
 
 \begin{table}[t]
-\caption{Each rule, the invariant it serves, and the TLA\textsuperscript{+} counterexample without it (length in steps). With all rules, every exhaustive run passes (0.04 to 121\,M distinct states), and the recipe passes every run to 17 steps (Section~\ref{sec:mc}).}
+\caption{Each rule, the invariant it serves, and the TLA\textsuperscript{+} counterexample without it (length in steps). With all rules, every exhaustive run passes (0.04 to 121\,M distinct states), and the recipe passes every run to 18 steps (Section~\ref{sec:mc}).}
 \label{tab:rules}
 \centering
 \footnotesize

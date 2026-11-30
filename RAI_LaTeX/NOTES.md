@@ -223,3 +223,15 @@ The CFP says color is encouraged but "the paper should be easily readable if pri
 - E3 BFS of RaiRecoverMany with the fallback: main text Section IX now says 18 steps, three more than the bottom-up order needs (the extended version already had depth 18).
 - `Many3_routeAfb_any_down_safe`: no violation in 8,887 random runs (2 h, eight workers), up from 197.
 - Pitfalls: RaiHandoff runs need `-deadlock` (the model has no terminal stuttering step); RaiResolve runs keep deadlock checking. A probe's state count at its first violation varies between multi-worker runs, so it cannot serve as a regression check; `Handoff_same_rule` (exhaustive) does.
+
+## Fourth pre-submission review (Nov 30 2026)
+
+Score 4 (weak accept), triaged against 2bc39d42e. No protocol bug: the spec gaps it lists (W3) are omissions of the main text; the extended version and the prototype already have them (Algorithm 2 releases old locks at line 6, before Rules 1-2; formal-account.tex states the "unless final at the validator" exception, which the prototype's `at_closed_lock` implements; formal-transitions.tex gives the send closure of promotion). Changes, body still ends on page 11 with about one line to spare, floats unmoved:
+- Abstract: "6.7 to 38 times" -> "9 to 18 times" (six regions; 6.7-38 is the seven-region committee change, still in the conclusion with "six and seven regions"). 150 words by wc.
+- Table I caption and conclusion: 17 -> 18 steps, matching Section IX.
+- Section VI: old locks released first and block eligibility defined before the recipe; "unless the rival there is already final at it" in checkpoints decide; send of a promoted receive final by Step 1; "epoch $e$" in R3; paragraph break before "Eligibility, agreement, and installation".
+- Section VII: why the same-parent check suffices (the two-epoch bound starts once the parent is final; R10 only withholds votes).
+- Section IV: key exposure lasts only while a lock of that origin is unresolved; stake caveat (bounded faulty stake per epoch, weighted reports, agreement, reconstruction).
+- Section X: paragraph break before Setup; N=12 cause (vote-request flood saturates the elections lock; pause opens no election during a close and is offered less).
+- Cuts: intro's textbook-remedy sentences (Section II has them), intro "with a note of what may still happen to it", Prototype's sync sentence (Restarts covers synced signing), half of Step 3's explanation (Theorem 1's sketch repeats it), gate paragraph's last sentence shortened, conclusion "overlap payments wait only if too few members stay".
+- Not done (fleet): rerun with the three post-run rules, epoch-length sweep, latency at other regions or send-to-receive, open-loop client, multi-position forks, repeated rotations, more reps. Not done (no room): N=12 table in the main text, sequential theorem numbering, remark on the keep pass re-locking B' after its older lock is released.
