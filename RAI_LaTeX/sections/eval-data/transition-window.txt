@@ -1,0 +1,39 @@
+# window: first validator leaving the epoch to the last seeing its checkpoint decided
+# cell arm runs windows length_s rate(med,min,max) zero_s p50_ms p95_ms p99_ms (med,min,max)
+fork10-grace pause 3 8 2.9 353,218,378 12 2128,2124,2292 3762,3507,3763 3946,3756,3964
+fork10-grace rai 3 6 2.6 1747,1702,1755 0 409,404,409 596,573,725 710,696,917
+fork10-grace-byznode pause 3 9 4.9 236,169,303 31 3036,2301,4377 6180,6037,6269 6479,6352,7047
+fork10-grace-byznode rai 3 6 4.6 1734,1722,1739 0 417,413,418 818,761,1082 1113,966,1412
+fork10-grace-reconf pause 3 9 2.9 283,204,359 11 2196,1979,2676 3634,3306,4553 3896,3550,4808
+fork10-grace-reconf rai 3 6 2.4 1755,1715,1786 0 463,441,476 745,726,807 866,804,905
+fork10-grace-reconf-byznode pause 3 9 5.1 184,98,489 31 4151,3692,5555 6257,6025,8007 6610,6352,9259
+fork10-grace-reconf-byznode rai 3 6 3.3 1761,1722,1816 0 494,490,496 867,774,961 995,983,1124
+fork5-grace pause 3 8 2.7 197,143,257 11 2130,1817,2885 3837,3221,4416 4076,3468,4840
+fork5-grace rai 3 6 2.6 1895,1879,1909 0 407,405,411 586,528,1282 653,637,1525
+fork5-grace-byznode pause 3 9 5.5 227,167,349 35 4645,4101,5623 6411,6230,7983 7233,6595,8935
+fork5-grace-byznode rai 3 6 4.0 1909,1889,1913 0 403,399,410 529,491,589 723,574,824
+fork5-grace-reconf pause 3 9 2.8 343,294,368 11 2176,2157,2261 3698,3463,3988 3967,3710,4289
+fork5-grace-reconf rai 3 6 2.4 1887,1842,1900 0 460,459,468 710,672,773 826,797,933
+fork5-grace-reconf-byznode pause 3 8 4.1 585,398,648 22 2222,2183,2495 4333,4001,4525 4627,4323,4806
+fork5-grace-reconf-byznode rai 3 6 3.8 1931,1904,1959 0 486,442,504 604,568,818 934,709,978
+nofork pause 3 7 2.9 183,178,235 9 1986,1955,2104 3490,3366,3618 3811,3598,3908
+nofork rai 3 6 2.4 1984,1976,2010 0 402,401,405 504,479,533 573,524,667
+nofork-byznode pause 3 8 3.5 210,165,311 19 2662,2004,3747 5149,3491,6271 5469,3838,6623
+nofork-byznode rai 3 6 2.7 1995,1985,2038 0 409,401,449 492,473,552 598,532,624
+nofork-reconf pause 3 9 3.0 338,286,425 12 2106,1950,2241 3289,3279,3559 3606,3566,3831
+nofork-reconf rai 3 6 2.4 1982,1963,2014 0 430,429,444 592,569,592 701,629,742
+nofork-reconf-byznode pause 3 9 3.1 292,160,437 16 2238,1907,3362 3542,2991,7046 3754,3234,7280
+nofork-reconf-byznode rai 3 6 2.6 1965,1946,1983 0 436,429,450 557,556,579 614,609,715
+# ratios over cell medians: rate RAI/pause, p50 and p95 pause/RAI
+fork10-grace rate 5.0 p50 5.2 p95 6.3
+fork10-grace-byznode rate 7.4 p50 7.3 p95 7.6
+fork10-grace-reconf rate 6.2 p50 4.7 p95 4.9
+fork10-grace-reconf-byznode rate 9.6 p50 8.4 p95 7.2
+fork5-grace rate 9.6 p50 5.2 p95 6.5
+fork5-grace-byznode rate 8.4 p50 11.5 p95 12.1
+fork5-grace-reconf rate 5.5 p50 4.7 p95 5.2
+fork5-grace-reconf-byznode rate 3.3 p50 4.6 p95 7.2
+nofork rate 10.8 p50 4.9 p95 6.9
+nofork-byznode rate 9.5 p50 6.5 p95 10.5
+nofork-reconf rate 5.9 p50 4.9 p95 5.6
+nofork-reconf-byznode rate 6.7 p50 5.1 p95 6.4
