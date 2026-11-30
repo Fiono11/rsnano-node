@@ -23,6 +23,7 @@ records=(
   rai-ownlane-rotation-byz-2026-11-02
   rai-rule2-rotation-2026-10-29
   gcp-restart-wan-fix-2026-11-23
+  gcp-n12-backpressure-ab-2026-11-27
 )
 
 cp RAI_LaTeX/main.pdf "$out/paper/RAI.pdf"

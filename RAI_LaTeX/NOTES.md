@@ -244,3 +244,13 @@ Score 4 (weak accept), triaged against 2bc39d42e. No protocol bug: the spec gaps
 - Cuts that paid for the table: Nano's per-node cementing counts in "RAI resolves forks", the 12,900 overlap-eligible blocks, Nano's committee-change numbers (now "behaves as in its cells without the change"), the one-host synced-signing cost, "RAI's normal path needs four votes and Nano's five", "on their data", shorter slowest-close sentence and table caption. Body ends at the bottom of page 11; earlier floats unmoved.
 
 - Extended version: "MacBook Air" (an identity-list term) replaced by "laptop" in three places (supplement.tex x2, old-eval.tex). It was in the PDF hosted on Nov 30: the bundle script greps PDF bytes, and compressed streams hide text, so scan PDFs with pypdf text extraction too.
+
+## Which runs have which post-matrix rule (Nov 30 2026)
+
+Checked from the record builds (git ancestry of each build against d440f109e report rule, 42ccd03cf keep-pass fallback, ca5061ed6 newcomer rule):
+- six-validator matrix (Figs. 5-8, matrix2/3/4) and equal-quorum runs: none of the three;
+- twelve-validator matrix (baba6248c, e4601219e) and restarts across regions (cd3e3260b): report rule only;
+- backpressure A/B of Nov 27 (base 5d5709827, fix 15c7f4693; fork5-grace-reconf at twelve seats, 4 runs): report rule + fallback, all settled, 1,811-1,912 blocks/s, p95 0.9-2.7 s, slowest closes 4-8 s; the matrix-build control arm (2 runs) had neither;
+- newcomer rule: in no run (committed 23:18 Nov 27, after the A/B).
+
+Paper: Section X's Prototype paragraph now says this instead of "three rules were added after the runs" (same length; the one-host sentence lost "confirmed at the same rate"). Extended version: Departure 2 names the runs with the report rule, the settled-votes appendix names the exception, and the twelve-validator appendix has "A later build" with the four runs and the same-evening control. Records copied from rai_backpressure d1cdbad28 (commit e866536f6, which carries only the records) and added to make_anon_bundle.sh. No new runs.
