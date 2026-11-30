@@ -48,6 +48,8 @@ rm -rf "$out/doc"
 grep -rIliE 'fiono|ruimorais' "$out" | while IFS= read -r f; do
   perl -pi -e 's/fiono[0-9]*\+?/anon/gi; s/ruimorais/anon/gi' "$f"
 done
+# grep cannot see inside gzip files: redact the compressed records too.
+python3 "$root/RAI_LaTeX/tools/anon_deep_check.py" redact "$out"
 
 cat > "$out/README.md" <<'EOF'
 # RAI: extended version (anonymized for review)
@@ -77,6 +79,8 @@ if [ -n "${IDENTITY_TERMS:-}" ] && [ -f "$IDENTITY_TERMS" ]; then
     hits=$(grep -rail -- "$term" "$out" || true)
     [ -n "$hits" ] && { echo "term '$term' found in:" >&2; echo "$hits" | head -20 >&2; status=1; }
   done < "$IDENTITY_TERMS"
+  # grep sees neither decompressed records nor PDF text (needs pypdf).
+  "${PYTHON:-python3}" "$root/RAI_LaTeX/tools/anon_deep_check.py" scan "$out" "$IDENTITY_TERMS" || status=1
 else
   echo "warning: IDENTITY_TERMS not set; only local paths were checked" >&2
 fi
