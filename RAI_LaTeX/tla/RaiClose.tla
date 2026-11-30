@@ -73,8 +73,13 @@ FC(e, b)  == FNc(e, b) + 1 >= Q
 Cert(e, b) == FF(e, b) \/ FC(e, b)
 
 \* A recovery lock record [b, o] protects possible epoch-o finality of b.
-\* It is discharged by a conflicting NC of that same epoch o.
-Dischargeable(l) == NC(l.o, Other(l.b))
+\* It is discharged by a conflicting NC of that same epoch o.  A
+\* configuration with CONSTANT ORIGIN <- AnyOrigin lets a conflicting NC of
+\* any epoch discharge it (no origin stamps).
+ORIGIN    == TRUE
+AnyOrigin == FALSE
+Dischargeable(l) == IF ORIGIN THEN NC(l.o, Other(l.b))
+                    ELSE \E e \in Epochs : NC(e, Other(l.b))
 
 Init ==
   /\ fv     = [e \in Epochs |-> [v \in C |-> "-"]]

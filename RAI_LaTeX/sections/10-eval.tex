@@ -28,27 +28,27 @@ With 10\% forks and a Byzantine validator pause had 6 to 10 seconds without a si
 A seventh validator in Toronto starts outside the committee with a small balance, and Montr\'eal moves its whole balance to an account delegating to it during epoch~1, so the committee derived from that epoch, the one epoch~3 runs, has Toronto in Montr\'eal's seat. Without a Byzantine validator RAI's median is 371 to 378\,ms and its 95th percentile 530 to 553\,ms, at 1{,}754 to 1{,}954 blocks/s, close to the cells without the change; its slowest closes take 2.4 to 3.4\,s, and it finalizes every open block within 18\,s of the end of the load. With a Byzantine validator that keeps its seat, the median is 380 to 382\,ms and the 95th percentile 523 to 653\,ms (768\,ms in one run) at 1{,}751 to 1{,}954 blocks/s, and every block becomes final within 18\,s. With forks, a Byzantine validator, and the change, the slowest close of a run takes 4.4 to 7.1\,s. Pause's median is 0.4 to 0.9\,s and its 95th percentile 3.2 to 5.9\,s, 5.9 to 9.1 times RAI's. Nano, without a committee, behaves as in its cells without the change.
 
 \begin{table}[t]
-\caption{Twelve validators ($f=p=2$) with forks, RAI/pause: rate (blocks/s) and 95th percentile (s), medians of three runs~\cite{extended}.}
+\caption{Twelve validators ($f=p=2$) with forks, RAI/pause/Nano: rate (blocks/s) and 95th percentile (s), medians of three runs (two for RAI's p95 with 5\% forks and the change)~\cite{extended}.}
 \label{tab:twelve-main}
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{2pt}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
  & \multicolumn{2}{c}{5\% forks} & \multicolumn{2}{c}{10\% forks}\\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
  & Rate & p95 & Rate & p95\\
 \midrule
-Fixed committee & 1823/1175 & 0.9/16.4 & 871/1151 & 8.8/13.0\\
-Byzantine & 1612/1152 & 2.0/12.7 & 178/671 & 80.1/33.7\\
-Committee change & 1031/1007 & 42.7/16.7 & 227/844 & 32.2/23.3\\
-Change, Byz. & 1009/700 & 4.9/12.2 & 366/503 & 54.7/50.7\\
+Fixed & 1823/1175/1760 & 0.9/16.4/0.58 & 871/1151/741 & 8.8/13.0/1.03\\
+Byzantine & 1612/1152/1765 & 2.0/12.7/0.65 & 178/671/639 & 80.1/33.7/1.08\\
+Change & 1031/1007/1763 & 42.7/16.7/0.71 & 227/844/972 & 32.2/23.3/2.32\\
+Change, Byz. & 1009/700/1772 & 4.9/12.2/0.68 & 366/503/1109 & 54.7/50.7/2.05\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \para{Twelve validators.}
-With twelve members ($f=p=2$, two VMs per region) all 108 runs passed~\cite{extended}. Without forks RAI's median is 417 to 444\,ms against Nano's 516 to 518, but its 95th percentile, 701 to 766\,ms, exceeds Nano's 573 to 582. With forks (Table~\ref{tab:twelve-main}) RAI leads pause at 5\%, except in latency with the change, and trails it in every 10\% cell: the open epoch's elections flood validators with vote requests, which saturate the elections lock (not the CPU), so they report late, and a close needs ten reports; pause opens no election during a close and is offered less. RAI's slowest closes then take 25 to 103\,s, and 93 to 157\,s after a committee change.
+With twelve members ($f=p=2$, two VMs per region) all 108 runs passed~\cite{extended}. Without forks RAI's median is 417 to 444\,ms against Nano's 516 to 518, but its 95th percentile, 701 to 766\,ms (2.7\,s after a change), exceeds Nano's 573 to 620, as it does in every cell with forks. With forks (Table~\ref{tab:twelve-main}) RAI leads pause at 5\%, except in latency with the change, and trails it in rate in every 10\% cell: the open epoch's elections flood validators with vote requests, which saturate the elections lock (not the CPU), so they report late, and a close needs ten reports; pause opens no election during a close and is offered less. RAI's slowest closes then take 25 to 103\,s, and 93 to 157\,s after a committee change.
 
 \para{Restarts and handoff.}
 A second harness kills validators mid-load or as a close starts, restarts them, and audits every logged signature. Across the six regions all 12 runs settled with no conflicting signature from a correct validator: a validator restarted mid-load caught up within 18\,s, and a departing member down 30\,s from its last close left every checkpoint decided identically, also with a Byzantine member~\cite{extended}.

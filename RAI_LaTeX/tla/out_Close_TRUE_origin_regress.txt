@@ -1,0 +1,36 @@
+TLC2 Version 2.20 of Day Month 20?? (rev: 2cf8424)
+Running breadth-first search Model-Checking with fp 27 and seed 6368489105549422817 with 4 workers on 8 cores with 2731MB heap and 64MB offheap memory [pid: 64007] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 17.0.7 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file <path>
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-6446484591776396418/Naturals.tla (jar:file:/tmp/tlc-tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-6446484591776396418/FiniteSets.tla (jar:file:/tmp/tlc-tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-6446484591776396418/TLC.tla (jar:file:/tmp/tlc-tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-6446484591776396418/_TLCTrace.tla (jar:file:/tmp/tlc-tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-6446484591776396418/Sequences.tla (jar:file:/tmp/tlc-tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-6446484591776396418/TLCExt.tla (jar:file:/tmp/tlc-tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-6446484591776396418/Integers.tla (jar:file:/tmp/tlc-tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module RaiClose
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module RaiClose
+Starting... (2026-11-30 23:13:32)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-30 23:13:32.
+Progress(15) at 2026-11-30 23:13:35: 96 220 states generated (96 220 s/min), 14 627 distinct states found (14 627 ds/min), 5 862 states left on queue.
+Progress(22) at 2026-11-30 23:14:35: 2 427 298 states generated (2 331 078 s/min), 274 978 distinct states found (260 351 ds/min), 63 312 states left on queue.
+Progress(25) at 2026-11-30 23:15:35: 4 557 992 states generated (2 130 694 s/min), 429 005 distinct states found (154 027 ds/min), 56 584 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 2.0E-7
+  based on the actual fingerprints:  val = 1.4E-8
+6376214 states generated, 651632 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 35.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
+Finished in 02min 49s at (2026-11-30 23:16:21)

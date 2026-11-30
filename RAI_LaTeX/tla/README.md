@@ -43,9 +43,16 @@ Termination rules in RaiHandoff (Nov 29-30 2026). `TERM <- TermOn` adds *checkpo
 | `Handoff_{same,disjoint,overlap1,overlap4,overlap3}_term_norule` (BFS with deadlock checking on, unlike `run.sh`; none reached a deadlock) | no violation to depth 27/24/22/23/21; 123.1/27.4/49.8/111.8/121.3 M distinct states (stopped at 2 h, 3 h) | 8 workers |
 | `Handoff_same_term_nowit` (TERM, early final votes need no witness) | `ClosureThm1b` violated after 1,308 runs | 6 s |
 | `Handoff_{same,overlap3,overlap4}_term_nofast` (TERM, early votes count on the fast path) | no violation in 863,859 / 846,856 / 880,424 runs | 30 min each, 2 workers |
+| `Handoff_same_term_maxkeep_nofast` (TERM and the keep pass `MAXKEEP = TRUE`, early votes count on the fast path) | `ClosureThm1b` violated after 4,772 runs (33 states) | 12 s, 4 workers |
+| `Handoff_same_term_maxkeep` (TERM, keep pass, both halves of the early-vote rule) | no violation in 600,000 runs | 16 min, 4 workers |
+| `Handoff_overlap3_term_maxkeep_nofast` | no violation in 90,513 runs | 4 min, 2 workers |
 | `Handoff_ProbeTermEarly` (TERM on) | probe `ProbeTermEarlyFF` violated: an epoch-2 fast certificate on early votes is reachable | 4 s |
 
 The shortest violating run (same committee): validators that saw only X first-vote X early (one re-voting its epoch-1 side, two late-notarizing), final-vote it on the epoch-2 NC without the epoch-1 witness, X gets an eligible FC with the Byzantine signature, S1 keeps Y under a record, no selected correct report binds the witness, and S2 keeps Y only.
+
+Keep pass (Nov 30 2026, after a reviewer's hand trace). Every `*_term_*` config above runs with `MAXKEEP = FALSE`, so a record needs r = 3 supporters, which leaves too few correct members for five early votes on one committee; that is why `*_term_nofast` found nothing. With the keep pass on, the early votes of the members that saw only Y form the fast certificate: S1 keeps X on the Byzantine report alone, c1, c2, c4, c5 first-vote Y early with late notarizations (so `XW1(Y)`), Y has an epoch-2 fast certificate on early votes plus the Byzantine one, and S2 selects four reports without a witness-holding final voter and keeps X's record. Simulation: `-deadlock -simulate num=N -depth 60`, TLC 2.20.
+
+Origin check in RaiClose (Nov 30 2026). `CONSTANT ORIGIN <- AnyOrigin` lets a conflicting NC of any epoch discharge a record. `Close_TRUE_anyOrigin` and `Close_TRUE_maxkeep_anyOrigin`: `ClosureThm1` violated after 17 and 18 steps (BFS, 25 s and 30 s). `Close_TRUE_anyOrigin_conflict` (`NoConflict` only): violated after 21 steps (BFS, 282,284 distinct states, 1.2 min): S1 keeps nothing, Y is fast-final in epoch 2 and S2 records it with origin 2, the epoch-1 NC of X discharges that record, and X is final in epoch 3. `Close_TRUE` with the switch at its default: no error, 651,632 distinct states, as recorded.
 
 `Handoff_overlap1_rule` and `Handoff_overlap4_rule` (one and four shared members) were still running when this archive was made.
 
