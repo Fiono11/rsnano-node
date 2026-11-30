@@ -1,0 +1,153 @@
+TLC2 Version 2.20 of Day Month 20?? (rev: 2cf8424)
+Running breadth-first search Model-Checking with fp 124 and seed 7876992465120157870 with 8 workers on 8 cores with 9102MB heap and 64MB offheap memory [pid: 4485] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 17.0.7 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/ruimorais/rsnano-node/.claude/worktrees/rai-dsn-anon/RAI_LaTeX/tla/RaiHandoff.tla
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-2397357452344575114/Naturals.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-2397357452344575114/FiniteSets.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-2397357452344575114/TLC.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-2397357452344575114/_TLCTrace.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-2397357452344575114/Sequences.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-2397357452344575114/TLCExt.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-2397357452344575114/Integers.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module RaiHandoff
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module RaiHandoff
+Starting... (2026-11-29 22:03:35)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-29 22:03:35.
+Progress(14) at 2026-11-29 22:03:38: 250 534 states generated (250 534 s/min), 41 762 distinct states found (41 762 ds/min), 19 582 states left on queue.
+Progress(19) at 2026-11-29 22:04:38: 9 187 775 states generated (8 937 241 s/min), 1 524 812 distinct states found (1 483 050 ds/min), 760 760 states left on queue.
+Progress(20) at 2026-11-29 22:05:38: 18 322 384 states generated (9 134 609 s/min), 2 984 344 distinct states found (1 459 532 ds/min), 1 429 478 states left on queue.
+Progress(21) at 2026-11-29 22:06:38: 27 461 620 states generated (9 139 236 s/min), 4 452 894 distinct states found (1 468 550 ds/min), 2 087 928 states left on queue.
+Progress(21) at 2026-11-29 22:07:38: 36 707 781 states generated (9 246 161 s/min), 5 865 427 distinct states found (1 412 533 ds/min), 2 655 505 states left on queue.
+Progress(22) at 2026-11-29 22:08:38: 45 816 316 states generated (9 108 535 s/min), 7 316 861 distinct states found (1 451 434 ds/min), 3 276 788 states left on queue.
+Progress(22) at 2026-11-29 22:09:38: 54 992 005 states generated (9 175 689 s/min), 8 775 755 distinct states found (1 458 894 ds/min), 3 887 007 states left on queue.
+Progress(22) at 2026-11-29 22:10:38: 64 291 300 states generated (9 299 295 s/min), 10 127 820 distinct states found (1 352 065 ds/min), 4 362 014 states left on queue.
+Progress(22) at 2026-11-29 22:11:38: 73 542 550 states generated (9 251 250 s/min), 11 546 608 distinct states found (1 418 788 ds/min), 4 897 094 states left on queue.
+Progress(23) at 2026-11-29 22:12:38: 82 623 408 states generated (9 080 858 s/min), 13 043 597 distinct states found (1 496 989 ds/min), 5 563 200 states left on queue.
+Progress(23) at 2026-11-29 22:13:38: 91 795 393 states generated (9 171 985 s/min), 14 490 111 distinct states found (1 446 514 ds/min), 6 134 870 states left on queue.
+Progress(23) at 2026-11-29 22:14:38: 101 040 665 states generated (9 245 272 s/min), 15 799 777 distinct states found (1 309 666 ds/min), 6 550 569 states left on queue.
+Progress(23) at 2026-11-29 22:15:38: 110 281 839 states generated (9 241 174 s/min), 17 188 309 distinct states found (1 388 532 ds/min), 7 025 629 states left on queue.
+Progress(23) at 2026-11-29 22:16:38: 119 424 945 states generated (9 143 106 s/min), 18 577 492 distinct states found (1 389 183 ds/min), 7 492 408 states left on queue.
+Progress(24) at 2026-11-29 22:17:38: 128 678 285 states generated (9 253 340 s/min), 19 926 227 distinct states found (1 348 735 ds/min), 7 990 635 states left on queue.
+Progress(24) at 2026-11-29 22:18:38: 137 729 463 states generated (9 051 178 s/min), 21 463 739 distinct states found (1 537 512 ds/min), 8 653 246 states left on queue.
+Progress(24) at 2026-11-29 22:19:38: 146 928 444 states generated (9 198 981 s/min), 22 847 408 distinct states found (1 383 669 ds/min), 9 159 235 states left on queue.
+Progress(24) at 2026-11-29 22:20:38: 156 111 469 states generated (9 183 025 s/min), 24 254 871 distinct states found (1 407 463 ds/min), 9 676 871 states left on queue.
+Progress(24) at 2026-11-29 22:21:38: 165 342 948 states generated (9 231 479 s/min), 25 515 073 distinct states found (1 260 202 ds/min), 9 995 412 states left on queue.
+Progress(24) at 2026-11-29 22:22:38: 174 603 864 states generated (9 260 916 s/min), 26 899 938 distinct states found (1 384 865 ds/min), 10 455 502 states left on queue.
+Progress(24) at 2026-11-29 22:23:38: 183 729 105 states generated (9 125 241 s/min), 28 291 101 distinct states found (1 391 163 ds/min), 10 906 140 states left on queue.
+Progress(24) at 2026-11-29 22:24:38: 192 834 521 states generated (9 105 416 s/min), 29 629 592 distinct states found (1 338 491 ds/min), 11 297 085 states left on queue.
+Progress(24) at 2026-11-29 22:25:38: 202 084 191 states generated (9 249 670 s/min), 30 956 938 distinct states found (1 327 346 ds/min), 11 726 213 states left on queue.
+Progress(25) at 2026-11-29 22:26:38: 211 248 355 states generated (9 164 164 s/min), 32 307 434 distinct states found (1 350 496 ds/min), 12 221 122 states left on queue.
+Progress(25) at 2026-11-29 22:27:38: 220 394 232 states generated (9 145 877 s/min), 33 811 402 distinct states found (1 503 968 ds/min), 12 840 823 states left on queue.
+Progress(25) at 2026-11-29 22:28:38: 229 500 797 states generated (9 106 565 s/min), 35 229 283 distinct states found (1 417 881 ds/min), 13 369 442 states left on queue.
+Progress(25) at 2026-11-29 22:29:38: 238 696 618 states generated (9 195 821 s/min), 36 571 394 distinct states found (1 342 111 ds/min), 13 779 172 states left on queue.
+Progress(25) at 2026-11-29 22:30:38: 247 752 515 states generated (9 055 897 s/min), 37 965 504 distinct states found (1 394 110 ds/min), 14 239 820 states left on queue.
+Progress(25) at 2026-11-29 22:31:38: 256 895 601 states generated (9 143 086 s/min), 39 171 750 distinct states found (1 206 246 ds/min), 14 535 793 states left on queue.
+Progress(25) at 2026-11-29 22:32:38: 266 047 687 states generated (9 152 086 s/min), 40 427 948 distinct states found (1 256 198 ds/min), 14 819 768 states left on queue.
+Checkpointing of run /Users/ruimorais/.claude/jobs/ac623ae1/tmp/tlc-Handoff_same_term_norule/26-11-29-22-03-34.918
+Checkpointing completed at (2026-11-29 22:33:38)
+Progress(25) at 2026-11-29 22:33:38: 275 258 175 states generated (9 210 488 s/min), 41 773 546 distinct states found (1 345 598 ds/min), 15 250 576 states left on queue.
+Progress(25) at 2026-11-29 22:34:38: 284 366 480 states generated (9 108 305 s/min), 43 121 727 distinct states found (1 348 181 ds/min), 15 624 443 states left on queue.
+Progress(25) at 2026-11-29 22:35:38: 293 392 011 states generated (9 025 531 s/min), 44 476 814 distinct states found (1 355 087 ds/min), 16 010 083 states left on queue.
+Progress(25) at 2026-11-29 22:36:38: 302 459 774 states generated (9 067 763 s/min), 45 778 649 distinct states found (1 301 835 ds/min), 16 334 207 states left on queue.
+Progress(25) at 2026-11-29 22:37:38: 311 552 624 states generated (9 092 850 s/min), 47 054 410 distinct states found (1 275 761 ds/min), 16 665 362 states left on queue.
+Progress(25) at 2026-11-29 22:38:38: 320 717 052 states generated (9 164 428 s/min), 48 361 851 distinct states found (1 307 441 ds/min), 17 097 189 states left on queue.
+Progress(26) at 2026-11-29 22:39:38: 329 899 935 states generated (9 182 883 s/min), 49 669 671 distinct states found (1 307 820 ds/min), 17 521 649 states left on queue.
+Progress(26) at 2026-11-29 22:40:38: 339 025 944 states generated (9 126 009 s/min), 51 173 119 distinct states found (1 503 448 ds/min), 18 120 687 states left on queue.
+Progress(26) at 2026-11-29 22:41:38: 348 069 081 states generated (9 043 137 s/min), 52 512 728 distinct states found (1 339 609 ds/min), 18 572 108 states left on queue.
+Progress(26) at 2026-11-29 22:42:38: 357 009 467 states generated (8 940 386 s/min), 53 900 197 distinct states found (1 387 469 ds/min), 19 046 396 states left on queue.
+Progress(26) at 2026-11-29 22:43:38: 365 802 280 states generated (8 792 813 s/min), 55 083 183 distinct states found (1 182 986 ds/min), 19 372 528 states left on queue.
+Progress(26) at 2026-11-29 22:44:38: 374 299 003 states generated (8 496 723 s/min), 56 302 749 distinct states found (1 219 566 ds/min), 19 693 690 states left on queue.
+Progress(26) at 2026-11-29 22:45:38: 383 033 504 states generated (8 734 501 s/min), 57 621 444 distinct states found (1 318 695 ds/min), 20 069 664 states left on queue.
+Progress(26) at 2026-11-29 22:46:38: 390 349 735 states generated (7 316 231 s/min), 58 576 732 distinct states found (955 288 ds/min), 20 280 028 states left on queue.
+Progress(26) at 2026-11-29 22:47:38: 397 710 156 states generated (7 360 421 s/min), 59 497 707 distinct states found (920 975 ds/min), 20 434 006 states left on queue.
+Progress(26) at 2026-11-29 22:48:38: 405 432 250 states generated (7 722 094 s/min), 60 531 530 distinct states found (1 033 823 ds/min), 20 594 630 states left on queue.
+Progress(26) at 2026-11-29 22:49:38: 411 617 650 states generated (6 185 400 s/min), 61 408 646 distinct states found (877 116 ds/min), 20 810 419 states left on queue.
+Progress(26) at 2026-11-29 22:50:38: 417 852 150 states generated (6 234 500 s/min), 62 283 704 distinct states found (875 058 ds/min), 21 103 312 states left on queue.
+Progress(26) at 2026-11-29 22:51:38: 424 017 367 states generated (6 165 217 s/min), 63 198 280 distinct states found (914 576 ds/min), 21 324 265 states left on queue.
+Progress(26) at 2026-11-29 22:52:38: 430 191 884 states generated (6 174 517 s/min), 64 091 406 distinct states found (893 126 ds/min), 21 521 143 states left on queue.
+Progress(26) at 2026-11-29 22:53:38: 436 345 950 states generated (6 154 066 s/min), 64 999 460 distinct states found (908 054 ds/min), 21 776 559 states left on queue.
+Progress(26) at 2026-11-29 22:54:38: 442 496 372 states generated (6 150 422 s/min), 65 880 954 distinct states found (881 494 ds/min), 21 967 234 states left on queue.
+Progress(26) at 2026-11-29 22:55:38: 448 636 211 states generated (6 139 839 s/min), 66 773 266 distinct states found (892 312 ds/min), 22 170 373 states left on queue.
+Progress(26) at 2026-11-29 22:56:38: 454 863 967 states generated (6 227 756 s/min), 67 565 920 distinct states found (792 654 ds/min), 22 285 332 states left on queue.
+Progress(26) at 2026-11-29 22:57:38: 460 948 102 states generated (6 084 135 s/min), 68 504 085 distinct states found (938 165 ds/min), 22 502 493 states left on queue.
+Progress(26) at 2026-11-29 22:58:38: 467 092 114 states generated (6 144 012 s/min), 69 360 702 distinct states found (856 617 ds/min), 22 674 807 states left on queue.
+Progress(26) at 2026-11-29 22:59:38: 473 409 372 states generated (6 317 258 s/min), 70 214 679 distinct states found (853 977 ds/min), 22 968 305 states left on queue.
+Progress(26) at 2026-11-29 23:00:38: 479 608 125 states generated (6 198 753 s/min), 71 065 603 distinct states found (850 924 ds/min), 23 195 549 states left on queue.
+Progress(26) at 2026-11-29 23:01:38: 485 833 408 states generated (6 225 283 s/min), 71 899 832 distinct states found (834 229 ds/min), 23 412 175 states left on queue.
+Progress(26) at 2026-11-29 23:02:38: 492 084 593 states generated (6 251 185 s/min), 72 692 311 distinct states found (792 479 ds/min), 23 605 998 states left on queue.
+Checkpointing of run /Users/ruimorais/.claude/jobs/ac623ae1/tmp/tlc-Handoff_same_term_norule/26-11-29-22-03-34.918
+Checkpointing completed at (2026-11-29 23:03:39)
+Progress(27) at 2026-11-29 23:03:39: 498 118 816 states generated (6 034 223 s/min), 73 643 020 distinct states found (950 709 ds/min), 23 934 536 states left on queue.
+Progress(27) at 2026-11-29 23:04:39: 504 411 919 states generated (6 293 103 s/min), 74 534 865 distinct states found (891 845 ds/min), 24 213 210 states left on queue.
+Progress(27) at 2026-11-29 23:05:39: 510 492 101 states generated (6 080 182 s/min), 75 573 609 distinct states found (1 038 744 ds/min), 24 608 058 states left on queue.
+Progress(27) at 2026-11-29 23:06:39: 516 727 837 states generated (6 235 736 s/min), 76 475 834 distinct states found (902 225 ds/min), 24 895 564 states left on queue.
+Progress(27) at 2026-11-29 23:07:39: 522 967 721 states generated (6 239 884 s/min), 77 354 704 distinct states found (878 870 ds/min), 25 153 696 states left on queue.
+Progress(27) at 2026-11-29 23:08:39: 529 160 133 states generated (6 192 412 s/min), 78 276 455 distinct states found (921 751 ds/min), 25 417 306 states left on queue.
+Progress(27) at 2026-11-29 23:09:39: 535 334 390 states generated (6 174 257 s/min), 79 150 613 distinct states found (874 158 ds/min), 25 637 122 states left on queue.
+Progress(27) at 2026-11-29 23:10:39: 541 568 097 states generated (6 233 707 s/min), 80 035 684 distinct states found (885 071 ds/min), 25 898 652 states left on queue.
+Progress(27) at 2026-11-29 23:11:39: 547 922 998 states generated (6 354 901 s/min), 80 787 468 distinct states found (751 784 ds/min), 26 040 858 states left on queue.
+Progress(27) at 2026-11-29 23:12:39: 554 087 300 states generated (6 164 302 s/min), 81 671 875 distinct states found (884 407 ds/min), 26 220 161 states left on queue.
+Progress(27) at 2026-11-29 23:13:39: 560 333 219 states generated (6 245 919 s/min), 82 572 629 distinct states found (900 754 ds/min), 26 440 406 states left on queue.
+Progress(27) at 2026-11-29 23:14:39: 566 555 263 states generated (6 222 044 s/min), 83 374 765 distinct states found (802 136 ds/min), 26 609 118 states left on queue.
+Progress(27) at 2026-11-29 23:15:39: 572 612 963 states generated (6 057 700 s/min), 84 290 961 distinct states found (916 196 ds/min), 26 799 696 states left on queue.
+Progress(27) at 2026-11-29 23:16:39: 578 820 685 states generated (6 207 722 s/min), 85 113 713 distinct states found (822 752 ds/min), 26 950 371 states left on queue.
+Progress(27) at 2026-11-29 23:17:39: 585 043 365 states generated (6 222 680 s/min), 85 823 672 distinct states found (709 959 ds/min), 27 013 149 states left on queue.
+Progress(27) at 2026-11-29 23:18:39: 591 153 260 states generated (6 109 895 s/min), 86 600 158 distinct states found (776 486 ds/min), 27 102 741 states left on queue.
+Progress(27) at 2026-11-29 23:19:39: 597 159 855 states generated (6 006 595 s/min), 87 436 615 distinct states found (836 457 ds/min), 27 216 858 states left on queue.
+Progress(27) at 2026-11-29 23:20:39: 603 318 676 states generated (6 158 821 s/min), 88 212 531 distinct states found (775 916 ds/min), 27 297 254 states left on queue.
+Progress(27) at 2026-11-29 23:21:39: 609 506 325 states generated (6 187 649 s/min), 89 119 572 distinct states found (907 041 ds/min), 27 542 165 states left on queue.
+Progress(27) at 2026-11-29 23:22:39: 615 769 847 states generated (6 263 522 s/min), 89 944 119 distinct states found (824 547 ds/min), 27 771 076 states left on queue.
+Progress(27) at 2026-11-29 23:23:39: 621 966 841 states generated (6 196 994 s/min), 90 764 048 distinct states found (819 929 ds/min), 27 890 144 states left on queue.
+Progress(27) at 2026-11-29 23:24:39: 628 032 740 states generated (6 065 899 s/min), 91 661 506 distinct states found (897 458 ds/min), 28 058 864 states left on queue.
+Progress(27) at 2026-11-29 23:25:39: 634 067 183 states generated (6 034 443 s/min), 92 570 726 distinct states found (909 220 ds/min), 28 290 115 states left on queue.
+Progress(27) at 2026-11-29 23:26:39: 640 207 219 states generated (6 140 036 s/min), 93 440 376 distinct states found (869 650 ds/min), 28 486 695 states left on queue.
+Progress(27) at 2026-11-29 23:27:39: 646 297 067 states generated (6 089 848 s/min), 94 288 541 distinct states found (848 165 ds/min), 28 628 722 states left on queue.
+Progress(27) at 2026-11-29 23:28:39: 652 415 180 states generated (6 118 113 s/min), 95 116 449 distinct states found (827 908 ds/min), 28 744 875 states left on queue.
+Progress(27) at 2026-11-29 23:29:39: 658 445 503 states generated (6 030 323 s/min), 95 954 658 distinct states found (838 209 ds/min), 28 852 570 states left on queue.
+Progress(27) at 2026-11-29 23:30:39: 664 484 307 states generated (6 038 804 s/min), 96 775 585 distinct states found (820 927 ds/min), 28 974 367 states left on queue.
+Progress(27) at 2026-11-29 23:31:39: 670 452 109 states generated (5 967 802 s/min), 97 655 024 distinct states found (879 439 ds/min), 29 119 573 states left on queue.
+Progress(27) at 2026-11-29 23:32:39: 676 429 666 states generated (5 977 557 s/min), 98 471 869 distinct states found (816 845 ds/min), 29 235 542 states left on queue.
+Checkpointing of run /Users/ruimorais/.claude/jobs/ac623ae1/tmp/tlc-Handoff_same_term_norule/26-11-29-22-03-34.918
+Checkpointing completed at (2026-11-29 23:33:40)
+Progress(27) at 2026-11-29 23:33:40: 682 628 341 states generated (6 198 675 s/min), 99 288 586 distinct states found (816 717 ds/min), 29 463 607 states left on queue.
+Progress(27) at 2026-11-29 23:34:40: 689 069 167 states generated (6 440 826 s/min), 100 067 077 distinct states found (778 491 ds/min), 29 685 688 states left on queue.
+Progress(27) at 2026-11-29 23:35:40: 695 284 924 states generated (6 215 757 s/min), 100 944 274 distinct states found (877 197 ds/min), 29 890 089 states left on queue.
+Progress(27) at 2026-11-29 23:36:40: 701 559 849 states generated (6 274 925 s/min), 101 772 951 distinct states found (828 677 ds/min), 30 067 760 states left on queue.
+Progress(27) at 2026-11-29 23:37:40: 707 879 136 states generated (6 319 287 s/min), 102 593 473 distinct states found (820 522 ds/min), 30 260 641 states left on queue.
+Progress(27) at 2026-11-29 23:38:40: 714 228 076 states generated (6 348 940 s/min), 103 412 749 distinct states found (819 276 ds/min), 30 438 448 states left on queue.
+Progress(28) at 2026-11-29 23:39:40: 720 506 332 states generated (6 278 256 s/min), 104 342 210 distinct states found (929 461 ds/min), 30 709 520 states left on queue.
+Progress(28) at 2026-11-29 23:40:40: 726 859 116 states generated (6 352 784 s/min), 105 199 411 distinct states found (857 201 ds/min), 30 940 070 states left on queue.
+Progress(28) at 2026-11-29 23:41:40: 733 064 536 states generated (6 205 420 s/min), 106 189 363 distinct states found (989 952 ds/min), 31 251 770 states left on queue.
+Progress(28) at 2026-11-29 23:42:40: 739 217 775 states generated (6 153 239 s/min), 107 099 432 distinct states found (910 069 ds/min), 31 521 172 states left on queue.
+Progress(28) at 2026-11-29 23:43:40: 745 416 327 states generated (6 198 552 s/min), 107 912 347 distinct states found (812 915 ds/min), 31 715 010 states left on queue.
+Progress(28) at 2026-11-29 23:44:40: 751 679 165 states generated (6 262 838 s/min), 108 717 836 distinct states found (805 489 ds/min), 31 921 456 states left on queue.
+Progress(28) at 2026-11-29 23:45:40: 757 847 870 states generated (6 168 705 s/min), 109 539 154 distinct states found (821 318 ds/min), 32 087 981 states left on queue.
+Progress(28) at 2026-11-29 23:46:40: 763 918 597 states generated (6 070 727 s/min), 110 468 706 distinct states found (929 552 ds/min), 32 327 605 states left on queue.
+Progress(28) at 2026-11-29 23:47:40: 770 005 716 states generated (6 087 119 s/min), 111 324 255 distinct states found (855 549 ds/min), 32 499 688 states left on queue.
+Progress(28) at 2026-11-29 23:48:40: 776 102 313 states generated (6 096 597 s/min), 112 141 477 distinct states found (817 222 ds/min), 32 661 580 states left on queue.
+Progress(28) at 2026-11-29 23:49:40: 782 374 772 states generated (6 272 459 s/min), 112 946 899 distinct states found (805 422 ds/min), 32 832 519 states left on queue.
+Progress(28) at 2026-11-29 23:50:40: 788 663 466 states generated (6 288 694 s/min), 113 649 529 distinct states found (702 630 ds/min), 32 906 857 states left on queue.
+Progress(28) at 2026-11-29 23:51:40: 794 683 120 states generated (6 019 654 s/min), 114 531 921 distinct states found (882 392 ds/min), 33 070 302 states left on queue.
+Progress(28) at 2026-11-29 23:52:40: 800 882 374 states generated (6 199 254 s/min), 115 328 433 distinct states found (796 512 ds/min), 33 178 309 states left on queue.
+Progress(28) at 2026-11-29 23:53:40: 806 886 949 states generated (6 004 575 s/min), 116 131 885 distinct states found (803 452 ds/min), 33 301 239 states left on queue.
+Progress(28) at 2026-11-29 23:54:40: 813 003 389 states generated (6 116 440 s/min), 116 862 991 distinct states found (731 106 ds/min), 33 393 982 states left on queue.
+Progress(28) at 2026-11-29 23:55:40: 818 851 752 states generated (5 848 363 s/min), 117 761 574 distinct states found (898 583 ds/min), 33 537 404 states left on queue.
+Progress(28) at 2026-11-29 23:56:40: 824 833 850 states generated (5 982 098 s/min), 118 545 212 distinct states found (783 638 ds/min), 33 619 956 states left on queue.
+Progress(28) at 2026-11-29 23:57:40: 830 865 335 states generated (6 031 485 s/min), 119 202 357 distinct states found (657 145 ds/min), 33 614 202 states left on queue.
+Progress(28) at 2026-11-29 23:58:40: 836 941 045 states generated (6 075 710 s/min), 119 862 101 distinct states found (659 744 ds/min), 33 608 274 states left on queue.
+Progress(28) at 2026-11-29 23:59:40: 842 771 104 states generated (5 830 059 s/min), 120 711 577 distinct states found (849 476 ds/min), 33 719 642 states left on queue.
+Progress(28) at 2026-11-30 00:00:40: 848 642 107 states generated (5 871 003 s/min), 121 443 812 distinct states found (732 235 ds/min), 33 711 947 states left on queue.
+Progress(28) at 2026-11-30 00:01:40: 854 556 135 states generated (5 914 028 s/min), 122 266 758 distinct states found (822 946 ds/min), 33 848 146 states left on queue.
+Progress(28) at 2026-11-30 00:02:40: 860 516 490 states generated (5 960 355 s/min), 123 092 563 distinct states found (825 805 ds/min), 34 032 564 states left on queue.
+real 7200,90
+user 44472,00
+sys 165,67

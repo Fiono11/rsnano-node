@@ -45,15 +45,17 @@
 (* without FALLBACK it fails when the first of them opens before its      *)
 (* predecessor checkpoint is installed at an uncontested position, since  *)
 (* early votes are not counted and the checkpoint may keep nothing.  With  *)
-(* FALLBACK it holds (Resolve4_fb_*).  ThreeGood says three             *)
+(* FALLBACK it holds (Resolve4_fb configs). ThreeGood says three             *)
 (* consecutive good epochs do; TwoGoodKept that two do once the checkpoint *)
 (* before them keeps a side.                                               *)
 (*                                                                         *)
 (* The Byzantine validator signs no final votes: they can only complete   *)
 (* a final certificate, which ends the run in the adversary's disfavour.   *)
-(* Committee change: OLDC are members of epoch 1 only, NEWC of epochs 2   *)
-(* and later only (both {} for one committee).  A newcomer was not in the  *)
-(* fork epoch, so it need not have seen both blocks.  NEWRULE (on by       *)
+(* Committee change: OLDC are members of the epochs before CHG only, NEWC *)
+(* of epoch CHG and later only (both {} for one committee).  A newcomer  *)
+(* was not in the epoch before, so it need not have seen both blocks.     *)
+(* TwoGood fails without the rule only when the change falls between the *)
+(* two good epochs (CHG = 3 in Spec23, CHG = 2 in SpecGood).  NEWRULE (on by *)
 (* default) is the newcomer rule: a member of epoch e that was not a       *)
 (* member of epoch e-1 first-votes in e only after installing S_{e-1}.     *)
 (* Without it, more than p correct newcomers can split the kept side       *)
@@ -77,6 +79,8 @@ FALLBACK  == TRUE   \* keep pass falls back to early votes (see Builds)
 NEWRULE   == TRUE   \* newcomers cast no early first votes
 RuleOff   == FALSE
 Four      == 4
+Three     == 3
+CHG       == 2   \* first epoch of the new committee (CONSTANT CHG <- Three)
 
 E        == 3
 Epochs   == 1..E
@@ -87,7 +91,7 @@ R        == f + p + 1
 FAST     == N - p
 NREP     == N - f
 \* The correct members of epoch e (epoch 0 has the committee of epoch 1).
-Mem(e)   == IF e <= 1 THEN C \ NEWC ELSE C \ OLDC
+Mem(e)   == IF e < CHG THEN C \ NEWC ELSE C \ OLDC
 
 VARIABLES good, \* [Epochs -> BOOLEAN], fixed at the start
           fv,   \* [Epochs -> [C -> {"-"} \cup Blocks]] first votes

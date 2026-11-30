@@ -33,6 +33,20 @@ The `out_*.txt` files are the outputs of the runs reported below, including the 
 | `Handoff_overlap3_rule` | three shared | early-vote rule | no error, 121,053,272 distinct states, depth 38 | 2 h 18 min (8 cores) |
 | `Handoff_Probe*` | same five | early-vote rule | probes violated, as intended | < 5 min |
 
+Termination rules in RaiHandoff (Nov 29-30 2026). `TERM <- TermOn` adds *checkpoints decide* (after installing S1 no first or final vote for a block whose rival S1 keeps under a record, unless the block has a formable final certificate, an over-approximation), no early first vote at a contested position (seen both blocks), and the newcomer rule; validators vote only for blocks they have seen (action `See`). `FASTRULE <- HalfOff` / `WITRULE <- HalfOff` drop one half of the early-vote rule (both default to `RULE`). All defaults leave the earlier configs unchanged: `Handoff_same_rule` rerun reproduces its state count (below). Simulation runs: `-deadlock -simulate num=1000000000 -depth 200`, TLC 2.20.
+
+| Config | Result | Time |
+|---|---|---|
+| `Handoff_{same,disjoint}_norule` (sim., calibration) | `ClosureThm1b` violated after 187 / 470 runs | 2 s, 4 workers |
+| `Handoff_{same,overlap3,overlap4}_term_norule` (TERM on, early-vote rule off) | `ClosureThm1b` violated after 2,836 / 269,218 / 35,868 runs (traces of 38-40 states) | 7 s / 3.8 min / 45 s |
+| `Handoff_{disjoint,overlap1}_term_norule` | no violation in 3,986,986 / 4,699,298 runs | 1 h each |
+| `Handoff_{same,disjoint,overlap1,overlap4,overlap3}_term_norule` (BFS with deadlock checking on, unlike `run.sh`; none reached a deadlock) | no violation to depth 27/24/22/23/21; 123.1/27.4/49.8/111.8/121.3 M distinct states (stopped at 2 h, 3 h) | 8 workers |
+| `Handoff_same_term_nowit` (TERM, early final votes need no witness) | `ClosureThm1b` violated after 1,308 runs | 6 s |
+| `Handoff_{same,overlap3,overlap4}_term_nofast` (TERM, early votes count on the fast path) | no violation in 863,859 / 846,856 / 880,424 runs | 30 min each, 2 workers |
+| `Handoff_ProbeTermEarly` (TERM on) | probe `ProbeTermEarlyFF` violated: an epoch-2 fast certificate on early votes is reachable | 4 s |
+
+The shortest violating run (same committee): validators that saw only X first-vote X early (one re-voting its epoch-1 side, two late-notarizing), final-vote it on the epoch-2 NC without the epoch-1 witness, X gets an eligible FC with the Byzantine signature, S1 keeps Y under a record, no selected correct report binds the witness, and S2 keeps Y only.
+
 `Handoff_overlap1_rule` and `Handoff_overlap4_rule` (one and four shared members) were still running when this archive was made.
 
 The header comment of each module lists its abstractions. No model covers more than one position, a third epoch, restarts, or any N other than 6.
@@ -93,13 +107,16 @@ The rows above predate the `SETTLED`, `PREINST` and `FALLBACK` switches; the ext
 | `Resolve4_fb_234` (`Spec23`, four epochs) | `TwoGood`, `ThreeGood`, `TwoGoodKept`: no error, no deadlock, 21,254,136 distinct states, depth 48 | 25.5 min |
 | `Resolve4_fb_sim` (`Spec`, `-simulate num=4000000 -depth 150`) | no violation in 32,000,000 random runs (5.06 G states); `num` counts per worker | 3 h 27 min |
 
-Committee change (Nov 27 2026): `NEWC`/`OLDC` are constants (`{}` in every earlier config, which keeps one committee); `Mem(e)` is `C \ NEWC` for epoch 1 and `C \ OLDC` after. Switch `NEWRULE` (on by default) is the newcomer rule: a member of epoch e outside epoch e-1 first-votes only after installing S_{e-1}. `resolve.sh new` runs the three configs below, **not yet run**:
+Committee change (Nov 27 2026; results Nov 29-30): `NEWC`/`OLDC` are constants (`{}` in every earlier config, which keeps one committee); `Mem(e)` is `C \ NEWC` before epoch `CHG` and `C \ OLDC` from it. `CHG` is a definition (2 by default; `CONSTANT CHG <- Three`). Switch `NEWRULE` (on by default) is the newcomer rule: a member of epoch e outside epoch e-1 first-votes only after installing S_{e-1}. Under `Spec23` (epoch 1 arbitrary, epochs 2 and 3 good) the default change falls before the good epochs, where the rule is not needed; `CHG <- Three` puts it between them. Under `SpecGood` the default change falls between the good epochs 1 and 2. TLC 2.20; BFS runs keep deadlock checking (as `resolve.sh`).
 
-| Config | Expected |
-|---|---|
-| `Resolve4_new_23` (`Spec23`, c4 out and c3 in after epoch 1, newcomer rule) | `TwoGood`, `TwoGoodKept` hold |
-| `Resolve4_new_23_norule` (same, `NEWRULE <- RuleOff`) | `TwoGood` violated: N = 4 has p = 0, so one correct newcomer is too many |
-| `Resolve4_new_good` (`SpecGood`, `S_0` not installed, committee change) | `TwoGood`, `ThreeGood`, `TwoGoodKept` hold |
+| Config | Result | Time |
+|---|---|---|
+| `Resolve4_new_good` (`SpecGood`, `S_0` not installed, newcomer between good epochs 1 and 2, rule on) | `TwoGood`, `ThreeGood`, `TwoGoodKept`: no error, no deadlock; 5,653,936 distinct states, depth 59 | 9.8 min, 8 workers |
+| `Resolve4_new_good_norule` (same, `NEWRULE <- RuleOff`) | `TwoGood` violated (simulation, 1,658 runs) | 11 s, 2 workers |
+| `Resolve4_new_23_chg3` (`Spec23`, newcomer between good epochs 2 and 3, rule on) | BFS stopped at 3 h: no violation to depth 15, 38.0 M distinct states; simulation: no violation in 1,123,290 runs (1 h) | 3 h, 4 workers; 1 h, 2 workers |
+| `Resolve4_new_23_chg3_norule` (same, rule off) | `TwoGood` violated (simulation, 26,807 runs): the newcomer first-votes the side S_2 dropped before installing S_2 | 105 s, 2 workers |
+| `Resolve4_new_23` (`Spec23`, newcomer at epoch 2, rule on) | `TwoGood`, `TwoGoodKept`: no error, no deadlock; 65,979,168 distinct states, depth 36 | 2 h 2 min, 8 workers |
+| `Resolve4_new_23_norule` (same, rule off) | no violation in 2,392,664 random runs: epoch 3 has no newcomer, so the rule is not needed here | 30 min, 8 workers |
 
 `MAXKEEP = TRUE` (Rule 2 keeps the block with most reporter votes, ties by hash) is a switch in RaiClose, RaiOverlap, RaiHandoff and RaiRecovery; existing configs set it FALSE. `maxkeep.sh` runs:
 

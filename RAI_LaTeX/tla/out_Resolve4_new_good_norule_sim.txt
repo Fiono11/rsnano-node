@@ -1,0 +1,854 @@
+TLC2 Version 2.20 of Day Month 20?? (rev: 2cf8424)
+Running Random Simulation with seed -9166147236825132297 with 2 workers on 8 cores with 2731MB heap and 64MB offheap memory [pid: 4708] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 17.0.7 x86_64).
+Parsing file /Users/ruimorais/rsnano-node/.claude/worktrees/rai-dsn-anon/RAI_LaTeX/tla/RaiResolve.tla
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-3532227896819633721/Integers.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-3532227896819633721/FiniteSets.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-3532227896819633721/TLC.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-3532227896819633721/_TLCTrace.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-3532227896819633721/Naturals.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-3532227896819633721/Sequences.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-3532227896819633721/TLCExt.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module RaiResolve
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module RaiResolve
+Starting... (2026-11-29 22:45:53)
+Computed 1 initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-29 22:45:53.
+Error: Invariant TwoGood is violated.
+Error: The behavior up to this point is:
+State 1: <InitGood line 308, col 13 to line 308, col 50 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> -1 @@ c2 :> -1 @@ c3 :> -1 @@ c4 :> -1)
+/\ seen = (c1 :> {} @@ c2 :> {} @@ c3 :> {} @@ c4 :> {})
+
+State 2: <Show(c4,"X") line 170, col 3 to line 172, col 57 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> -1 @@ c2 :> -1 @@ c3 :> -1 @@ c4 :> -1)
+/\ seen = (c1 :> {} @@ c2 :> {} @@ c3 :> {} @@ c4 :> {"X"})
+
+State 3: <Show(c1,"Y") line 170, col 3 to line 172, col 57 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> -1 @@ c2 :> -1 @@ c3 :> -1 @@ c4 :> -1)
+/\ seen = (c1 :> {"Y"} @@ c2 :> {} @@ c3 :> {} @@ c4 :> {"X"})
+
+State 4: <Show(c4,"Y") line 170, col 3 to line 172, col 57 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> -1 @@ c2 :> -1 @@ c3 :> -1 @@ c4 :> -1)
+/\ seen = (c1 :> {"Y"} @@ c2 :> {} @@ c3 :> {} @@ c4 :> {"X", "Y"})
+
+State 5: <Install(c2) line 175, col 3 to line 177, col 57 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> -1 @@ c2 :> 0 @@ c3 :> -1 @@ c4 :> -1)
+/\ seen = (c1 :> {"Y"} @@ c2 :> {} @@ c3 :> {} @@ c4 :> {"X", "Y"})
+
+State 6: <ByzFirst(1,"X") line 193, col 3 to line 196, col 59 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{"X"}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> -1 @@ c2 :> 0 @@ c3 :> -1 @@ c4 :> -1)
+/\ seen = (c1 :> {"Y"} @@ c2 :> {} @@ c3 :> {} @@ c4 :> {"X", "Y"})
+
+State 7: <Show(c3,"Y") line 170, col 3 to line 172, col 57 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{"X"}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> -1 @@ c2 :> 0 @@ c3 :> -1 @@ c4 :> -1)
+/\ seen = (c1 :> {"Y"} @@ c2 :> {} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 8: <Install(c4) line 175, col 3 to line 177, col 57 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{"X"}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> -1 @@ c2 :> 0 @@ c3 :> -1 @@ c4 :> 0)
+/\ seen = (c1 :> {"Y"} @@ c2 :> {} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 9: <Vote(c4,"Y") line 159, col 3 to line 162, col 55 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{"X"}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> -1 @@ c2 :> 0 @@ c3 :> -1 @@ c4 :> 0)
+/\ seen = (c1 :> {"Y"} @@ c2 :> {} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 10: <Show(c2,"Y") line 170, col 3 to line 172, col 57 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{"X"}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> -1 @@ c2 :> 0 @@ c3 :> -1 @@ c4 :> 0)
+/\ seen = (c1 :> {"Y"} @@ c2 :> {"Y"} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 11: <Show(c2,"X") line 170, col 3 to line 172, col 57 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{"X"}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> -1 @@ c2 :> 0 @@ c3 :> -1 @@ c4 :> 0)
+/\ seen = (c1 :> {"Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 12: <Install(c3) line 175, col 3 to line 177, col 57 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{"X"}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> -1 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 13: <Show(c1,"X") line 170, col 3 to line 172, col 57 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{"X"}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> -1 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 14: <Vote(c2,"X") line 159, col 3 to line 162, col 55 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{"X"}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> -1 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 15: <Install(c1) line 175, col 3 to line 177, col 57 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{"X"}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "-" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> FALSE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 16: <Vote(c1,"Y") line 159, col 3 to line 162, col 55 of module RaiResolve>
+/\ cur = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{"X"}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 17: <Leave(c1) line 187, col 3 to line 190, col 58 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{"X"}, {}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 18: <ByzFirst(2,"Y") line 193, col 3 to line 196, col 59 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ bf = <<{"X"}, {"Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 19: <Leave(c3) line 187, col 3 to line 190, col 58 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 1 @@ c3 :> 2 @@ c4 :> 1)
+/\ bf = <<{"X"}, {"Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 20: <ByzFirst(1,"Y") line 193, col 3 to line 196, col 59 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 1 @@ c3 :> 2 @@ c4 :> 1)
+/\ bf = <<{"X", "Y"}, {"Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 21: <Vote(c3,"Y") line 159, col 3 to line 162, col 55 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 1 @@ c3 :> 2 @@ c4 :> 1)
+/\ bf = <<{"X", "Y"}, {"Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"Y"} @@ c4 :> {"X", "Y"})
+
+State 22: <Show(c3,"X") line 170, col 3 to line 172, col 57 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 1 @@ c3 :> 2 @@ c4 :> 1)
+/\ bf = <<{"X", "Y"}, {"Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 23: <FinalVote(c4) line 165, col 3 to line 167, col 59 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 1 @@ c3 :> 2 @@ c4 :> 1)
+/\ bf = <<{"X", "Y"}, {"Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 24: <Leave(c2) line 187, col 3 to line 190, col 58 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 2 @@ c3 :> 2 @@ c4 :> 1)
+/\ bf = <<{"X", "Y"}, {"Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> FALSE, locks |-> {}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 25: <Close(1) line 259, col 3 to line 261, col 60 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 2 @@ c3 :> 2 @@ c4 :> 1)
+/\ bf = <<{"X", "Y"}, {"Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 26: <Leave(c4) line 187, col 3 to line 190, col 58 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 2 @@ c3 :> 2 @@ c4 :> 2)
+/\ bf = <<{"X", "Y"}, {"Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 0)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 27: <Install(c4) line 175, col 3 to line 177, col 57 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 2 @@ c3 :> 2 @@ c4 :> 2)
+/\ bf = <<{"X", "Y"}, {"Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 0 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 28: <Install(c3) line 175, col 3 to line 177, col 57 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 2 @@ c3 :> 2 @@ c4 :> 2)
+/\ bf = <<{"X", "Y"}, {"Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 0 @@ c2 :> 0 @@ c3 :> 1 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 29: <Install(c1) line 175, col 3 to line 177, col 57 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 2 @@ c3 :> 2 @@ c4 :> 2)
+/\ bf = <<{"X", "Y"}, {"Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 1 @@ c2 :> 0 @@ c3 :> 1 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 30: <Install(c2) line 175, col 3 to line 177, col 57 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 2 @@ c3 :> 2 @@ c4 :> 2)
+/\ bf = <<{"X", "Y"}, {"Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 31: <ByzFirst(2,"X") line 193, col 3 to line 196, col 59 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 2 @@ c3 :> 2 @@ c4 :> 2)
+/\ bf = <<{"X", "Y"}, {"X", "Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 32: <Vote(c2,"X") line 159, col 3 to line 162, col 55 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 2 @@ c3 :> 2 @@ c4 :> 2)
+/\ bf = <<{"X", "Y"}, {"X", "Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "-" @@ c2 :> "X" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 33: <Vote(c1,"X") line 159, col 3 to line 162, col 55 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 2 @@ c3 :> 2 @@ c4 :> 2)
+/\ bf = <<{"X", "Y"}, {"X", "Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "X" @@ c2 :> "X" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 34: <FinalVote(c1) line 165, col 3 to line 167, col 59 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 2 @@ c3 :> 2 @@ c4 :> 2)
+/\ bf = <<{"X", "Y"}, {"X", "Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "X" @@ c2 :> "X" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 35: <FinalVote(c2) line 165, col 3 to line 167, col 59 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 2 @@ c3 :> 2 @@ c4 :> 2)
+/\ bf = <<{"X", "Y"}, {"X", "Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "X" @@ c2 :> "X" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 36: <Leave(c4) line 187, col 3 to line 190, col 58 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 2 @@ c3 :> 2 @@ c4 :> 3)
+/\ bf = <<{"X", "Y"}, {"X", "Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "X" @@ c2 :> "X" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 37: <Leave(c2) line 187, col 3 to line 190, col 58 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 3 @@ c3 :> 2 @@ c4 :> 3)
+/\ bf = <<{"X", "Y"}, {"X", "Y"}, {}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "X" @@ c2 :> "X" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 38: <ByzFirst(3,"Y") line 193, col 3 to line 196, col 59 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 3 @@ c3 :> 2 @@ c4 :> 3)
+/\ bf = <<{"X", "Y"}, {"X", "Y"}, {"Y"}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "X" @@ c2 :> "X" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 39: <ByzFirst(3,"X") line 193, col 3 to line 196, col 59 of module RaiResolve>
+/\ cur = (c1 :> 2 @@ c2 :> 3 @@ c3 :> 2 @@ c4 :> 3)
+/\ bf = <<{"X", "Y"}, {"X", "Y"}, {"X", "Y"}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "X" @@ c2 :> "X" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 40: <Leave(c1) line 187, col 3 to line 190, col 58 of module RaiResolve>
+/\ cur = (c1 :> 3 @@ c2 :> 3 @@ c3 :> 2 @@ c4 :> 3)
+/\ bf = <<{"X", "Y"}, {"X", "Y"}, {"X", "Y"}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "X" @@ c2 :> "X" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+State 41: <Leave(c3) line 187, col 3 to line 190, col 58 of module RaiResolve>
+/\ cur = (c1 :> 3 @@ c2 :> 3 @@ c3 :> 3 @@ c4 :> 3)
+/\ bf = <<{"X", "Y"}, {"X", "Y"}, {"X", "Y"}>>
+/\ S = ( 0 :> [fin |-> {}, done |-> TRUE, locks |-> {}] @@
+  1 :> [fin |-> {}, done |-> TRUE, locks |-> {[b |-> "X", o |-> 1]}] @@
+  2 :> [fin |-> {}, done |-> FALSE, locks |-> {}] )
+/\ bn = <<{}, {}, {}>>
+/\ good = <<TRUE, TRUE, TRUE>>
+/\ fn = << (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ fv = << (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y"),
+   (c1 :> "X" @@ c2 :> "X" @@ c3 :> "Y" @@ c4 :> "-"),
+   (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-") >>
+/\ sv = << (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> TRUE),
+   (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE),
+   (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE) >>
+/\ inst = (c1 :> 1 @@ c2 :> 1 @@ c3 :> 1 @@ c4 :> 1)
+/\ seen = (c1 :> {"X", "Y"} @@ c2 :> {"X", "Y"} @@ c3 :> {"X", "Y"} @@ c4 :> {"X", "Y"})
+
+The number of states generated: 268158
+Simulation using seed -9166147236825132297 and aril 0
+Progress: 268159 states checked, 1658 traces generated (trace length: mean=136, var(x)=207, sd=14)
+Finished in 11s at (2026-11-29 22:46:03)
+Trace exploration spec path: ./RaiResolve_TTrace_1795992352.tla
+real 11,48
+user 17,35
+sys 0,44

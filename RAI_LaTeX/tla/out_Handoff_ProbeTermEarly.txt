@@ -1,0 +1,177 @@
+TLC2 Version 2.20 of Day Month 20?? (rev: 2cf8424)
+Running breadth-first search Model-Checking with fp 88 and seed -3998373363995568660 with 8 workers on 8 cores with 9102MB heap and 64MB offheap memory [pid: 4469] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 17.0.7 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/ruimorais/rsnano-node/.claude/worktrees/rai-dsn-anon/RAI_LaTeX/tla/RaiHandoff.tla
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-3865671417166552749/Naturals.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-3865671417166552749/FiniteSets.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-3865671417166552749/TLC.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-3865671417166552749/_TLCTrace.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-3865671417166552749/Sequences.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-3865671417166552749/TLCExt.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-3865671417166552749/Integers.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module RaiHandoff
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module RaiHandoff
+Starting... (2026-11-29 22:03:30)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-29 22:03:30.
+Progress(14) at 2026-11-29 22:03:33: 197 728 states generated (197 728 s/min), 33 042 distinct states found (33 042 ds/min), 15 480 states left on queue.
+Error: Invariant ProbeTermEarlyFF is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ ph = (c1 :> "e1" @@ c2 :> "e1" @@ c3 :> "e1" @@ c4 :> "e1" @@ c5 :> "e1")
+/\ early = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ seen = (c1 :> {} @@ c2 :> {} @@ c3 :> {} @@ c4 :> {} @@ c5 :> {})
+/\ fn2 = (c1 :> "no" @@ c2 :> "no" @@ c3 :> "no" @@ c4 :> "no" @@ c5 :> "no")
+
+State 2: <See(c1,"X") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = (c1 :> "e1" @@ c2 :> "e1" @@ c3 :> "e1" @@ c4 :> "e1" @@ c5 :> "e1")
+/\ early = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ seen = (c1 :> {"X"} @@ c2 :> {} @@ c3 :> {} @@ c4 :> {} @@ c5 :> {})
+/\ fn2 = (c1 :> "no" @@ c2 :> "no" @@ c3 :> "no" @@ c4 :> "no" @@ c5 :> "no")
+
+State 3: <See(c2,"X") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = (c1 :> "e1" @@ c2 :> "e1" @@ c3 :> "e1" @@ c4 :> "e1" @@ c5 :> "e1")
+/\ early = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ seen = (c1 :> {"X"} @@ c2 :> {"X"} @@ c3 :> {} @@ c4 :> {} @@ c5 :> {})
+/\ fn2 = (c1 :> "no" @@ c2 :> "no" @@ c3 :> "no" @@ c4 :> "no" @@ c5 :> "no")
+
+State 4: <See(c3,"X") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = (c1 :> "e1" @@ c2 :> "e1" @@ c3 :> "e1" @@ c4 :> "e1" @@ c5 :> "e1")
+/\ early = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ seen = (c1 :> {"X"} @@ c2 :> {"X"} @@ c3 :> {"X"} @@ c4 :> {} @@ c5 :> {})
+/\ fn2 = (c1 :> "no" @@ c2 :> "no" @@ c3 :> "no" @@ c4 :> "no" @@ c5 :> "no")
+
+State 5: <See(c4,"X") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = (c1 :> "e1" @@ c2 :> "e1" @@ c3 :> "e1" @@ c4 :> "e1" @@ c5 :> "e1")
+/\ early = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ seen = (c1 :> {"X"} @@ c2 :> {"X"} @@ c3 :> {"X"} @@ c4 :> {"X"} @@ c5 :> {})
+/\ fn2 = (c1 :> "no" @@ c2 :> "no" @@ c3 :> "no" @@ c4 :> "no" @@ c5 :> "no")
+
+State 6: <Leave1(c1) line 165, col 3 to line 167, col 58 of module RaiHandoff>
+/\ ph = (c1 :> "e2" @@ c2 :> "e1" @@ c3 :> "e1" @@ c4 :> "e1" @@ c5 :> "e1")
+/\ early = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ seen = (c1 :> {"X"} @@ c2 :> {"X"} @@ c3 :> {"X"} @@ c4 :> {"X"} @@ c5 :> {})
+/\ fn2 = (c1 :> "no" @@ c2 :> "no" @@ c3 :> "no" @@ c4 :> "no" @@ c5 :> "no")
+
+State 7: <Vote2(c1,"X") line 175, col 3 to line 184, col 50 of module RaiHandoff>
+/\ ph = (c1 :> "e2" @@ c2 :> "e1" @@ c3 :> "e1" @@ c4 :> "e1" @@ c5 :> "e1")
+/\ early = (c1 :> TRUE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "X" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ seen = (c1 :> {"X"} @@ c2 :> {"X"} @@ c3 :> {"X"} @@ c4 :> {"X"} @@ c5 :> {})
+/\ fn2 = (c1 :> "no" @@ c2 :> "no" @@ c3 :> "no" @@ c4 :> "no" @@ c5 :> "no")
+
+State 8: <Leave1(c2) line 165, col 3 to line 167, col 58 of module RaiHandoff>
+/\ ph = (c1 :> "e2" @@ c2 :> "e2" @@ c3 :> "e1" @@ c4 :> "e1" @@ c5 :> "e1")
+/\ early = (c1 :> TRUE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "X" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ seen = (c1 :> {"X"} @@ c2 :> {"X"} @@ c3 :> {"X"} @@ c4 :> {"X"} @@ c5 :> {})
+/\ fn2 = (c1 :> "no" @@ c2 :> "no" @@ c3 :> "no" @@ c4 :> "no" @@ c5 :> "no")
+
+State 9: <Vote2(c2,"X") line 175, col 3 to line 184, col 50 of module RaiHandoff>
+/\ ph = (c1 :> "e2" @@ c2 :> "e2" @@ c3 :> "e1" @@ c4 :> "e1" @@ c5 :> "e1")
+/\ early = (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ seen = (c1 :> {"X"} @@ c2 :> {"X"} @@ c3 :> {"X"} @@ c4 :> {"X"} @@ c5 :> {})
+/\ fn2 = (c1 :> "no" @@ c2 :> "no" @@ c3 :> "no" @@ c4 :> "no" @@ c5 :> "no")
+
+State 10: <Leave1(c3) line 165, col 3 to line 167, col 58 of module RaiHandoff>
+/\ ph = (c1 :> "e2" @@ c2 :> "e2" @@ c3 :> "e2" @@ c4 :> "e1" @@ c5 :> "e1")
+/\ early = (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ seen = (c1 :> {"X"} @@ c2 :> {"X"} @@ c3 :> {"X"} @@ c4 :> {"X"} @@ c5 :> {})
+/\ fn2 = (c1 :> "no" @@ c2 :> "no" @@ c3 :> "no" @@ c4 :> "no" @@ c5 :> "no")
+
+State 11: <Vote2(c3,"X") line 175, col 3 to line 184, col 50 of module RaiHandoff>
+/\ ph = (c1 :> "e2" @@ c2 :> "e2" @@ c3 :> "e2" @@ c4 :> "e1" @@ c5 :> "e1")
+/\ early = (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> TRUE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ seen = (c1 :> {"X"} @@ c2 :> {"X"} @@ c3 :> {"X"} @@ c4 :> {"X"} @@ c5 :> {})
+/\ fn2 = (c1 :> "no" @@ c2 :> "no" @@ c3 :> "no" @@ c4 :> "no" @@ c5 :> "no")
+
+State 12: <Leave1(c4) line 165, col 3 to line 167, col 58 of module RaiHandoff>
+/\ ph = (c1 :> "e2" @@ c2 :> "e2" @@ c3 :> "e2" @@ c4 :> "e2" @@ c5 :> "e1")
+/\ early = (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> TRUE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ seen = (c1 :> {"X"} @@ c2 :> {"X"} @@ c3 :> {"X"} @@ c4 :> {"X"} @@ c5 :> {})
+/\ fn2 = (c1 :> "no" @@ c2 :> "no" @@ c3 :> "no" @@ c4 :> "no" @@ c5 :> "no")
+
+State 13: <Vote2(c4,"X") line 175, col 3 to line 184, col 50 of module RaiHandoff>
+/\ ph = (c1 :> "e2" @@ c2 :> "e2" @@ c3 :> "e2" @@ c4 :> "e2" @@ c5 :> "e1")
+/\ early = (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> TRUE @@ c4 :> TRUE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "X" @@ c5 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ seen = (c1 :> {"X"} @@ c2 :> {"X"} @@ c3 :> {"X"} @@ c4 :> {"X"} @@ c5 :> {})
+/\ fn2 = (c1 :> "no" @@ c2 :> "no" @@ c3 :> "no" @@ c4 :> "no" @@ c5 :> "no")
+
+253295 states generated, 42648 distinct states found, 20029 states left on queue.
+The depth of the complete state graph search is 14.
+Finished in 03s at (2026-11-29 22:03:34)
+Trace exploration spec path: ./RaiHandoff_TTrace_1795989810.tla
+real 4,29
+user 26,90
+sys 0,57

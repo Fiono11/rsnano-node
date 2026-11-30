@@ -1,0 +1,1449 @@
+TLC2 Version 2.20 of Day Month 20?? (rev: 2cf8424)
+Running Random Simulation with seed -8005110296965049311 with 3 workers on 8 cores with 2731MB heap and 64MB offheap memory [pid: 11911] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 17.0.7 x86_64).
+Parsing file /Users/ruimorais/rsnano-node/.claude/worktrees/rai-dsn-anon/RAI_LaTeX/tla/RaiHandoff.tla
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-15697711773154841991/Naturals.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-15697711773154841991/FiniteSets.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-15697711773154841991/TLC.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-15697711773154841991/_TLCTrace.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-15697711773154841991/Sequences.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-15697711773154841991/TLCExt.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-15697711773154841991/Integers.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module RaiHandoff
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module RaiHandoff
+Starting... (2026-11-30 11:15:47)
+Computed 1 initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-30 11:15:47.
+Error: Invariant ClosureThm1b is violated.
+Error: The behavior up to this point is:
+State 1: <Init line 142, col 3 to line 147, col 28 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e1" @@
+  c4 :> "e1" @@
+  c5 :> "e1" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = (c1 :> {} @@ c2 :> {} @@ c3 :> {} @@ c4 :> {} @@ c5 :> {} @@ d1 :> {})
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 2: <See(c1,"Y") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e1" @@
+  c4 :> "e1" @@
+  c5 :> "e1" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = (c1 :> {"Y"} @@ c2 :> {} @@ c3 :> {} @@ c4 :> {} @@ c5 :> {} @@ d1 :> {})
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 3: <See(c2,"X") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e1" @@
+  c4 :> "e1" @@
+  c5 :> "e1" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = (c1 :> {"Y"} @@ c2 :> {"X"} @@ c3 :> {} @@ c4 :> {} @@ c5 :> {} @@ d1 :> {})
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 4: <Vote1(c1,"Y") line 155, col 3 to line 157, col 57 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e1" @@
+  c4 :> "e1" @@
+  c5 :> "e1" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = (c1 :> {"Y"} @@ c2 :> {"X"} @@ c3 :> {} @@ c4 :> {} @@ c5 :> {} @@ d1 :> {})
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 5: <See(d1,"Y") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e1" @@
+  c4 :> "e1" @@
+  c5 :> "e1" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = (c1 :> {"Y"} @@ c2 :> {"X"} @@ c3 :> {} @@ c4 :> {} @@ c5 :> {} @@ d1 :> {"Y"})
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 6: <See(c3,"X") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e1" @@
+  c4 :> "e1" @@
+  c5 :> "e1" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X"} @@
+  c4 :> {} @@
+  c5 :> {} @@
+  d1 :> {"Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 7: <See(c4,"Y") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e1" @@
+  c4 :> "e1" @@
+  c5 :> "e1" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X"} @@
+  c4 :> {"Y"} @@
+  c5 :> {} @@
+  d1 :> {"Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 8: <Vote1(c4,"Y") line 155, col 3 to line 157, col 57 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e1" @@
+  c4 :> "e1" @@
+  c5 :> "e1" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X"} @@
+  c4 :> {"Y"} @@
+  c5 :> {} @@
+  d1 :> {"Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 9: <Leave1(c5) line 165, col 3 to line 167, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e1" @@
+  c4 :> "e1" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X"} @@
+  c4 :> {"Y"} @@
+  c5 :> {} @@
+  d1 :> {"Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 10: <Leave1(c3) line 165, col 3 to line 167, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e2" @@
+  c4 :> "e1" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X"} @@
+  c4 :> {"Y"} @@
+  c5 :> {} @@
+  d1 :> {"Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 11: <Leave1(c4) line 165, col 3 to line 167, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X"} @@
+  c4 :> {"Y"} @@
+  c5 :> {} @@
+  d1 :> {"Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 12: <See(c4,"X") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {} @@
+  d1 :> {"Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 13: <See(c5,"X") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X"} @@
+  d1 :> {"Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 14: <Vote1(c2,"X") line 155, col 3 to line 157, col 57 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X"} @@
+  d1 :> {"Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 15: <See(c1,"X") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X"} @@
+  d1 :> {"Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 16: <Vote2(c5,"X") line 175, col 3 to line 184, col 50 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X"} @@
+  d1 :> {"Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 17: <Vote2(c3,"X") line 175, col 3 to line 184, col 50 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X"} @@
+  d1 :> {"Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 18: <See(c3,"Y") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = ( c1 :> "e1" @@
+  c2 :> "e1" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X"} @@
+  d1 :> {"Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 19: <Leave1(c1) line 165, col 3 to line 167, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e1" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X"} @@
+  d1 :> {"Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 20: <See(d1,"X") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e1" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 21: <See(c5,"Y") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e1" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 22: <Leave1(c2) line 165, col 3 to line 167, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 23: <Vote2(c2,"X") line 175, col 3 to line 184, col 50 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "no" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 24: <FinalVote2(c2) line 187, col 3 to line 194, col 57 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "no" @@
+  d1 :> "no" )
+
+State 25: <FinalVote2(c5) line 187, col 3 to line 194, col 57 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "no" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 26: <FinalVote2(c3) line 187, col 3 to line 194, col 57 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 27: <Close1 line 214, col 3 to line 234, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "e2" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 28: <Install(c3) line 170, col 3 to line 172, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "in" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 29: <Leave2(c3) line 197, col 3 to line 199, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "out" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "e2" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 30: <Install(d1) line 170, col 3 to line 172, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "out" @@
+  c4 :> "e2" @@
+  c5 :> "e2" @@
+  d1 :> "in" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 31: <Install(c5) line 170, col 3 to line 172, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "out" @@
+  c4 :> "e2" @@
+  c5 :> "in" @@
+  d1 :> "in" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 32: <See(c2,"Y") line 150, col 3 to line 152, col 56 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "out" @@
+  c4 :> "e2" @@
+  c5 :> "in" @@
+  d1 :> "in" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X", "Y"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 33: <Leave2(c5) line 197, col 3 to line 199, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "out" @@
+  c4 :> "e2" @@
+  c5 :> "out" @@
+  d1 :> "in" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "-")
+/\ S1 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X", "Y"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 34: <Vote2(d1,"X") line 175, col 3 to line 184, col 50 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "out" @@
+  c4 :> "e2" @@
+  c5 :> "out" @@
+  d1 :> "in" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "X")
+/\ S1 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X", "Y"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 35: <Leave2(d1) line 197, col 3 to line 199, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "out" @@
+  c4 :> "e2" @@
+  c5 :> "out" @@
+  d1 :> "out" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "X")
+/\ S1 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X", "Y"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 36: <Install(c4) line 170, col 3 to line 172, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "e2" @@
+  c3 :> "out" @@
+  c4 :> "in" @@
+  c5 :> "out" @@
+  d1 :> "out" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "X")
+/\ S1 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X", "Y"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 37: <Install(c2) line 170, col 3 to line 172, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "in" @@
+  c3 :> "out" @@
+  c4 :> "in" @@
+  c5 :> "out" @@
+  d1 :> "out" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "X")
+/\ S1 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X", "Y"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 38: <Leave2(c4) line 197, col 3 to line 199, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "in" @@
+  c3 :> "out" @@
+  c4 :> "out" @@
+  c5 :> "out" @@
+  d1 :> "out" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "X")
+/\ S1 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X", "Y"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 39: <Leave2(c2) line 197, col 3 to line 199, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "out" @@
+  c3 :> "out" @@
+  c4 :> "out" @@
+  c5 :> "out" @@
+  d1 :> "out" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "X")
+/\ S1 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ S2 = [done |-> FALSE, fin |-> {}, locks |-> {}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X", "Y"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+State 40: <Close2 line 260, col 3 to line 289, col 58 of module RaiHandoff>
+/\ ph = ( c1 :> "e2" @@
+  c2 :> "out" @@
+  c3 :> "out" @@
+  c4 :> "out" @@
+  c5 :> "out" @@
+  d1 :> "out" )
+/\ early = ( c1 :> FALSE @@
+  c2 :> TRUE @@
+  c3 :> TRUE @@
+  c4 :> FALSE @@
+  c5 :> TRUE @@
+  d1 :> FALSE )
+/\ fv1 = (c1 :> "Y" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "Y" @@ c5 :> "-" @@ d1 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "X" @@ c3 :> "X" @@ c4 :> "-" @@ c5 :> "X" @@ d1 :> "X")
+/\ S1 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ S2 = [done |-> TRUE, fin |-> {}, locks |-> {[b |-> "Y", o |-> 1]}]
+/\ fn1 = ( c1 :> FALSE @@
+  c2 :> FALSE @@
+  c3 :> FALSE @@
+  c4 :> FALSE @@
+  c5 :> FALSE @@
+  d1 :> FALSE )
+/\ seen = ( c1 :> {"X", "Y"} @@
+  c2 :> {"X", "Y"} @@
+  c3 :> {"X", "Y"} @@
+  c4 :> {"X", "Y"} @@
+  c5 :> {"X", "Y"} @@
+  d1 :> {"X", "Y"} )
+/\ fn2 = ( c1 :> "no" @@
+  c2 :> "plain" @@
+  c3 :> "plain" @@
+  c4 :> "no" @@
+  c5 :> "plain" @@
+  d1 :> "no" )
+
+The number of states generated: 2176135
+Simulation using seed -8005110296965049311 and aril 0
+Progress: 2176164 states checked, 35868 traces generated (trace length: mean=26, var(x)=92, sd=10)
+Finished in 45s at (2026-11-30 11:16:32)
+Trace exploration spec path: ./RaiHandoff_TTrace_1796037347.tla
+real 45,47
+user 128,24
+sys 1,03

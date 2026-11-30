@@ -1,0 +1,45 @@
+TLC2 Version 2.20 of Day Month 20?? (rev: 2cf8424)
+Running breadth-first search Model-Checking with fp 17 and seed 1830687773653210128 with 8 workers on 8 cores with 9102MB heap and 64MB offheap memory [pid: 12684] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 17.0.7 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /Users/ruimorais/rsnano-node/.claude/worktrees/rai-dsn-anon/RAI_LaTeX/tla/RaiHandoff.tla
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-63368724536059306/Naturals.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-63368724536059306/FiniteSets.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-63368724536059306/TLC.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-63368724536059306/_TLCTrace.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-63368724536059306/Sequences.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-63368724536059306/TLCExt.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-63368724536059306/Integers.tla (jar:file:/Users/ruimorais/.claude/jobs/ac623ae1/tmp/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module RaiHandoff
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module RaiHandoff
+Starting... (2026-11-30 13:15:47)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-30 13:15:48.
+Progress(15) at 2026-11-30 13:15:51: 112 631 states generated (112 631 s/min), 20 557 distinct states found (20 557 ds/min), 11 946 states left on queue.
+Progress(20) at 2026-11-30 13:16:51: 5 231 992 states generated (5 119 361 s/min), 886 973 distinct states found (866 416 ds/min), 381 469 states left on queue.
+Progress(22) at 2026-11-30 13:17:51: 11 633 688 states generated (6 401 696 s/min), 1 921 258 distinct states found (1 034 285 ds/min), 690 565 states left on queue.
+Progress(23) at 2026-11-30 13:18:51: 20 244 619 states generated (8 610 931 s/min), 3 258 360 distinct states found (1 337 102 ds/min), 941 847 states left on queue.
+Progress(25) at 2026-11-30 13:19:51: 28 393 504 states generated (8 148 885 s/min), 4 491 343 distinct states found (1 232 983 ds/min), 1 035 490 states left on queue.
+Progress(26) at 2026-11-30 13:20:51: 36 573 603 states generated (8 180 099 s/min), 5 711 197 distinct states found (1 219 854 ds/min), 1 011 060 states left on queue.
+Progress(27) at 2026-11-30 13:21:51: 44 346 225 states generated (7 772 622 s/min), 6 827 059 distinct states found (1 115 862 ds/min), 831 358 states left on queue.
+Progress(29) at 2026-11-30 13:22:51: 51 495 230 states generated (7 149 005 s/min), 7 744 966 distinct states found (917 907 ds/min), 493 927 states left on queue.
+Progress(35) at 2026-11-30 13:23:51: 57 891 569 states generated (6 396 339 s/min), 8 345 657 distinct states found (600 691 ds/min), 3 681 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 2.2E-5
+  based on the actual fingerprints:  val = 1.8E-6
+57922602 states generated, 8347138 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 38.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 3).
+Finished in 08min 04s at (2026-11-30 13:23:51)
+real 485,16
+user 3400,20
+sys 14,34

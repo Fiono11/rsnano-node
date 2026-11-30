@@ -35,6 +35,11 @@
 (* with a surviving record is ignored rather than making the selection     *)
 (* invalid, which only adds checkpoints; epoch 3 is not modelled, so       *)
 (* safety after S2 is checked as Theorem 6.4 for S2.                       *)
+(*                                                                         *)
+(* TERM <- TermOn adds the three termination rules (checkpoints decide, no *)
+(* early first vote at a contested position, the newcomer rule); see the   *)
+(* definition of TERM.  With RULE = FALSE it asks whether the early-vote   *)
+(* rule is still needed once every other rule is in place.                 *)
 (***************************************************************************)
 EXTENDS Naturals, FiniteSets, TLC
 
@@ -58,6 +63,29 @@ CrossOff == FALSE
 BIND        == "final"
 BindSettled == "settled"
 
+\* The termination rules of the paper (off by default, so that every
+\* configuration recorded before them stays reproducible).  A configuration
+\* turns all three on with CONSTANT TERM <- TermOn:
+\*  checkpoints decide: after installing S1, no first or final vote for a
+\*    block whose rival S1 keeps under a record, witness or not, unless the
+\*    block is final (here: a formable final certificate, which only adds
+\*    behaviours);
+\*  contested positions: no early first vote where the validator has seen
+\*    both blocks (S0 keeps nothing, so that is the only way here);
+\*  newcomers: a member of K2 outside K1 casts no early first vote.
+\* With TERM a validator votes only for a block it has seen; the adversary
+\* delivers blocks in any order (action See).
+TERM   == FALSE
+TermOn == TRUE
+
+\* The two halves of the early-vote rule, both RULE by default.  A
+\* configuration drops one with CONSTANT FASTRULE <- HalfOff (early first
+\* votes count toward the fast path) or CONSTANT WITRULE <- HalfOff (an early
+\* final vote needs no closing-epoch witness).
+FASTRULE == RULE
+WITRULE  == RULE
+HalfOff  == FALSE
+
 C       == K1 \cup K2
 Blocks  == {"X", "Y"}
 Other(b) == IF b = "X" THEN "Y" ELSE "X"
@@ -76,10 +104,11 @@ VARIABLES fv1,    \* epoch-1 first vote
           early,  \* that vote was cast before installing S1
           fn2,    \* "no"; "plain" final vote on the NC alone; "wit" final
                   \* vote released while holding the witness / after recheck
-          S1, S2
-vars == <<fv1, fn1, ph, fv2, early, fn2, S1, S2>>
+          S1, S2,
+          seen    \* blocks the validator has seen (constant {} without TERM)
+vars == <<fv1, fn1, ph, fv2, early, fn2, S1, S2, seen>>
 
-Local(v) == <<v \in K1, v \in K2, fv1[v], fn1[v], ph[v], fv2[v], early[v], fn2[v]>>
+Local(v) == <<v \in K1, v \in K2, fv1[v], fn1[v], ph[v], fv2[v], early[v], fn2[v], seen[v]>>
 View == <<[t \in {Local(v) : v \in C} |->
              Cardinality({v \in C : Local(v) = t})], S1, S2>>
 
@@ -98,7 +127,7 @@ Cert1(b) == \/ FV1(b) + 1 >= FAST
 FV2(b)   == Cardinality({v \in K2 : fv2[v] = b})
 FV2p(b)  == Cardinality({v \in K2 : fv2[v] = b /\ ~early[v]})
 NC2(b)   == FV2(b) + 1 >= Q
-FF2(b)   == (IF RULE THEN FV2p(b) ELSE FV2(b)) + 1 >= FAST
+FF2(b)   == (IF FASTRULE THEN FV2p(b) ELSE FV2(b)) + 1 >= FAST
 FC2(b)   == Cardinality({v \in K2 : fv2[v] = b /\ fn2[v] # "no"}) + 1 >= Q
 
 \* Rechecking b against the installed S1 (records in S1 have origin 1).
@@ -109,58 +138,73 @@ Final2(b)    == (FF2(b) \/ FC2(b)) /\ (OverlapOK(b) \/ PostValid(b))
 
 NoCk == [done |-> FALSE, fin |-> {}, locks |-> {}]
 
+\* Termination rules (TERM).
+Sees(v, b)    == ~TERM \/ b \in seen[v]
+Contested(v)  == seen[v] = Blocks
+EarlyOK(v)    == ~TERM \/ (v \in K1 /\ ~Contested(v))
+Decides(v, b) == \/ ~TERM
+                 \/ ~\E l \in S1.locks : l.b = Other(b)
+                 \/ Final2(b)
+
 Init ==
   /\ fv1 = [v \in C |-> "-"] /\ fn1 = [v \in C |-> FALSE]
   /\ ph = [v \in C |-> IF v \in K1 THEN "e1" ELSE "e2"]
   /\ fv2 = [v \in C |-> "-"] /\ early = [v \in C |-> FALSE]
   /\ fn2 = [v \in C |-> "no"]
   /\ S1 = NoCk /\ S2 = NoCk
+  /\ seen = [v \in C |-> {}]
+
+See(v, b) ==
+  /\ TERM /\ b \notin seen[v]
+  /\ seen' = [seen EXCEPT ![v] = @ \cup {b}]
+  /\ UNCHANGED <<fv1, fn1, ph, fv2, early, fn2, S1, S2>>
 
 Vote1(v, b) ==
-  /\ v \in K1 /\ ph[v] = "e1" /\ fv1[v] = "-"
+  /\ v \in K1 /\ ph[v] = "e1" /\ fv1[v] = "-" /\ Sees(v, b)
   /\ fv1' = [fv1 EXCEPT ![v] = b]
-  /\ UNCHANGED <<fn1, ph, fv2, early, fn2, S1, S2>>
+  /\ UNCHANGED <<fn1, ph, fv2, early, fn2, S1, S2, seen>>
 
 Final1(v) ==
   /\ v \in K1 /\ ph[v] = "e1" /\ fv1[v] # "-" /\ ~fn1[v] /\ NC1(fv1[v])
   /\ fn1' = [fn1 EXCEPT ![v] = TRUE]
-  /\ UNCHANGED <<fv1, ph, fv2, early, fn2, S1, S2>>
+  /\ UNCHANGED <<fv1, ph, fv2, early, fn2, S1, S2, seen>>
 
 Leave1(v) ==
   /\ v \in K1 /\ ph[v] = "e1"
   /\ ph' = [ph EXCEPT ![v] = "e2"]
-  /\ UNCHANGED <<fv1, fn1, fv2, early, fn2, S1, S2>>
+  /\ UNCHANGED <<fv1, fn1, fv2, early, fn2, S1, S2, seen>>
 
 Install(v) ==
   /\ v \in K2 /\ S1.done /\ ph[v] \in {"e1", "e2"}
   /\ ph' = [ph EXCEPT ![v] = "in"]
-  /\ UNCHANGED <<fv1, fn1, fv2, early, fn2, S1, S2>>
+  /\ UNCHANGED <<fv1, fn1, fv2, early, fn2, S1, S2, seen>>
 
 Vote2(v, b) ==
-  /\ v \in K2 /\ fv2[v] = "-"
+  /\ v \in K2 /\ fv2[v] = "-" /\ Sees(v, b)
   /\ \/ /\ ph[v] = "e2"                       \* early: cross-epoch guard
         /\ CROSS => fv1[v] \in {"-", b}
+        /\ EarlyOK(v)
         /\ early' = [early EXCEPT ![v] = TRUE]
      \/ /\ ph[v] = "in"                       \* after installing S1
-        /\ S1.fin = {} /\ PostValid(b)
+        /\ S1.fin = {} /\ PostValid(b) /\ Decides(v, b)
         /\ UNCHANGED early
   /\ fv2' = [fv2 EXCEPT ![v] = b]
-  /\ UNCHANGED <<fv1, fn1, ph, fn2, S1, S2>>
+  /\ UNCHANGED <<fv1, fn1, ph, fn2, S1, S2, seen>>
 
 FinalVote2(v) ==
   /\ v \in K2 /\ fv2[v] # "-" /\ fn2[v] = "no" /\ NC2(fv2[v])
   /\ \/ /\ ph[v] = "e2"
-        /\ IF RULE THEN /\ XW1(fv2[v])
+        /\ IF WITRULE THEN /\ XW1(fv2[v])
                         /\ fn2' = [fn2 EXCEPT ![v] = "wit"]
                    ELSE fn2' = [fn2 EXCEPT ![v] = "plain"]
-     \/ /\ ph[v] = "in" /\ PostValid(fv2[v])
+     \/ /\ ph[v] = "in" /\ PostValid(fv2[v]) /\ Decides(v, fv2[v])
         /\ fn2' = [fn2 EXCEPT ![v] = "wit"]
-  /\ UNCHANGED <<fv1, fn1, ph, fv2, early, S1, S2>>
+  /\ UNCHANGED <<fv1, fn1, ph, fv2, early, S1, S2, seen>>
 
 Leave2(v) ==
   /\ v \in K2 /\ ph[v] = "in" /\ ~S2.done
   /\ ph' = [ph EXCEPT ![v] = "out"]
-  /\ UNCHANGED <<fv1, fn1, fv2, early, fn2, S1, S2>>
+  /\ UNCHANGED <<fv1, fn1, fv2, early, fn2, S1, S2, seen>>
 
 -----------------------------------------------------------------------------
 \* Closure 1 (no inherited locks).
@@ -195,7 +239,7 @@ Close1 ==
             IN S1' = IF Fs # {} THEN [done |-> TRUE, fin |-> Fs, locks |-> {}]
                      ELSE IF Ns # {} THEN [done |-> TRUE, fin |-> Ns, locks |-> {}]
                      ELSE [done |-> TRUE, fin |-> {}, locks |-> new]
-  /\ UNCHANGED <<fv1, fn1, ph, fv2, early, fn2, S2>>
+  /\ UNCHANGED <<fv1, fn1, ph, fv2, early, fn2, S2, seen>>
 
 \* Closure 2, with Fix B and per-record discharge.
 Rep2(i) ==
@@ -250,10 +294,10 @@ Close2 ==
                              ELSE IF Ns # {}
                              THEN [done |-> TRUE, fin |-> Ns, locks |-> {}]
                              ELSE [done |-> TRUE, fin |-> {}, locks |-> surv \cup new]
-  /\ UNCHANGED <<fv1, fn1, ph, fv2, early, fn2, S1>>
+  /\ UNCHANGED <<fv1, fn1, ph, fv2, early, fn2, S1, seen>>
 
 Next ==
-  \/ \E v \in C, b \in Blocks : Vote1(v, b) \/ Vote2(v, b)
+  \/ \E v \in C, b \in Blocks : Vote1(v, b) \/ Vote2(v, b) \/ See(v, b)
   \/ \E v \in C : Final1(v) \/ Leave1(v) \/ Install(v) \/ FinalVote2(v) \/ Leave2(v)
   \/ Close1 \/ Close2
 
@@ -282,4 +326,8 @@ ProbeEarlyFinal == ~(\E b \in Blocks : Final2(b) /\ ~S1.done)
 ProbeDischarged == ~(S2.done /\ S1.locks # {} /\ \E b \in S2.fin :
                        \E l \in S1.locks : l.b = Other(b))
 ProbeTwoRecords == ~(\E l1, l2 \in S2.locks : l1.o # l2.o)
+\* With TERM: early first votes still happen, and so does an epoch-2 fast
+\* certificate that rests on them (no early-vote rule).
+ProbeTermEarly  == ~(\E v \in C : early[v])
+ProbeTermEarlyFF == ~(\E b \in Blocks : FV2(b) + 1 >= FAST /\ FV2p(b) + 1 < FAST)
 =============================================================================
