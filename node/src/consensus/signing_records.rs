@@ -131,6 +131,9 @@ pub struct SigningRecords {
     /// How long each kind of write took, waiting for the environment's one
     /// writer included, since the timings were last taken
     timings: std::sync::Mutex<std::collections::BTreeMap<&'static str, WriteTiming>>,
+    /// The last decided state written, which the next one is written over,
+    /// and how many changes were written since its snapshot
+    last_decided: std::sync::Mutex<Option<(ConsensusEpoch, Arc<EpochLedger>, u64)>>,
 }
 
 /// RAI: the writes of one kind since the timings were last taken
@@ -195,6 +198,8 @@ const EVIDENCE_VOTE: u8 = b'V';
 const EPOCHS: u8 = b'Z';
 const DECIDED: u8 = b'W';
 const DECIDED_STATE: u8 = b'D';
+/// A decided state as its change over the decided state of the epoch before
+const DECIDED_DELTA: u8 = b'X';
 const CLOSE: u8 = b'C';
 const NOTARIZATION_VOTE: u8 = b'N';
 /// This node's own signed first and final votes, by epoch and signature
@@ -203,6 +208,10 @@ const OWN_VOTE: u8 = b'O';
 /// oldest epoch still closing, and the one before it, which the overlap
 /// gate checks against
 const DECIDED_STATES_KEPT: u64 = 2;
+/// A decided state is written whole at least this often, every other one as
+/// its change over the one before: a restart applies at most this many
+/// changes, and an epoch's record costs what the epoch changed
+const DECIDED_SNAPSHOT_EVERY: u64 = 32;
 /// Records of old epochs deleted per transaction
 const FORGET_CHUNK: usize = 2000;
 /// RAI: how many epochs before the first one kept are looked at for durable
@@ -221,6 +230,7 @@ impl SigningRecords {
             drive_flush: DriveFlush::new_null(),
             notarization_bytes: AtomicU64::new(0),
             timings: Default::default(),
+            last_decided: Default::default(),
         })
     }
 
@@ -485,22 +495,56 @@ impl SigningRecords {
             txn.commit();
             let store = &self.bulk_store;
             let mut txn = self.bulk_env.begin_write();
-            for record in records {
-                if let Some(state) = &record.state {
-                    store.put(
-                        &mut txn,
-                        &epoch_key(DECIDED_STATE, record.epoch),
-                        &state.to_bytes(),
-                    );
-                }
+            let mut last = self.last_decided.lock().unwrap();
+            let mut written: Vec<&DecidedRecord> = records.iter().collect();
+            written.sort_by_key(|record| record.epoch);
+            for record in written {
+                let Some(state) = &record.state else {
+                    continue;
+                };
+                let delta = match &*last {
+                    Some((epoch, previous, since))
+                        if epoch.next() == record.epoch && since + 1 < DECIDED_SNAPSHOT_EVERY =>
+                    {
+                        state.delta_bytes(previous).map(|bytes| (bytes, since + 1))
+                    }
+                    _ => None,
+                };
+                let since = match delta {
+                    Some((bytes, since)) => {
+                        store.put(&mut txn, &epoch_key(DECIDED_DELTA, record.epoch), &bytes);
+                        since
+                    }
+                    None => {
+                        store.put(
+                            &mut txn,
+                            &epoch_key(DECIDED_STATE, record.epoch),
+                            &state.to_bytes(),
+                        );
+                        0
+                    }
+                };
+                *last = Some((record.epoch, state.clone(), since));
             }
-            let old: Vec<Vec<u8>> = store
+            drop(last);
+            // The oldest state kept is rebuilt from the latest snapshot at
+            // or before it: everything older goes
+            let oldest_kept = latest.as_u64().saturating_sub(DECIDED_STATES_KEPT - 1);
+            let snapshot = store
                 .with_prefix(&txn, &[DECIDED_STATE])
                 .into_iter()
+                .filter_map(|(key, _)| decode_epoch_key(&key))
+                .map(|epoch| epoch.as_u64())
+                .filter(|epoch| *epoch <= oldest_kept)
+                .max();
+            let old: Vec<Vec<u8>> = [DECIDED_STATE, DECIDED_DELTA]
+                .iter()
+                .flat_map(|prefix| store.with_prefix(&txn, &[*prefix]))
                 .map(|(key, _)| key)
                 .filter(|key| {
-                    decode_epoch_key(key)
-                        .is_some_and(|held| held.as_u64() + DECIDED_STATES_KEPT <= latest.as_u64())
+                    snapshot.is_some_and(|snapshot| {
+                        decode_epoch_key(key).is_some_and(|held| held.as_u64() < snapshot)
+                    })
                 })
                 .collect();
             for key in old {
@@ -696,6 +740,9 @@ impl SigningRecords {
         recovered.epochs = store
             .get(&txn, &[EPOCHS])
             .and_then(|bytes| decode_epochs(&bytes));
+        // A decided state is a snapshot or a change over the one before:
+        // the epochs are read in order and each state rebuilt from the last
+        let mut current: Option<(ConsensusEpoch, Arc<EpochLedger>)> = None;
         for (key, value) in store.with_prefix(&txn, &[DECIDED]) {
             let Some(epoch) = decode_epoch_key(&key) else {
                 continue;
@@ -703,11 +750,17 @@ impl SigningRecords {
             let Some(mut record) = decode_decided(epoch, &value) else {
                 continue;
             };
-            record.state = bulk
-                .get(&bulk_txn, &epoch_key(DECIDED_STATE, epoch))
-                .and_then(|bytes| EpochLedger::from_bytes(&bytes))
+            let rebuilt = match bulk.get(&bulk_txn, &epoch_key(DECIDED_STATE, epoch)) {
+                Some(bytes) => EpochLedger::from_bytes(&bytes),
+                None => bulk
+                    .get(&bulk_txn, &epoch_key(DECIDED_DELTA, epoch))
+                    .zip(current.as_ref().filter(|(held, _)| held.next() == epoch))
+                    .and_then(|(bytes, (_, previous))| EpochLedger::with_delta(previous, &bytes)),
+            };
+            record.state = rebuilt
                 .filter(|state| state.state_hash() == record.state_hash)
                 .map(Arc::new);
+            current = record.state.clone().map(|state| (epoch, state));
             recovered.decided.push(record);
         }
         recovered
@@ -1121,7 +1174,7 @@ fn decode_items(bytes: &[u8]) -> Option<Vec<Item>> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::consensus::election::{CertifiedBlock, CertifiedStatus, ResidualKind};
+    use crate::consensus::election::{CertifiedBlock, CertifiedStatus, PlacedBlock, ResidualKind};
     use rsnano_types::{PrivateKey, VoteKind};
 
     /// RAI: the records survive closing the environment and opening it
@@ -1304,6 +1357,51 @@ mod tests {
         assert_eq!(loaded[0].closed, decided(0).closed);
         assert_eq!(loaded[1], decided(1));
         assert_eq!(loaded[2], decided(2));
+    }
+
+    #[test]
+    fn decided_states_are_written_as_changes_and_rebuilt_on_load() {
+        let records = SigningRecords::new_null();
+        let mut states = vec![EpochLedger::new()];
+        for epoch in 1..=4u64 {
+            let mut next = states.last().unwrap().derivation_start();
+            for account in 1..=3u64 {
+                next.finalize_genesis_block(
+                    AccountSlot::new(Account::from(account), epoch),
+                    PlacedBlock::new(
+                        BlockHash::from(account * 100 + epoch),
+                        BlockHash::from(account * 100 + epoch - 1),
+                    ),
+                );
+            }
+            next.retain_for_test(
+                AccountSlot::new(Account::from(9), epoch),
+                BlockHash::from(900 + epoch),
+                BlockHash::ZERO,
+            );
+            states.push(next);
+        }
+        let decided = |epoch: usize| DecidedRecord {
+            epoch: ConsensusEpoch::new(epoch as u64),
+            closed: None,
+            state_hash: states[epoch].state_hash(),
+            state: Some(Arc::new(states[epoch].clone())),
+            frontiers: Vec::new(),
+        };
+        for epoch in 1..=4 {
+            records.write_decided(&[decided(epoch)]);
+        }
+
+        let keys = |prefix: u8| {
+            let txn = records.bulk_env.begin_read();
+            records.bulk_store.with_prefix(&txn, &[prefix]).len()
+        };
+        assert_eq!(keys(DECIDED_STATE), 1);
+        assert_eq!(keys(DECIDED_DELTA), 3);
+        let loaded = records.load().decided;
+        assert_eq!(loaded.len(), 4);
+        assert_eq!(loaded[2].state.as_deref(), Some(&states[3]));
+        assert_eq!(loaded[3].state.as_deref(), Some(&states[4]));
     }
 
     #[test]

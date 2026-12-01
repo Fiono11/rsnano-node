@@ -861,6 +861,44 @@ impl EpochLedger {
         bytes
     }
 
+    /// RAI: this state as its change over `previous`, for the durable
+    /// record: the slots finalized beyond it and the whole retained part,
+    /// in the format of `to_bytes`. None if this state is not `previous`
+    /// with finalized slots added.
+    pub fn delta_bytes(&self, previous: &EpochLedger) -> Option<Vec<u8>> {
+        let fresh = self
+            .finalized_beyond(previous)
+            .map(<[AccountSlot]>::to_vec)
+            .or_else(|| self.finalized_since(previous))?;
+        let mut delta = EpochLedger {
+            part: true,
+            ..EpochLedger::new()
+        };
+        for slot in fresh {
+            delta.insert_finalized(slot, self.finalized[&slot]);
+        }
+        delta.notarized = self.notarized.clone();
+        delta.locks = self.locks.clone();
+        Some(delta.to_bytes())
+    }
+
+    /// The state `delta_bytes` described over `previous`; None for bytes it
+    /// did not write or that finalize a slot `previous` already holds
+    pub fn with_delta(previous: &EpochLedger, bytes: &[u8]) -> Option<EpochLedger> {
+        let delta = Self::from_bytes(bytes)?;
+        let mut state = previous.clone();
+        state.fresh = FreshFinals::default();
+        for (slot, block) in &delta.finalized {
+            if state.finalized.contains_key(slot) {
+                return None;
+            }
+            state.insert_finalized(*slot, *block);
+        }
+        state.notarized = delta.notarized;
+        state.locks = delta.locks;
+        Some(state)
+    }
+
     /// The state `to_bytes` wrote; None for bytes it did not write
     pub fn from_bytes(bytes: &[u8]) -> Option<Self> {
         let mut reader = ByteReader(bytes);

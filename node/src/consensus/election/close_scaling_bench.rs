@@ -103,6 +103,9 @@ fn close_steps(size: usize, epoch: usize) -> Vec<(&'static str, Duration)> {
     timed("frontier_scan", &mut steps, &mut || {
         std::hint::black_box(next.frontier_entries().filter(|(_, (h, _))| *h > 2).count());
     });
+    timed("durable_delta", &mut steps, &mut || {
+        std::hint::black_box(next.delta_bytes(&previous));
+    });
     timed("to_bytes", &mut steps, &mut || {
         std::hint::black_box(next.to_bytes());
     });
