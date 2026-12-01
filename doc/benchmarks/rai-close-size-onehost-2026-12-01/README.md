@@ -42,7 +42,7 @@ single thread, ms. Paper build = the same benchmark on the code of rai_dsn_anon.
 | frontiers (committee) | 5 / 21 / 91 | 0.4 / 7 / 29 (scan of the kept map) |
 | derivation_start (state copy) | 2 / 5 / 19 | 1.3 / 0.4 / 1.4 |
 | finalize the epoch's blocks (incl. set hash) | ~2 (no hash) | 16 / 25 / 29 |
-| to_bytes (durable record) | 1 / 4 / 14 | 1 / 21 / 89 (still whole state) |
+| durable record per epoch | to_bytes 1 / 4 / 14 | delta_bytes 3.6 / 5.0 / 6.5 (whole snapshot every 32 epochs) |
 
 ## A/B on the 14-epoch run (`ab/`)
 
@@ -56,3 +56,11 @@ layers, LtHash16 for d_e) against the paper build, seeds 1-3, runs alternated on
 
 Earlier variants of the branch (all-persistent EpochLedger) were 6-20% slower; the standard-map
 EpochLedger matched the paper build but loses the sharing.
+
+## Durable record as deltas (rai_state_share, after the A/B)
+
+The decided state is written as its change over the previous epoch's, with a whole snapshot every
+32 epochs (commit "perf(rai): the durable decided state is written as each epoch's change").
+A local run on that build with a validator killed 20 s into the load (`--restart 2:at:20
+--restart-down-ms 5000`, 40,000 blocks, 10% forks) settled; the restarted node restored two decided
+states and the audit found no conflicting signature.
