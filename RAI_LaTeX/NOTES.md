@@ -276,3 +276,10 @@ Weak reject (continue to revision), read on the PDF before the six-validator rer
 - Extended version: ORIGIN switch, Resolve4_new_* sentence (was "have not been run"), MAXKEEP sentence, app:open paragraph, TLC table rows, commit hashes replaced by "one build"/"a second"/"a later build".
 - Body ends on page 11; AI Tool Usage moved to page 12 (outside the limit), main.pdf 13 pages. Supplement overfull boxes unchanged from before.
 - Not changed: abstract "We prove" (full proofs are in the extended version; 150-word limit), the ChatGPT model name in AI Tool Usage (authors' knowledge), epoch-length sweep and other fleet items.
+
+## Close size, restarts on the current build (Dec 1 2026)
+
+- Restart-wan set rerun on the build of the main text plus the close catch-up fix (branch `rai_rerun`, record `gcp-restart-wan-rerun-2026-12-01`): 12/12 settled, 0 conflicts among correct validators. Main text: the Prototype paragraph no longer lists the restart runs among the older builds ("the restart runs add a catch-up fix"); restarts paragraph "within 25 s" (was 18). Extended version: six-region restart paragraph, Table restart-wan, defect paragraph (asked the four to six peers it was connected to), Departure 7 and the settled-votes appendix count the restart runs as having every rule, reproduction names the new record.
+- Close size (record `rai-close-size-onehost-2026-12-01`): main text Epoch length paragraph says a close grows by about 0.12 ms per block on one host; extended version paragraph "Epoch size and ledger size" in the close-cost appendix (epoch size, ledger growth on the paper build, the later build `rai_state_share` with persistent maps + LtHash: per-step state work 17-90 ms from 50k to 3.2M entries, closes within 2% on 3 seeds).
+- Twelve-validator reruns not run: their records show 2,630 GB of outbound traffic (~EUR 200 at GCP egress prices) against EUR 52 of credit.
+- Layout: body ends on page 11 (the first version of the main-text sentence pushed two lines onto page 12).

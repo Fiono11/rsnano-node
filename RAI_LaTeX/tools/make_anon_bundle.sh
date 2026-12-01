@@ -24,6 +24,8 @@ records=(
   rai-ownlane-rotation-byz-2026-11-02
   rai-rule2-rotation-2026-10-29
   gcp-restart-wan-fix-2026-11-23
+  gcp-restart-wan-rerun-2026-12-01
+  rai-close-size-onehost-2026-12-01
   gcp-n12-backpressure-ab-2026-11-27
 )
 

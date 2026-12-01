@@ -1,0 +1,133 @@
+{
+  "sets": [
+    "restart-wan"
+  ],
+  "arms": {
+    "rai": {
+      "bin_dir": "/home/fiono8199/bin-rr/rai",
+      "flags": [
+        "--timeout=480",
+        "--stall-abort=90",
+        "--drain-limit=15",
+        "--settle-timeout=600",
+        "--fork-grace-stall=180",
+        "--hosts=/home/fiono8199/hosts-r7.txt"
+      ]
+    }
+  },
+  "started": 1796127249.428435,
+  "runs": [
+    {
+      "variant": "fork10-restart",
+      "rate": 2000,
+      "arm": "rai",
+      "rep": 1,
+      "status": "exit 1",
+      "seconds": 342
+    },
+    {
+      "variant": "fork10-restart",
+      "rate": 2000,
+      "arm": "rai",
+      "rep": 1,
+      "status": "settled",
+      "seconds": 314
+    },
+    {
+      "variant": "fork5-restart-two",
+      "rate": 2000,
+      "arm": "rai",
+      "rep": 1,
+      "status": "settled",
+      "seconds": 334
+    },
+    {
+      "variant": "fork5-handoff-crash",
+      "rate": 2000,
+      "arm": "rai",
+      "rep": 1,
+      "status": "failed",
+      "seconds": 624
+    },
+    {
+      "variant": "fork5-handoff-crash",
+      "rate": 2000,
+      "arm": "rai",
+      "rep": 1,
+      "status": "settled",
+      "seconds": 381
+    },
+    {
+      "variant": "fork5-handoff-crash-byznode",
+      "rate": 2000,
+      "arm": "rai",
+      "rep": 1,
+      "status": "settled",
+      "seconds": 825
+    },
+    {
+      "variant": "fork10-restart",
+      "rate": 2000,
+      "arm": "rai",
+      "rep": 2,
+      "status": "settled",
+      "seconds": 309
+    },
+    {
+      "variant": "fork5-restart-two",
+      "rate": 2000,
+      "arm": "rai",
+      "rep": 2,
+      "status": "settled",
+      "seconds": 340
+    },
+    {
+      "variant": "fork5-handoff-crash",
+      "rate": 2000,
+      "arm": "rai",
+      "rep": 2,
+      "status": "settled",
+      "seconds": 432
+    },
+    {
+      "variant": "fork5-handoff-crash-byznode",
+      "rate": 2000,
+      "arm": "rai",
+      "rep": 2,
+      "status": "settled",
+      "seconds": 383
+    },
+    {
+      "variant": "fork10-restart",
+      "rate": 2000,
+      "arm": "rai",
+      "rep": 3,
+      "status": "settled",
+      "seconds": 311
+    },
+    {
+      "variant": "fork5-restart-two",
+      "rate": 2000,
+      "arm": "rai",
+      "rep": 3,
+      "status": "settled",
+      "seconds": 333
+    },
+    {
+      "variant": "fork5-handoff-crash",
+      "rate": 2000,
+      "arm": "rai",
+      "rep": 3,
+      "status": "settled",
+      "seconds": 433
+    },
+    {
+      "variant": "fork5-handoff-crash-byznode",
+      "rate": 2000,
+      "arm": "rai",
+      "rep": 3,
+      "status": "settled",
+      "seconds": 429
+    }
+  ]
+}
