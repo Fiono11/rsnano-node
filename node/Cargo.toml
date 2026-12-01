@@ -50,6 +50,8 @@ anyhow = "1"
 libc = "0.2"
 bitvec = "1"
 blake2 = "0.10.6"
+imbl = "7.0.2"
+chacha20 = { version = "0.10", default-features = false, features = ["rng"] }
 bounded-vec-deque = "0"
 chrono = "0"
 dirs = "6"

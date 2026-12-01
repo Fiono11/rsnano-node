@@ -991,7 +991,7 @@ impl ActiveElectionsContainer {
         }
         let mut frontiers = Vec::new();
         let mut missing = Vec::new();
-        for (account, (height, hash)) in state.frontiers() {
+        for (account, (height, hash)) in state.frontier_entries() {
             if self
                 .committees
                 .counted_height(&account)
@@ -1556,12 +1556,18 @@ impl ActiveElectionsContainer {
         step("hash", &mut steps);
         // Laid over the base of this epoch's reports when the state records
         // what it finalized beyond the predecessor; built afresh otherwise
-        let next_base = match (
-            self.report_bases.get(&epoch),
-            self.epoch_previous_state(epoch),
-        ) {
-            (Some(base), Some(previous)) if let Some(fresh) = state.finalized_beyond(&previous) => {
-                let (next, projected) = state.next_report_base(base, fresh);
+        // What the state finalized beyond its predecessor: recorded by the
+        // derivation, or compared for a state fetched from another replica
+        let fresh: Option<Vec<AccountSlot>> =
+            self.epoch_previous_state(epoch).and_then(|previous| {
+                state
+                    .finalized_beyond(&previous)
+                    .map(<[AccountSlot]>::to_vec)
+                    .or_else(|| state.finalized_since(&previous))
+            });
+        let next_base = match (self.report_bases.get(&epoch), fresh) {
+            (Some(base), Some(fresh)) => {
+                let (next, projected) = state.next_report_base(base, &fresh);
                 #[cfg(feature = "rai_protocol")]
                 if !projected {
                     diagnostic!("REPORT_BASE_UNPROJECTED entries={}", next.len());
@@ -4706,9 +4712,8 @@ impl ActiveElectionsContainer {
         let mut complete = base
             .map(crate::consensus::election::CertifiedState::over)
             .unwrap_or_default();
-        for (block, entry) in certified.entries() {
-            complete.certify(*block, entry.previous, entry.status);
-        }
+        // Over the same base, only what the epoch changed is certified anew
+        complete.certify_all(certified);
         complete.project_final_prefixes();
         let residual =
             ResidualVotes::derive_with(&complete, residual.entries(), &|block, parent| {
@@ -5265,6 +5270,23 @@ fn finalized_item(
 }
 
 impl EpochCertifiedParts {
+    /// The parts of an epoch whose instances all finalized in it and left
+    /// the AEC, for tests
+    #[cfg(test)]
+    pub(crate) fn finalized_only_for_test(
+        base: Option<Arc<crate::consensus::election::CertifiedState>>,
+        finalized: Vec<(crate::consensus::election::CertifiedBlock, BlockHash)>,
+    ) -> Self {
+        Self {
+            base,
+            finalized: finalized
+                .into_iter()
+                .map(|(block, previous)| (block, previous, true))
+                .collect(),
+            live: Vec::new(),
+        }
+    }
+
     pub fn build(self) -> crate::consensus::election::CertifiedState {
         use crate::consensus::election::{CertifiedState, CertifiedStatus};
         let mut certified = self

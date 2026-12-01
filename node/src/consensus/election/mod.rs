@@ -1,5 +1,7 @@
 mod block_tallies;
 mod certified_state;
+#[cfg(test)]
+mod close_scaling_bench;
 mod committee;
 mod confirmed_election;
 mod election;
@@ -9,6 +11,7 @@ mod epoch_ledger;
 mod epoch_value;
 mod final_state;
 mod kudzu;
+mod layer_map;
 mod manifest;
 mod overlap_certificate;
 mod rateless;

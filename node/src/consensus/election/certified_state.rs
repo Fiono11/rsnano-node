@@ -1,13 +1,17 @@
 use std::{
-    collections::{BTreeMap, BTreeSet, btree_map},
+    collections::{BTreeMap, BTreeSet},
     iter::Peekable,
     ops::RangeBounds,
-    sync::{Arc, OnceLock},
+    sync::{Arc, LazyLock, OnceLock},
 };
 
+use imbl::OrdMap;
 use rsnano_types::{Account, Blake2HashBuilder, BlockHash, ConsensusEpoch, PublicKey};
 
-use super::{ITEM_SIZE, Item, Recovered};
+use super::{
+    ITEM_SIZE, Item, Recovered,
+    layer_map::{LayerMap, LayerRange},
+};
 
 /// RAI: what a validator has locally constructed for a block of one epoch.
 /// The statuses are ordered: a block enters the certified tree notarized and
@@ -108,10 +112,10 @@ pub struct CertifiedState {
     base: Option<Arc<CertifiedState>>,
     /// Without a base, every entry. Over a base, the entries added or
     /// changed (Some) and those of the base removed (None)
-    delta: BTreeMap<CertifiedBlock, Option<Certification>>,
+    delta: LayerMap<CertifiedBlock, Option<Certification>>,
     /// The block hashes the entries name, with the tag of each: G excludes
     /// a vote for one tagged N or F. Over a base, the changes to its index
-    hashes: BTreeMap<BlockHash, Option<Indexed>>,
+    hashes: LayerMap<BlockHash, Option<Indexed>>,
     /// The XOR of the entry digests, so that a status upgrade or an added
     /// block is a constant-time update of the root
     digest: [u8; 32],
@@ -119,7 +123,7 @@ pub struct CertifiedState {
     /// Without a base: no change since the last prefix projection
     projected: bool,
     /// The entries not finalized, once asked for; a change forgets them
-    unfinalized: OnceLock<BTreeMap<CertifiedBlock, Option<Certification>>>,
+    unfinalized: OnceLock<OrdMap<CertifiedBlock, Option<Certification>>>,
 }
 
 impl PartialEq for CertifiedState {
@@ -147,8 +151,8 @@ impl CertifiedState {
             digest: base.digest,
             len: base.len,
             base: Some(base),
-            delta: BTreeMap::new(),
-            hashes: BTreeMap::new(),
+            delta: LayerMap::local(),
+            hashes: LayerMap::local(),
             projected: false,
             unfinalized: OnceLock::new(),
         }
@@ -156,11 +160,46 @@ impl CertifiedState {
 
     /// The same entries without a base
     pub fn flattened(&self) -> Self {
-        let mut flat = Self::new();
-        for (block, entry) in self.entries() {
-            flat.set(*block, *entry);
+        let Some(base) = &self.base else {
+            let mut flat = self.clone();
+            flat.projected = false;
+            return flat;
+        };
+        // The base's maps are shared, not copied: only the changes are
+        // written into them
+        let mut delta = LayerMap::Shared(base.delta.clone().into_shared());
+        let mut hashes = LayerMap::Shared(base.hashes.clone().into_shared());
+        Self::apply_changes(&mut delta, &mut hashes, &self.delta, &self.hashes);
+        Self {
+            base: None,
+            delta,
+            hashes,
+            digest: self.digest,
+            len: self.len,
+            projected: false,
+            unfinalized: OnceLock::from(self.unfinalized_state().clone()),
         }
-        flat
+    }
+
+    /// Writes a layer's changes into the maps of its base
+    fn apply_changes(
+        delta: &mut LayerMap<CertifiedBlock, Option<Certification>>,
+        hashes: &mut LayerMap<BlockHash, Option<Indexed>>,
+        changed: &LayerMap<CertifiedBlock, Option<Certification>>,
+        changed_hashes: &LayerMap<BlockHash, Option<Indexed>>,
+    ) {
+        for (block, entry) in changed {
+            match entry {
+                Some(entry) => delta.insert(*block, Some(*entry)),
+                None => delta.remove(block),
+            };
+        }
+        for (hash, indexed) in changed_hashes {
+            match indexed {
+                Some(indexed) => hashes.insert(*hash, Some(*indexed)),
+                None => hashes.remove(hash),
+            };
+        }
     }
 
     /// Whether the two states are laid over the same shared base
@@ -228,14 +267,13 @@ impl CertifiedState {
         &self,
         range: impl RangeBounds<CertifiedBlock> + Clone,
     ) -> Entries<'_> {
-        static NONE: BTreeMap<CertifiedBlock, Option<Certification>> = BTreeMap::new();
         let kept = self
             .base
             .as_ref()
             .map(|base| base.unfinalized_state())
-            .unwrap_or(&NONE);
+            .unwrap_or(&NO_ENTRIES);
         Entries {
-            base: kept.range(range.clone()).peekable(),
+            base: LayerRange::Shared(kept.range(range.clone())).peekable(),
             delta: self.delta.range(range).peekable(),
         }
     }
@@ -249,25 +287,21 @@ impl CertifiedState {
         let mut projected = self.clone();
         projected.project_final_prefixes();
         let is_projected = projected.root() == self.root();
+        // Carried over from the base, the changes applied: no scan of the
+        // whole history
+        let unfinalized = self
+            .base
+            .is_some()
+            .then(|| self.unfinalized_state().clone())
+            .unwrap_or_default();
         let Some(base) = self.base else {
             let mut flat = self;
             flat.projected = is_projected;
             return (flat, is_projected);
         };
-        let mut delta = base.delta.clone();
-        let mut hashes = base.hashes.clone();
-        for (block, entry) in self.delta {
-            match entry {
-                Some(entry) => delta.insert(block, Some(entry)),
-                None => delta.remove(&block),
-            };
-        }
-        for (hash, indexed) in self.hashes {
-            match indexed {
-                Some(indexed) => hashes.insert(hash, Some(indexed)),
-                None => hashes.remove(&hash),
-            };
-        }
+        let mut delta = LayerMap::Shared(base.delta.clone().into_shared());
+        let mut hashes = LayerMap::Shared(base.hashes.clone().into_shared());
+        Self::apply_changes(&mut delta, &mut hashes, &self.delta, &self.hashes);
         (
             Self {
                 base: None,
@@ -276,7 +310,7 @@ impl CertifiedState {
                 digest: self.digest,
                 len: self.len,
                 projected: is_projected,
-                unfinalized: OnceLock::new(),
+                unfinalized: OnceLock::from(unfinalized),
             },
             is_projected,
         )
@@ -308,12 +342,31 @@ impl CertifiedState {
             .filter_map(|(block, entry)| entry.as_ref().map(|entry| (block, entry)))
     }
 
-    fn unfinalized_state(&self) -> &BTreeMap<CertifiedBlock, Option<Certification>> {
-        self.unfinalized.get_or_init(|| {
-            self.entries()
-                .filter(|(_, entry)| !entry.status.is_finalized())
-                .map(|(block, entry)| (*block, Some(*entry)))
-                .collect()
+    fn unfinalized_state(&self) -> &OrdMap<CertifiedBlock, Option<Certification>> {
+        // Over a base, the base's set with this layer's changes: what the
+        // epoch changed, not the whole history
+        self.unfinalized.get_or_init(|| match &self.base {
+            Some(base) => {
+                let mut kept = base.unfinalized_state().clone();
+                for (block, entry) in &self.delta {
+                    match entry {
+                        Some(entry) if !entry.status.is_finalized() => {
+                            kept.insert(*block, Some(*entry))
+                        }
+                        _ => kept.remove(block),
+                    };
+                }
+                kept
+            }
+            None => self
+                .delta
+                .iter()
+                .filter_map(|(block, entry)| {
+                    entry
+                        .filter(|entry| !entry.status.is_finalized())
+                        .map(|entry| (*block, Some(entry)))
+                })
+                .collect(),
         })
     }
 
@@ -384,12 +437,11 @@ impl CertifiedState {
     /// The entries in a range of blocks, in canonical order
     pub fn entries_in(&self, range: impl RangeBounds<CertifiedBlock> + Clone) -> Entries<'_> {
         Entries {
-            base: self
-                .base
-                .as_ref()
-                .map(|base| base.delta.range(range.clone()))
-                .unwrap_or_default()
-                .peekable(),
+            base: match &self.base {
+                Some(base) => base.delta.range(range.clone()),
+                None => LayerRange::Shared(NO_ENTRIES.range(range.clone())),
+            }
+            .peekable(),
             delta: self.delta.range(range).peekable(),
         }
     }
@@ -450,7 +502,7 @@ impl CertifiedState {
         changed.extend(
             self.delta
                 .keys()
-                .filter(|block| !other.delta.contains_key(block))
+                .filter(|block| !other.delta.contains_key(*block))
                 .filter_map(|block| Some((*block, other.certification(block)?))),
         );
         for (block, entry) in changed {
@@ -649,9 +701,15 @@ struct Indexed {
 
 /// The entries of a `CertifiedState` in canonical order: the base's, merged
 /// with what the state changes over it
+/// The entries of a state without a base layer under it
+static NO_ENTRIES: LazyLock<OrdMap<CertifiedBlock, Option<Certification>>> =
+    LazyLock::new(OrdMap::new);
+
+type EntryRange<'a> = LayerRange<'a, CertifiedBlock, Option<Certification>>;
+
 pub struct Entries<'a> {
-    base: Peekable<btree_map::Range<'a, CertifiedBlock, Option<Certification>>>,
-    delta: Peekable<btree_map::Range<'a, CertifiedBlock, Option<Certification>>>,
+    base: Peekable<EntryRange<'a>>,
+    delta: Peekable<EntryRange<'a>>,
 }
 
 impl<'a> Iterator for Entries<'a> {

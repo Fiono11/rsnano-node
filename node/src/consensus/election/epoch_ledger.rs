@@ -3,6 +3,9 @@ use std::{
     sync::Arc,
 };
 
+use imbl::OrdMap;
+
+use super::layer_map::TwoLayerMap;
 use rsnano_types::{Account, Amount, Blake2HashBuilder, BlockHash, ConsensusEpoch, PublicKey};
 
 use super::{Certification, CertifiedBlock, CertifiedState, ResidualKind, ResidualVotes};
@@ -193,17 +196,29 @@ pub fn discharged(
 /// The blocks of a branch by height, from a block down to finalized history
 pub type Branch = BTreeMap<u64, BlockHash>;
 
+/// The maps are persistent: a copy shares what it does not change, so that
+/// a derivation, a report base and an installation cost what the epoch
+/// changed, not the whole finalized history.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct EpochLedger {
     /// The finalized block at a slot, by account finalization or by the
     /// epoch decision
-    finalized: BTreeMap<AccountSlot, PlacedBlock>,
+    finalized: TwoLayerMap<AccountSlot, PlacedBlock>,
     /// The conflicting blocks a slot kept: checkpoint-notarized, provisional,
     /// with no application effect
     notarized: BTreeMap<AccountSlot, BTreeSet<PlacedBlock>>,
     /// The lock records of each lock target. A retained block without an
     /// entry is held as an ancestor of one.
     locks: BTreeMap<BlockHash, BTreeSet<LockRecord>>,
+    /// The set hash of `finalized`, kept up to date with it
+    finalized_hash: SetHash,
+    /// The frontier of each account in `finalized`: its highest finalized
+    /// height with every height below it finalized, kept up to date with it
+    frontiers: OrdMap<Account, (u64, BlockHash)>,
+    /// One account's part of a state (`account_part`): a derivation of the
+    /// account reads and writes it, and nothing hashes it or counts its
+    /// frontiers, so neither is kept
+    part: bool,
     /// While a derivation tracks them, the slots it finalized beyond its
     /// predecessor
     fresh: FreshFinals,
@@ -236,6 +251,29 @@ impl EpochLedger {
                 .iter()
                 .all(|slot| !previous.finalized.contains_key(slot)))
         .then_some(fresh)
+    }
+
+    /// RAI: what this state finalized beyond `previous`, whether or not a
+    /// derivation recorded it (a state fetched from another replica does
+    /// not): the slots finalized here and not there. None if `previous`
+    /// finalized anything this state does not hold as it is. A comparison
+    /// skips what the two states share.
+    pub fn finalized_since(&self, previous: &EpochLedger) -> Option<Vec<AccountSlot>> {
+        let mut fresh = Vec::new();
+        let mut held = previous.finalized.iter().peekable();
+        for (slot, block) in &self.finalized {
+            match held.peek() {
+                Some((at, placed)) if *at == slot => {
+                    if *placed != block {
+                        return None;
+                    }
+                    held.next();
+                }
+                Some((at, _)) if *at < slot => return None,
+                _ => fresh.push(*slot),
+            }
+        }
+        held.peek().is_none().then_some(fresh)
     }
 
     /// RAI: the report base of the epoch after this state, from the base
@@ -337,8 +375,7 @@ impl EpochLedger {
     /// The height of the account's finalized tip
     pub fn finalized_depth(&self, account: Account) -> Option<u64> {
         self.finalized
-            .range(AccountSlot::new(account, 0)..=AccountSlot::new(account, u64::MAX))
-            .next_back()
+            .last_in(AccountSlot::new(account, 0)..=AccountSlot::new(account, u64::MAX))
             .map(|(s, _)| s.height)
     }
 
@@ -512,10 +549,27 @@ impl EpochLedger {
                 }
             }
         }
-        for blocks in self.notarized.range_mut(range).map(|(_, blocks)| blocks) {
+        let slots: Vec<AccountSlot> = self.notarized.range(range).map(|(slot, _)| *slot).collect();
+        for slot in slots {
+            let blocks = self.notarized.get_mut(&slot).expect("listed above");
             blocks.retain(|block| kept.contains(&block.hash));
+            if blocks.is_empty() {
+                self.notarized.remove(&slot);
+            }
         }
-        self.notarized.retain(|_, blocks| !blocks.is_empty());
+    }
+
+    /// Drops the slots left with no retained block
+    fn drop_empty_retained(&mut self) {
+        let empty: Vec<AccountSlot> = self
+            .notarized
+            .iter()
+            .filter(|(_, blocks)| blocks.is_empty())
+            .map(|(slot, _)| *slot)
+            .collect();
+        for slot in empty {
+            self.notarized.remove(&slot);
+        }
     }
 
     /// Whether a block retained at a position carries a recovery record of
@@ -628,33 +682,129 @@ impl EpochLedger {
     /// to the whole supply when every account is counted once, so there is no
     /// headroom for counting anything twice.
     pub fn frontiers(&self) -> BTreeMap<Account, (u64, BlockHash)> {
-        let mut frontiers: BTreeMap<Account, (u64, BlockHash)> = BTreeMap::new();
+        self.frontier_entries().collect()
+    }
+
+    /// `frontiers`, read from the map kept with the finalized blocks
+    pub fn frontier_entries(&self) -> impl Iterator<Item = (Account, (u64, BlockHash))> + '_ {
+        self.frontiers
+            .iter()
+            .map(|(account, frontier)| (*account, *frontier))
+    }
+
+    /// A whole finalized history at once, as read back from bytes: the set
+    /// hash is summed on every core and the frontiers found in one pass
+    fn set_finalized(&mut self, blocks: Vec<(AccountSlot, PlacedBlock)>) {
+        let threads = std::thread::available_parallelism().map_or(1, |n| n.get());
+        let chunk = blocks.len().div_ceil(threads).max(1);
+        let sums: Vec<SetHash> = std::thread::scope(|scope| {
+            let workers: Vec<_> = blocks
+                .chunks(chunk)
+                .map(|part| {
+                    scope.spawn(move || {
+                        let mut sum = SetHash::default();
+                        for (slot, block) in part {
+                            sum.add(&finalized_item(slot, block));
+                        }
+                        sum
+                    })
+                })
+                .collect();
+            workers
+                .into_iter()
+                .map(|w| w.join().expect("set hash worker"))
+                .collect()
+        });
+        for sum in sums {
+            self.finalized_hash.combine(&sum);
+        }
+        self.finalized = blocks.into_iter().collect();
+        // Each account's slots come in height order: its frontier advances
+        // while the chain has no gap
+        self.frontiers = OrdMap::new();
+        let mut walk: Option<(Account, u64, BlockHash)> = None;
         for (slot, block) in &self.finalized {
-            let entry = frontiers
-                .entry(slot.account)
-                .or_insert((0, BlockHash::ZERO));
-            // The finalized slots of an account are walked in height order,
-            // so the frontier advances only while the chain has no gap
-            if slot.height == entry.0 + 1 {
-                *entry = (slot.height, block.hash);
+            match &mut walk {
+                Some((account, height, hash)) if *account == slot.account => {
+                    if slot.height == *height + 1 {
+                        (*height, *hash) = (slot.height, block.hash);
+                    }
+                }
+                _ => {
+                    if let Some((account, height, hash)) = walk.take()
+                        && height > 0
+                    {
+                        self.frontiers.insert(account, (height, hash));
+                    }
+                    walk = Some(if slot.height == 1 {
+                        (slot.account, 1, block.hash)
+                    } else {
+                        (slot.account, 0, BlockHash::ZERO)
+                    });
+                }
             }
         }
-        frontiers.retain(|_, (height, _)| *height > 0);
-        frontiers
+        if let Some((account, height, hash)) = walk
+            && height > 0
+        {
+            self.frontiers.insert(account, (height, hash));
+        }
+    }
+
+    /// Finalizes a block at a slot and keeps the set hash and the account's
+    /// frontier up to date. The block held at the slot before, if any.
+    fn insert_finalized(&mut self, slot: AccountSlot, block: PlacedBlock) -> Option<PlacedBlock> {
+        let held = self.finalized.insert(slot, block);
+        if held == Some(block) || self.part {
+            return held;
+        }
+        if let Some(held) = held {
+            self.finalized_hash.remove(&finalized_item(&slot, &held));
+        }
+        self.finalized_hash.add(&finalized_item(&slot, &block));
+        self.refresh_frontier(slot, held.is_some());
+        held
+    }
+
+    /// The frontier of `slot.account` after its slot changed: it advances
+    /// while the chain has no gap, and a replaced block is walked again from
+    /// the account's first height
+    fn refresh_frontier(&mut self, slot: AccountSlot, replaced: bool) {
+        let account = slot.account;
+        let (mut height, mut hash) = self
+            .frontiers
+            .get(&account)
+            .copied()
+            .unwrap_or((0, BlockHash::ZERO));
+        if replaced || slot.height <= height {
+            (height, hash) = (0, BlockHash::ZERO);
+        } else if slot.height != height + 1 {
+            return;
+        }
+        let above = AccountSlot::new(account, height + 1)..=AccountSlot::new(account, u64::MAX);
+        for (at, block) in self.finalized.range(above) {
+            if at.height != height + 1 {
+                break;
+            }
+            (height, hash) = (at.height, block.hash);
+        }
+        if height > 0 {
+            self.frontiers.insert(account, (height, hash));
+        } else {
+            self.frontiers.remove(&account);
+        }
     }
 
     /// `d_e`: the hash an epoch proposal carries. Two validators that derived
     /// the same state from the same reports obtain the same hash.
     pub fn state_hash(&self) -> BlockHash {
-        let mut builder = Blake2HashBuilder::new().update(b"RAI epoch state v3 lock records");
-        for (slot, block) in &self.finalized {
-            builder = builder
-                .update(b"f")
-                .update(slot.account.as_bytes())
-                .update(slot.height.to_le_bytes())
-                .update(block.hash.as_bytes())
-                .update(block.previous.as_bytes());
-        }
+        debug_assert!(!self.part, "an account part keeps no set hash");
+        // The finalized blocks enter by their set hash, kept with them: the
+        // hash costs the retained positions, not the finalized history
+        let mut builder = Blake2HashBuilder::new()
+            .update(b"RAI epoch state v4 set hash")
+            .update((self.finalized.len() as u64).to_le_bytes())
+            .update(self.finalized_hash.to_bytes());
         for (slot, blocks) in &self.notarized {
             for block in blocks {
                 builder = builder
@@ -715,10 +865,11 @@ impl EpochLedger {
     pub fn from_bytes(bytes: &[u8]) -> Option<Self> {
         let mut reader = ByteReader(bytes);
         let mut state = Self::new();
+        let mut finalized = Vec::new();
         for _ in 0..reader.u32()? {
-            let (slot, block) = reader.placed()?;
-            state.finalized.insert(slot, block);
+            finalized.push(reader.placed()?);
         }
+        state.set_finalized(finalized);
         for _ in 0..reader.u32()? {
             let (slot, block) = reader.placed()?;
             state.notarized.entry(slot).or_default().insert(block);
@@ -800,7 +951,7 @@ impl EpochLedger {
     }
 
     fn finalize(&mut self, slot: AccountSlot, block: PlacedBlock) {
-        let held = self.finalized.insert(slot, block);
+        let held = self.insert_finalized(slot, block);
         if self.fresh.0.is_some() {
             match held {
                 None => self.fresh.0.as_mut().unwrap().push(slot),
@@ -830,11 +981,13 @@ impl EpochLedger {
     /// the account reads and writes nothing else (see `build_state_of`).
     pub fn account_part(&self, account: Account) -> EpochLedger {
         let range = AccountSlot::new(account, 0)..=AccountSlot::new(account, u64::MAX);
-        let finalized = self
-            .finalized
-            .range(range.clone())
-            .map(|(slot, block)| (*slot, *block))
-            .collect();
+        let mut part = EpochLedger {
+            part: true,
+            ..EpochLedger::new()
+        };
+        for (slot, block) in self.finalized.range(range.clone()) {
+            part.insert_finalized(*slot, *block);
+        }
         let notarized: BTreeMap<AccountSlot, BTreeSet<PlacedBlock>> = self
             .notarized
             .range(range)
@@ -845,12 +998,9 @@ impl EpochLedger {
             .flatten()
             .filter_map(|block| Some((block.hash, self.locks.get(&block.hash)?.clone())))
             .collect();
-        EpochLedger {
-            finalized,
-            notarized,
-            locks,
-            fresh: FreshFinals::default(),
-        }
+        part.notarized = notarized;
+        part.locks = locks;
+        part
     }
 
     /// A digest of `account_part(account)`: two states whose parts for the
@@ -928,7 +1078,7 @@ impl EpochLedger {
             self.locks.insert(*hash, records.clone());
         }
         for (slot, block) in &outcome.fresh {
-            self.finalized.insert(*slot, *block);
+            self.insert_finalized(*slot, *block);
             if let Some(fresh) = self.fresh.0.as_mut() {
                 fresh.push(*slot);
             }
@@ -1325,7 +1475,7 @@ pub fn build_state_of<R: ReportView>(
             ledger.locks.remove(&block.hash);
         }
     }
-    ledger.notarized.retain(|_, blocks| !blocks.is_empty());
+    ledger.drop_empty_retained();
     // Rule 3, checkpoint promotion: the notarized blocks a selected report
     // represents in this epoch
     let represented: BTreeSet<BlockHash> = evidence
@@ -1754,6 +1904,79 @@ impl<'a> ByteReader<'a> {
             AccountSlot::new(account, height),
             PlacedBlock::new(hash, previous),
         ))
+    }
+}
+
+/// The bytes a finalized block enters the set hash with
+fn finalized_item(slot: &AccountSlot, block: &PlacedBlock) -> [u8; 104] {
+    let mut item = [0u8; 104];
+    item[..32].copy_from_slice(slot.account.as_bytes());
+    item[32..40].copy_from_slice(&slot.height.to_le_bytes());
+    item[40..72].copy_from_slice(block.hash.as_bytes());
+    item[72..].copy_from_slice(block.previous.as_bytes());
+    item
+}
+
+const SET_HASH_LANES: usize = 1024;
+
+/// RAI: an incremental hash of a set, the lattice hash LtHash16 (1024
+/// lanes of 16 bits, Bellare-Micciancio / Lewi et al.): each element is
+/// expanded to a vector of lanes and the set hashes to their sum modulo
+/// 2^16, so adding or removing an element costs one expansion whatever the
+/// size of the set. A plain XOR of digests would not do: linear algebra
+/// finds colliding sets for it.
+#[derive(Clone, PartialEq, Eq)]
+struct SetHash(Box<[u16; SET_HASH_LANES]>);
+
+impl Default for SetHash {
+    fn default() -> Self {
+        Self(Box::new([0; SET_HASH_LANES]))
+    }
+}
+
+impl std::fmt::Debug for SetHash {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let digest = Blake2HashBuilder::new().update(self.to_bytes()).build();
+        write!(f, "SetHash({digest})")
+    }
+}
+
+impl SetHash {
+    fn add(&mut self, item: &[u8]) {
+        for (lane, value) in self.0.iter_mut().zip(Self::expand(item)) {
+            *lane = lane.wrapping_add(value);
+        }
+    }
+
+    /// The sum of two sets' hashes: the hash of their union, for disjoint
+    /// sets
+    fn combine(&mut self, other: &SetHash) {
+        for (lane, value) in self.0.iter_mut().zip(other.0.iter()) {
+            *lane = lane.wrapping_add(*value);
+        }
+    }
+
+    fn remove(&mut self, item: &[u8]) {
+        for (lane, value) in self.0.iter_mut().zip(Self::expand(item)) {
+            *lane = lane.wrapping_sub(value);
+        }
+    }
+
+    /// An element as lanes: a ChaCha8 keystream keyed by the element's
+    /// Blake2b digest
+    fn expand(item: &[u8]) -> impl Iterator<Item = u16> {
+        use chacha20::rand_core::{Rng, SeedableRng};
+        let seed = Blake2HashBuilder::new()
+            .update(b"RAI set hash element")
+            .update(item)
+            .build();
+        let mut bytes = [0u8; 2 * SET_HASH_LANES];
+        chacha20::ChaCha8Rng::from_seed(*seed.as_bytes()).fill_bytes(&mut bytes);
+        (0..SET_HASH_LANES).map(move |i| u16::from_le_bytes([bytes[2 * i], bytes[2 * i + 1]]))
+    }
+
+    fn to_bytes(&self) -> Vec<u8> {
+        self.0.iter().flat_map(|lane| lane.to_le_bytes()).collect()
     }
 }
 
@@ -2962,6 +3185,145 @@ mod tests {
         // promotes it; B' leaves the state
         assert_eq!(kept.finalized(&at), Some(b));
         assert!(kept.lock_records(&b_rival).next().is_none());
+    }
+
+    #[test]
+    fn the_state_hash_does_not_depend_on_the_order_blocks_were_finalized() {
+        let blocks: Vec<(AccountSlot, PlacedBlock)> = (1..=4u64)
+            .flat_map(|account| {
+                (1..=3u64).map(move |height| {
+                    (
+                        AccountSlot::new(Account::from(account), height),
+                        PlacedBlock::new(
+                            BlockHash::from(account * 10 + height),
+                            BlockHash::from(account * 10 + height - 1),
+                        ),
+                    )
+                })
+            })
+            .collect();
+        let mut forward = EpochLedger::new();
+        for (slot, block) in &blocks {
+            forward.finalize_genesis_block(*slot, *block);
+        }
+        let mut backward = EpochLedger::new();
+        for (slot, block) in blocks.iter().rev() {
+            backward.finalize_genesis_block(*slot, *block);
+        }
+        assert_eq!(forward.state_hash(), backward.state_hash());
+        let mut fewer = EpochLedger::new();
+        for (slot, block) in &blocks[1..] {
+            fewer.finalize_genesis_block(*slot, *block);
+        }
+        assert_ne!(forward.state_hash(), fewer.state_hash());
+    }
+
+    #[test]
+    fn a_replaced_finalized_block_hashes_as_if_finalized_directly() {
+        let slot = AccountSlot::new(Account::from(1), 1);
+        let mut replaced = EpochLedger::new();
+        replaced.finalize_genesis(slot, BlockHash::from(10));
+        replaced.finalize_genesis(slot, BlockHash::from(11));
+        let mut direct = EpochLedger::new();
+        direct.finalize_genesis(slot, BlockHash::from(11));
+        assert_eq!(replaced.state_hash(), direct.state_hash());
+        assert_eq!(replaced.frontiers(), direct.frontiers());
+    }
+
+    #[test]
+    fn the_kept_frontiers_advance_only_over_a_chain_without_gaps() {
+        let account = Account::from(1);
+        let at = |height: u64| {
+            (
+                AccountSlot::new(account, height),
+                PlacedBlock::new(BlockHash::from(height), BlockHash::from(height - 1)),
+            )
+        };
+        let mut state = EpochLedger::new();
+        for height in [1, 2, 4, 5] {
+            let (slot, block) = at(height);
+            state.finalize_genesis_block(slot, block);
+        }
+        assert_eq!(state.frontiers()[&account], (2, BlockHash::from(2)));
+        let (slot, block) = at(3);
+        state.finalize_genesis_block(slot, block);
+        assert_eq!(state.frontiers()[&account], (5, BlockHash::from(5)));
+        let mut only_above_a_gap = EpochLedger::new();
+        let (slot, block) = at(2);
+        only_above_a_gap.finalize_genesis_block(slot, block);
+        assert!(only_above_a_gap.frontiers().is_empty());
+    }
+
+    #[test]
+    fn a_state_read_back_from_bytes_keeps_its_hash_and_frontiers() {
+        let mut state = EpochLedger::new();
+        for account in 1..=3u64 {
+            for height in 1..=2u64 {
+                state.finalize_genesis_block(
+                    AccountSlot::new(Account::from(account), height),
+                    PlacedBlock::new(
+                        BlockHash::from(account * 10 + height),
+                        BlockHash::from(account * 10 + height - 1),
+                    ),
+                );
+            }
+        }
+        // An account with a gap, and one whose history starts above one
+        for height in [1, 2, 4] {
+            state.finalize_genesis_block(
+                AccountSlot::new(Account::from(7), height),
+                PlacedBlock::new(BlockHash::from(70 + height), BlockHash::from(69 + height)),
+            );
+        }
+        state.finalize_genesis_block(
+            AccountSlot::new(Account::from(8), 2),
+            PlacedBlock::new(BlockHash::from(82), BlockHash::from(81)),
+        );
+        let read = EpochLedger::from_bytes(&state.to_bytes()).unwrap();
+        assert_eq!(
+            read.frontiers()[&Account::from(7)],
+            (2, BlockHash::from(72))
+        );
+        assert!(!read.frontiers().contains_key(&Account::from(8)));
+        assert_eq!(read.state_hash(), state.state_hash());
+        assert_eq!(read.frontiers(), state.frontiers());
+    }
+
+    #[test]
+    fn a_fetched_state_makes_the_same_report_base_as_one_built_afresh() {
+        let block = |account: u64, height: u64| {
+            (
+                AccountSlot::new(Account::from(account), height),
+                PlacedBlock::new(
+                    BlockHash::from(account * 10 + height),
+                    BlockHash::from(account * 10 + height - 1),
+                ),
+            )
+        };
+        let mut previous = EpochLedger::new();
+        for account in 1..=4 {
+            let (slot, placed) = block(account, 1);
+            previous.finalize_genesis_block(slot, placed);
+        }
+        previous.retain_for_test(
+            AccountSlot::new(Account::from(5), 1),
+            BlockHash::from(51),
+            BlockHash::ZERO,
+        );
+        let base = Arc::new(previous.report_ledger().into_report_base().0);
+        let mut next = previous.derivation_start();
+        for account in [1, 3] {
+            let (slot, placed) = block(account, 2);
+            next.finalize_genesis_block(slot, placed);
+        }
+        let fetched = EpochLedger::from_bytes(&next.to_bytes()).unwrap();
+        assert!(fetched.finalized_beyond(&previous).is_none());
+        let fresh = fetched.finalized_since(&previous).unwrap();
+        assert_eq!(fresh.len(), 2);
+        assert_eq!(
+            fetched.next_report_base(&base, &fresh),
+            fetched.report_ledger().into_report_base()
+        );
     }
 
     /* Test helpers */
