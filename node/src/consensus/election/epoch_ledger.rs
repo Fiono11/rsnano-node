@@ -1117,6 +1117,22 @@ pub fn build_state_of<R: ReportView>(
         /// fallback only
         early: BTreeMap<BlockHash, Amount>,
     }
+    impl Evidence {
+        /// The selected reports name two or more eligible blocks at the
+        /// position: a fork the keep pass's early-vote fallback resolves
+        fn shows_fork(&self) -> bool {
+            let mut named = self
+                .notarized
+                .iter()
+                .chain(&self.finalized)
+                .chain(self.first.keys())
+                .chain(self.early.keys());
+            let Some(first) = named.next() else {
+                return false;
+            };
+            named.any(|hash| hash != first)
+        }
+    }
     let mut reporters = BTreeSet::new();
     for report in selection {
         if !reporters.insert(report.reporter()) {
@@ -1270,12 +1286,18 @@ pub fn build_state_of<R: ReportView>(
     // nothing is final or retained, the block the predecessor retained there
     // if it is still eligible, otherwise the eligible block with the most
     // settled reporter first-vote weight, ties broken by the smallest hash.
-    // Where no eligible block has a settled vote and the predecessor holds
-    // nothing at the position, the same choice by early first-vote weight:
-    // a fork first-voted only before the predecessor was installed is then
-    // kept at once instead of being voted afresh. Keeping a side even below
-    // r lets the next epoch converge, and keeping the predecessor's side
-    // keeps it from changing more than once.
+    // Where no eligible block has a settled vote, the predecessor holds
+    // nothing at the position and the selected reports name a fork there,
+    // the same choice by early first-vote weight: a fork first-voted only
+    // before the predecessor was installed is then kept at once instead of
+    // being voted afresh. A position without a named rival is left to the
+    // next epoch's vote as before: keeping it would only add a recovery
+    // lock (at twelve seats with a Byzantine close leader, closes ran late,
+    // most first votes were early and the fallback locked unforked blocks
+    // every epoch; lagging members could not justify the checkpoints and
+    // fell epochs behind). Keeping a side even below r lets the next epoch
+    // converge, and keeping the predecessor's side keeps it from changing
+    // more than once.
     let positions: BTreeSet<AccountSlot> = evidence
         .keys()
         .chain(previous.notarized.keys())
@@ -1301,7 +1323,7 @@ pub fn build_state_of<R: ReportView>(
             if kept.is_none() {
                 kept = most_supported(&ledger, index, slot, &at.first)?;
             }
-            if kept.is_none() && predecessor_empty {
+            if kept.is_none() && predecessor_empty && at.shows_fork() {
                 kept = most_supported(&ledger, index, slot, &at.early)?;
             }
         }
@@ -2110,6 +2132,59 @@ mod tests {
             ledger.lock_records(&more).collect::<Vec<_>>(),
             vec![LockRecord::recovery(ConsensusEpoch::new(1))]
         );
+    }
+
+    /// RAI, Rule 2, keep pass: the early-vote fallback is for forks only. A
+    /// block that no selected report names a rival of, with early first votes
+    /// alone, is not kept: the next epoch votes it as any other position
+    #[test]
+    fn without_a_named_rival_early_votes_keep_nothing() {
+        let mut index = StubIndex::default();
+        let only = index.add(1, 1, BlockHash::ZERO);
+        let certified = CertifiedState::new();
+        let mut early = ResidualVotes::new();
+        record(&mut early, &index, only, ResidualKind::EarlyFirst);
+
+        let ledger = derive(
+            &EpochLedger::new(),
+            &[
+                reported_by(1, &certified, &early),
+                reported_by(2, &certified, &early),
+                reported_by(3, &certified, &early),
+            ],
+            &index,
+        );
+
+        assert!(ledger.notarized(&slot(1, 1)).is_empty());
+        assert_eq!(ledger.lock_records(&only).count(), 0);
+    }
+
+    /// RAI, Rule 2, keep pass: a rival named only by another report's early
+    /// vote is enough to count as a fork, and the side with more early votes
+    /// is kept
+    #[test]
+    fn a_rival_with_one_early_vote_makes_the_position_a_fork() {
+        let mut index = StubIndex::default();
+        let more = index.add(1, 1, BlockHash::ZERO);
+        let rival = index.add(1, 1, BlockHash::ZERO);
+        let certified = CertifiedState::new();
+        let mut for_more = ResidualVotes::new();
+        record(&mut for_more, &index, more, ResidualKind::EarlyFirst);
+        let mut for_rival = ResidualVotes::new();
+        record(&mut for_rival, &index, rival, ResidualKind::EarlyFirst);
+
+        let ledger = derive(
+            &EpochLedger::new(),
+            &[
+                reported_by(1, &certified, &for_more),
+                reported_by(2, &certified, &for_more),
+                reported_by(3, &certified, &for_more),
+                reported_by(4, &certified, &for_rival),
+            ],
+            &index,
+        );
+
+        assert_eq!(ledger.notarized(&slot(1, 1)), vec![more]);
     }
 
     /// RAI, Rule 2, keep pass: where an exclusion witness of its origin
