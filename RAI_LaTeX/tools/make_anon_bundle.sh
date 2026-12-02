@@ -20,6 +20,8 @@ records=(
   gcp-matrix4-45k-2026-11-06
   gcp-matrix5-45k-2026-11-30
   gcp-matrix-n12-45k-2026-11-16
+  gcp-matrix-n12-fix-45k-2026-12-01
+  gcp-n12-byz-ab-2026-12-01
   rai-close-scale-onehost-2026-11-11
   rai-ownlane-rotation-byz-2026-11-02
   rai-rule2-rotation-2026-10-29
