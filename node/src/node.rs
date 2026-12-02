@@ -938,6 +938,7 @@ impl Node {
             Arc::new(crate::consensus::reports::BlockBodies::new(
                 ledger.clone(),
                 active_elections.clone(),
+                checkpoint_follower.clone(),
             )),
             wallet_reps.clone(),
             message_flooder.clone(),

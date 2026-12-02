@@ -4,13 +4,14 @@ use rsnano_ledger::{AnySet, Ledger};
 use rsnano_types::{Account, Block, BlockHash};
 
 use crate::consensus::{
-    AecService,
+    AecService, CheckpointFollower,
     election::{AccountSlot, CertifiedBlock, Receives},
 };
 
 /// RAI, "Usable reports", body condition: the owner-signed block bodies held
-/// here, in the ledger or as an election's candidate. Blocks reach either
-/// only through the block processor, which checks the owner's signature.
+/// here, in the ledger, as an election's candidate, or rolled back by a late
+/// instance's discard. Blocks reach these only through the block processor,
+/// which checks the owner's signature.
 pub struct BlockBodies {
     source: Option<BodySource>,
 }
@@ -18,14 +19,29 @@ pub struct BlockBodies {
 struct BodySource {
     ledger: Arc<Ledger>,
     active_elections: Arc<AecService>,
+    discarded: Arc<CheckpointFollower>,
+}
+
+impl BodySource {
+    /// A held block the ledger does not have
+    fn unsaved(&self, hash: &BlockHash) -> Option<Block> {
+        self.active_elections
+            .candidate_block(hash)
+            .or_else(|| self.discarded.discarded_body(hash))
+    }
 }
 
 impl BlockBodies {
-    pub fn new(ledger: Arc<Ledger>, active_elections: Arc<AecService>) -> Self {
+    pub fn new(
+        ledger: Arc<Ledger>,
+        active_elections: Arc<AecService>,
+        discarded: Arc<CheckpointFollower>,
+    ) -> Self {
         Self {
             source: Some(BodySource {
                 ledger,
                 active_elections,
+                discarded,
             }),
         }
     }
@@ -41,7 +57,7 @@ impl BlockBodies {
         if let Some(saved) = source.ledger.any().get_block(hash) {
             return Some((*saved).clone());
         }
-        source.active_elections.candidate_block(hash)
+        source.unsaved(hash)
     }
 
     /// Whether the block a report names is held here at the account, height
@@ -56,7 +72,7 @@ impl BlockBodies {
                 && saved.height() == named.height
                 && saved.previous() == *parent;
         }
-        let Some(block) = source.active_elections.candidate_block(&named.hash) else {
+        let Some(block) = source.unsaved(&named.hash) else {
             return false;
         };
         if block.previous() != *parent {
@@ -83,7 +99,7 @@ impl BlockBodies {
         let any = source.ledger.any();
         let link = match any.get_block(hash) {
             Some(saved) => any.block_dependencies(&saved).link(),
-            None => match source.active_elections.candidate_block(hash) {
+            None => match source.unsaved(hash) {
                 Some(block) => any.dependencies_of_unsaved_block(&block).link(),
                 None => return Receives::Unknown,
             },

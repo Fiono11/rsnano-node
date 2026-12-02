@@ -688,6 +688,14 @@ impl ReportService {
                         },
                         &|block, parent| self.bodies.holds(block, parent),
                     );
+                    if !bodies.is_empty() {
+                        crate::utils::diagnostic!(
+                            "EPOCH_REPORT_BODIES_MISSING epoch={} reporter={} count={}",
+                            epoch,
+                            reporter.as_account().encode_account(),
+                            bodies.len()
+                        );
+                    }
                     for hash in bodies {
                         if !missing.contains(&hash) {
                             missing.push(hash);
