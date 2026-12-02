@@ -28,7 +28,7 @@ A transition that stops confirming for a close of length $c$ once per epoch of l
 A seventh validator in Toronto starts outside the committee with a small balance, and Montr\'eal moves its whole balance to an account delegating to it during epoch~1, so the committee derived from that epoch, the one epoch~3 runs, has Toronto in Montr\'eal's seat. Without a Byzantine validator RAI's median is 371 to 378\,ms and its 95th percentile 530 to 553\,ms, at 1{,}754 to 1{,}954 blocks/s, close to the cells without the change; its slowest closes take 2.4 to 3.4\,s, and it finalizes every open block within 18\,s of the end of the load. With a Byzantine validator that keeps its seat, the median is 380 to 382\,ms and the 95th percentile 523 to 653\,ms (768\,ms in one run) at 1{,}751 to 1{,}954 blocks/s, and every block becomes final within 18\,s. With forks, a Byzantine validator, and the change, the slowest close of a run takes 4.4 to 7.1\,s. Pause's median is 0.4 to 0.9\,s and its 95th percentile 3.2 to 5.9\,s, 5.9 to 9.1 times RAI's. Nano, without a committee, behaves as in its cells without the change.
 
 \begin{table}[t]
-\caption{Twelve validators ($f=p=2$) with forks, RAI/pause/Nano: rate (blocks/s) and 95th percentile (s), medians of three runs~\cite{extended}.}
+\caption{Twelve validators ($f=p=2$) with forks, RAI/pause/Nano: rate (blocks/s) and 95th percentile (s), medians of three runs; cells without forks are in the text~\cite{extended}.}
 \label{tab:twelve-main}
 \centering
 \footnotesize
@@ -39,10 +39,10 @@ A seventh validator in Toronto starts outside the committee with a small balance
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
  & Rate & p95 & Rate & p95\\
 \midrule
-Fixed & 1840/1450/1760 & 0.7/7.2/0.58 & 1686/1233/741 & 1.2/9.6/1.03\\
-Byzantine & 1819/1253/1765 & 1.0/13.4/0.65 & 1636/944/639 & 1.4/11.9/1.08\\
-Change & 1748/1331/1763 & 2.7/11.4/0.71 & 1606/1013/972 & 3.1/17.9/2.32\\
-Change, Byz. & 1817/830/1772 & 1.5/19.9/0.68 & 1072/440/1109 & 15.0/53.1/2.05\\
+Fixed & 1840/1450/1760 & 0.7/7.2/0.6 & 1686/1233/741 & 1.2/9.6/1.0\\
+Byzantine & 1819/1253/1765 & 1.0/13.4/0.6 & 1636/944/639 & 1.4/11.9/1.1\\
+Change & 1748/1331/1763 & 2.7/11.4/0.7 & 1606/1013/972 & 3.1/17.9/2.3\\
+Change, Byz. & 1817/830/1772 & 1.5/19.9/0.7 & 1072/440/1109 & 15.0/53.1/2.1\\
 \bottomrule
 \end{tabular}
 \end{table}

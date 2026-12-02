@@ -21,7 +21,7 @@ Figure~\ref{fig:pipeline} shows one epoch transition. Three committees are invol
 RAI's rules keep three invariants. \emph{I1 (closure):} every block an epoch may still finalize is held by the checkpoint that closes it, and no block finalized during the overlap contradicts that checkpoint. \emph{I2 (exposure):} every vote that can count toward a certificate reaches the next close, in a frozen report or as evidence its signer holds and reports. \emph{I3 (decision):} once a checkpoint keeps a block at a position, correct validators vote only for that block there. I1 is safety across the boundary (Theorem~\ref{thm:closure}, Lemma~\ref{lem:verdict}); I2 is what lets any $N-f$ reports check I1 (Lemmas~4 and~5); I3 is termination (Theorem~\ref{thm:live}). Table~\ref{tab:rules} lists each rule with the invariant it serves and what model checking finds without it.
 
 \begin{table}[t]
-\caption{Each rule, the invariant it serves, and the TLA\textsuperscript{+} counterexample without it (length in steps). With its full rule set, every exhaustive run of a model passes (0.28 to 121\,M distinct states); no model has every rule (Section~\ref{sec:mc}).}
+\caption{Each rule, the invariant it serves, and the TLA\textsuperscript{+} counterexample without it (length in steps). With its full rule set, every exhaustive run of a model passes (0.28 to 121\,M distinct states; $N=4$ for Prefix, Recovery, and Resolve); no model has every rule (Section~\ref{sec:mc}).}
 \label{tab:rules}
 \centering
 \footnotesize
@@ -37,6 +37,7 @@ R3 the second set lists fresh votes for kept blocks & I2 & Thm.~1 fails (19); tw
 R4 recovery locks from the highest position down, on settled votes & I1 & Thm.~1 fails (15); both sides final (40) \\
 R4, R7 a lock is released only by evidence of its own origin & I1 & conflicting finality (21) \\
 R4, R5, R10 keep a side; vote only the kept block; no early votes at a contested position & I1, I3 & fork open after three good epochs (sim.) \\
+R10 newcomers first-vote only after installing $S_e$ & I3 & fork split again in every epoch (sim.) \\
 R5 extend a recovery-locked block only once it is notarized again & I1 & conflicting finality (16) \\
 R7 the overlap check covers the whole unresolved prefix & I1 & conflicting finality (13) \\
 R7 each child needs its own epoch-$e$ witness & I1 & conflicting finality (12--14) \\
@@ -52,7 +53,7 @@ The rules, informally, with the thresholds of the six-validator example in paren
 
 \para{Inside an epoch (Section~\ref{sec:epoch}).}
 \begin{enumerate}[label=\rulename{R\arabic*},ref=R\arabic*]
-\item\label{r:one} A validator casts at most one \emph{first vote} per account position per epoch, for the first valid block it sees there, and never switches.
+\item\label{r:one} A validator casts at most one \emph{first vote} per account position per epoch, for the first valid block it sees there.
 \item\label{r:final} A block with $q$ (4) first votes is \emph{notarized}. A validator casts a \emph{final vote} only for the block it first-voted, once it holds that block's notarization. A block is \emph{final} with $q$ (4) final votes, or on the fast path with $N-p$ (5) first votes from validators that know the previous checkpoint.
 \end{enumerate}
 \para{At the boundary (Section~\ref{sec:close}).}
