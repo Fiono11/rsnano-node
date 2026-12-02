@@ -401,6 +401,8 @@ Configuration & Result & Time\\
 \texttt{Resolve6\_\allowbreak{}fbfork\_\allowbreak{}two} ($N=6$, $f=p=1$; fork-only fallback; every epoch good) & \texttt{TwoGood}: unfinished (stopped after 50\,min, three workers): 3.76\,M distinct states to depth 58, no violation & -\\
 \texttt{Resolve4\_\allowbreak{}fbfork\_\allowbreak{}new\_\allowbreak{}good} (fork-only fallback; every epoch good; a newcomer joins between the good epochs 1 and 2; newcomer rule) & \texttt{ThreeGood}, \texttt{TwoGoodKept}: no error, no deadlock; 10,207,184 states, depth 59 & 19.5\,min$^*$\\
 \texttt{Resolve4\_\allowbreak{}fbfork\_\allowbreak{}new\_\allowbreak{}23} (fork-only fallback; the newcomer joins at epoch~2; newcomer rule) & \texttt{TwoGoodKept}: no error, no deadlock; 67,005,728 states, depth 36 & 2.9\,h$^*$\\
+\texttt{Resolve4\_\allowbreak{}fbfork\_\allowbreak{}234} (fork-only fallback; four epochs, 2 to 4 good) & \texttt{ThreeGood}, \texttt{TwoGoodKept}: no error, no deadlock; 27,441,912 states, depth 48 & 44\,min$^*$\\
+\texttt{Resolve4\_\allowbreak{}fbfork\_\allowbreak{}sim} (fork-only fallback) & \texttt{ThreeGood}, \texttt{TwoGoodKept}: no violation in 4,000,000 random runs (633\,M states) & 27\,min$^*$\\
 \bottomrule
 \end{tabularx}
 \end{table*}
