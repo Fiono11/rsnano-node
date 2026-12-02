@@ -416,8 +416,12 @@ Configuration & Result & Time\\
 \texttt{Resolve4\_\allowbreak{}fbfork\_\allowbreak{}sim} (fork-only fallback) & \texttt{ThreeGood}, \texttt{TwoGoodKept}: no violation in 4,000,000 random runs (633\,M states) & 27\,min$^*$\\
 \texttt{ResolveGhost4\_\allowbreak{}early} (\texttt{RaiResolveGhost}: a third block only the Byzantine validator holds; fork-only fallback; every epoch good, $S_0$ not installed) & \texttt{ThreeGood} violated, 31 steps & 1.5\,min\\
 \texttt{ResolveGhost4\_\allowbreak{}early\_\allowbreak{}fix} (the same with the body condition) & \texttt{ThreeGood}, \texttt{TwoGoodKept}: no error, no deadlock; 5,272,432 states, depth 54 & 18.5\,min\\
-\texttt{ResolveGhost6\_\allowbreak{}two} ($N=6$, $f=p=1$; every epoch good) & \texttt{TwoGood} violated (simulation: after about 52,000 random runs; a 46-state trace random runs) & 2.3\,min\\
+\texttt{ResolveGhost6\_\allowbreak{}two} ($N=6$, $f=p=1$; every epoch good) & \texttt{TwoGood} violated (simulation: after about 52,000 random runs; a 46-state trace) & 2.3\,min\\
 \texttt{ResolveGhost6\_\allowbreak{}two\_\allowbreak{}fix} (the same with the body condition) & \texttt{TwoGood}: no violation in 750,000 random runs (130\,M states; three workers) & 23\,min\\
+\texttt{ResolveGhost4\_\allowbreak{}held\_\allowbreak{}any} (\texttt{ZHELD}: correct validators hold the third block but can never vote it; any eligible block keepable) & \texttt{ThreeGood} violated, 31 steps (439,887 distinct states) & 54\,s\\
+\texttt{ResolveGhost4\_\allowbreak{}held\_\allowbreak{}fix} (the same; only keepable blocks kept) & \texttt{ThreeGood}, \texttt{TwoGoodKept}: no error, no deadlock; 5,272,432 states, depth 54 & 14.9\,min\\
+\texttt{ResolveGhost6\_\allowbreak{}held\_\allowbreak{}late} ($N=6$, $f=p=1$; \texttt{ZHELD}; a settled vote for an unkeepable block stops fallback~(c)) & \texttt{TwoGood} violated (simulation: after about 155,000 random runs; a 54-state trace) & 6.7\,min\\
+\texttt{ResolveGhost6\_\allowbreak{}held\_\allowbreak{}fix} (the same; only keepable blocks kept) & \texttt{TwoGood}: no violation in 500,000 random runs (87\,M states; two workers) & 19\,min\\
 \bottomrule
 \end{tabularx}
 \end{table*}
