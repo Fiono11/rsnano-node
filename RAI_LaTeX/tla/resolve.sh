@@ -13,6 +13,16 @@ if [ "${1:-}" = fb ]; then
   run Resolve4_fb_234
   exit 0
 fi
+# `resolve.sh ghost`: RaiResolveGhost, a third block only the Byzantine validator holds. Without the body
+# condition ThreeGood (N=4) and TwoGood (N=6, simulation) fail; with it (_fix) they hold.
+if [ "${1:-}" = ghost ]; then
+  runm(){ m=$1; c=$2; shift 2; /usr/bin/time -p java -XX:+UseParallelGC -Xmx6g -cp "$J" tlc2.TLC -workers 2 -metadir /tmp/tlc-$c "$@" -config $c.cfg $m.tla > out_$c.txt 2>&1; echo "$c: $(grep -E 'violated|No error|Deadlock|distinct states found|^real' out_$c.txt | tr '\n' ' ')"; }
+  runm RaiResolveGhost ResolveGhost4_early
+  runm RaiResolveGhost ResolveGhost4_early_fix
+  runm RaiResolveGhost ResolveGhost6_two -simulate num=2000000 -depth 150
+  runm RaiResolveGhost ResolveGhost6_two_fix -simulate num=250000 -depth 150   # recorded run: three workers, 750,000 traces
+  exit 0
+fi
 # `resolve.sh fbfork`: the fallback only where the selected reports name both blocks (FORKONLY, the
 # prototype since 4610e5cea). TwoGood is expected to fail (_two); ThreeGood and TwoGoodKept to hold.
 if [ "${1:-}" = fbfork ]; then

@@ -1,0 +1,55 @@
+TLC2 Version 2.20 of Day Month 20?? (rev: 2cf8424)
+Running breadth-first search Model-Checking with fp 64 and seed 1808573236755030055 with 2 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 41635] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 17.0.7 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file ~/rsnano-node/.claude/worktrees/rai-n12-byzfix/RAI_LaTeX/tla/RaiResolveGhost.tla
+Parsing file <tmp>/tlc-8280633212029796641/Integers.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file <tmp>/tlc-8280633212029796641/FiniteSets.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <tmp>/tlc-8280633212029796641/TLC.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file <tmp>/tlc-8280633212029796641/_TLCTrace.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file <tmp>/tlc-8280633212029796641/Naturals.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <tmp>/tlc-8280633212029796641/Sequences.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <tmp>/tlc-8280633212029796641/TLCExt.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module RaiResolveGhost
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module RaiResolveGhost
+Starting... (2026-12-02 18:33:54)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-02 18:33:55.
+Progress(13) at 2026-12-02 18:33:58: 113 161 states generated (113 161 s/min), 14 213 distinct states found (14 213 ds/min), 2 411 states left on queue.
+Progress(30) at 2026-12-02 18:34:58: 2 954 579 states generated (2 841 418 s/min), 332 285 distinct states found (318 072 ds/min), 60 181 states left on queue.
+Progress(32) at 2026-12-02 18:35:58: 5 973 598 states generated (3 019 019 s/min), 637 110 distinct states found (304 825 ds/min), 181 446 states left on queue.
+Progress(33) at 2026-12-02 18:36:58: 9 140 268 states generated (3 166 670 s/min), 917 505 distinct states found (280 395 ds/min), 270 516 states left on queue.
+Progress(34) at 2026-12-02 18:37:58: 12 345 321 states generated (3 205 053 s/min), 1 184 763 distinct states found (267 258 ds/min), 337 067 states left on queue.
+Progress(35) at 2026-12-02 18:38:58: 15 533 500 states generated (3 188 179 s/min), 1 440 766 distinct states found (256 003 ds/min), 386 518 states left on queue.
+Progress(35) at 2026-12-02 18:39:58: 18 706 263 states generated (3 172 763 s/min), 1 682 129 distinct states found (241 363 ds/min), 421 421 states left on queue.
+Progress(36) at 2026-12-02 18:40:58: 21 876 561 states generated (3 170 298 s/min), 1 925 371 distinct states found (243 242 ds/min), 448 869 states left on queue.
+Progress(36) at 2026-12-02 18:41:58: 25 064 903 states generated (3 188 342 s/min), 2 156 232 distinct states found (230 861 ds/min), 467 739 states left on queue.
+Progress(37) at 2026-12-02 18:42:58: 29 533 585 states generated (4 468 682 s/min), 2 476 276 distinct states found (320 044 ds/min), 476 254 states left on queue.
+Progress(38) at 2026-12-02 18:43:58: 34 108 057 states generated (4 574 472 s/min), 2 810 799 distinct states found (334 523 ds/min), 488 308 states left on queue.
+Progress(38) at 2026-12-02 18:44:58: 38 635 317 states generated (4 527 260 s/min), 3 120 613 distinct states found (309 814 ds/min), 472 437 states left on queue.
+Progress(39) at 2026-12-02 18:45:58: 43 191 937 states generated (4 556 620 s/min), 3 433 511 distinct states found (312 898 ds/min), 448 060 states left on queue.
+Progress(40) at 2026-12-02 18:46:58: 47 730 034 states generated (4 538 097 s/min), 3 740 369 distinct states found (306 858 ds/min), 413 231 states left on queue.
+Progress(40) at 2026-12-02 18:47:58: 52 009 031 states generated (4 278 997 s/min), 4 028 805 distinct states found (288 436 ds/min), 368 269 states left on queue.
+Progress(41) at 2026-12-02 18:48:58: 56 200 027 states generated (4 190 996 s/min), 4 305 163 distinct states found (276 358 ds/min), 315 590 states left on queue.
+Progress(42) at 2026-12-02 18:49:58: 60 672 266 states generated (4 472 239 s/min), 4 598 193 distinct states found (293 030 ds/min), 251 275 states left on queue.
+Progress(44) at 2026-12-02 18:50:58: 65 121 335 states generated (4 449 069 s/min), 4 884 543 distinct states found (286 350 ds/min), 179 016 states left on queue.
+Progress(46) at 2026-12-02 18:51:58: 69 542 953 states generated (4 421 618 s/min), 5 154 848 distinct states found (270 305 ds/min), 82 500 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.9E-5
+  based on the actual fingerprints:  val = 4.0E-6
+71699673 states generated, 5272432 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 54.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 11 and the 95th percentile is 3).
+Finished in 18min 31s at (2026-12-02 18:52:26)
+real 1112,11
+user 2234,11
+sys 14,58
