@@ -6785,3 +6785,1489 @@ SPEND runs=72 egress_gb=822.2 egress_usd=74.0 hours=12.4 compute_usd=12.4 total_
 + python3 -c 'import sys; sys.exit(0 if float('\''86.4'\'') < float('\''260'\'') else 1)'
 + result=done
 + echo done
++ status=/home/fiono8199/runs/n12c.status
++ rm -f /home/fiono8199/runs/n12c.status
++ trap 'echo "${result:-failed:aborted}" > $status' EXIT
++ . /home/fiono8199/.cargo/env
+++ case ":${PATH}:" in
++ cd /home/fiono8199/m5
++ MAX=2
++ BUDGET=260
+++ cat /home/fiono8199/runs/n12c.start
++ START=1796157816
++ b=/home/fiono8199/bin-fx/rai
++ '[' -x /home/fiono8199/bin-fx/rai/rsnano ']'
++ '[' -x /home/fiono8199/bin-fx/rai/rsnano-byzantine ']'
++ '[' -x /home/fiono8199/bin-fx/rai/nanospam ']'
+++ sha256sum /home/fiono8199/bin-fx/rai/rsnano
+++ cut -c1-8
++ SHA=899d8697
++ out=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01
++ H=/home/fiono8199/hosts-n14c.txt
++ L=--timeout=480:--stall-abort=90:--drain-limit=15:--settle-timeout=600:--fork-grace-stall=180:--hosts=/home/fiono8199/hosts-n14c.txt
++ CELLS='fork10-grace-reconf-byznode fork5-grace-reconf-byznode fork10-grace-byznode fork5-grace-byznode fork10-grace-reconf fork5-grace-reconf nofork-reconf-byznode nofork-byznode fork10-grace fork5-grace nofork-reconf nofork'
++ ARMS='rai pause'
+++ grep -o '^10[.0-9]*' /home/fiono8199/hosts-n14c.txt
++ ips='10.186.0.3
+10.128.0.3
+10.162.0.2
+10.182.0.2
+10.140.0.2
+10.1.5.10
+10.1.7.10
+10.0.1.10
+10.0.2.10
+10.2.3.10
+10.2.4.10
+10.2.5.10
+10.0.6.10
+10.1.6.10'
+++ date -u +%T
++ echo 'N12C-START sha=899d8697 09:48:47'
+N12C-START sha=899d8697 09:48:47
++ ORDER='rai:1 rai:2 rai:3 pause:1 pause:2 pause:3'
++ for step in $ORDER
++ arm=rai
++ rep=1
++ case " $ARMS " in
++ case " ${REPS:-1 2 3} " in
++ for cell in $CELLS
++ until_pass fork10-grace-reconf-byznode rai 1
++ local name=rai
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-reconf-byznode rai 09:48:47'
+PASS fork10-grace-reconf-byznode rai 09:48:47
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-reconf-byznode rai 1
++ local name=rai
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/rai n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/rai.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/rai.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/rai.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-reconf-byznode rai 09:48:47'
+PASS fork5-grace-reconf-byznode rai 09:48:47
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace-byznode rai 1
++ local name=rai
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/rai n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/rai.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/rai.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/rai.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-byznode rai 09:48:47'
+PASS fork10-grace-byznode rai 09:48:47
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-byznode rai 1
++ local name=rai
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/rai n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/rai.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/rai.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/rai.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-byznode rai 09:48:47'
+PASS fork5-grace-byznode rai 09:48:47
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace-reconf rai 1
++ local name=rai
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/rai n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/rai.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/rai.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/rai.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-reconf rai 09:48:47'
+PASS fork10-grace-reconf rai 09:48:47
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-reconf rai 1
++ local name=rai
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/rai n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/rai.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/rai.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/rai.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-reconf rai 09:48:47'
+PASS fork5-grace-reconf rai 09:48:47
++ return 0
++ for cell in $CELLS
++ until_pass nofork-reconf-byznode rai 1
++ local name=rai
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/rai n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/rai.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/rai.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/rai.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-reconf-byznode rai 09:48:47'
+PASS nofork-reconf-byznode rai 09:48:47
++ return 0
++ for cell in $CELLS
++ until_pass nofork-byznode rai 1
++ local name=rai
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-byznode rai 09:48:47'
+PASS nofork-byznode rai 09:48:47
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace rai 1
++ local name=rai
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/rai n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/rai.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/rai.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/rai.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace rai 09:48:47'
+PASS fork10-grace rai 09:48:47
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace rai 1
++ local name=rai
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/rai n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/rai.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/rai.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/rai.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace rai 09:48:47'
+PASS fork5-grace rai 09:48:47
++ return 0
++ for cell in $CELLS
++ until_pass nofork-reconf rai 1
++ local name=rai
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/rai n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/rai.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/rai.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/rai.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-reconf rai 09:48:47'
+PASS nofork-reconf rai 09:48:47
++ return 0
++ for cell in $CELLS
++ until_pass nofork rai 1
++ local name=rai
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork rai 09:48:47'
+PASS nofork rai 09:48:47
++ return 0
++ for step in $ORDER
++ arm=rai
++ rep=2
++ case " $ARMS " in
++ case " ${REPS:-1 2 3} " in
++ for cell in $CELLS
++ until_pass fork10-grace-reconf-byznode rai 2
++ local name=rai
++ '[' 2 -gt 1 ']'
++ name=rai-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai-rep2.summary.json ']'
++ grep -qx fork10-grace-reconf-byznode:rai /home/fiono8199/runs/n12c.skip
++ '[' -e doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai-rep2.summary.json ']'
++ '[' -d doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai-rep2 ']'
++ n=1
++ '[' 1 -gt 2 ']'
++ budget_ok
++ local line usd
+++ python3 /home/fiono8199/egress.py 1796157816 doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01 /home/fiono8199/saved/n12c_fx_outlier_fork10-grace-reconf-byznode_rai-rep2 /home/fiono8199/saved/n12c_fx_outlier_nofork-byznode_rai-rep3 /home/fiono8199/saved/n12c_fx_outlier_nofork_rai-rep2
++ line='runs=72 egress_gb=822.2 egress_usd=74.0 hours=13.1 compute_usd=13.1 total_usd=87.1'
+++ echo 'runs=72 egress_gb=822.2 egress_usd=74.0 hours=13.1 compute_usd=13.1 total_usd=87.1'
+++ sed -n 's/.*total_usd=\([0-9.]*\).*/\1/p'
++ usd=87.1
+++ date -u +%T
++ echo 'SPEND runs=72 egress_gb=822.2 egress_usd=74.0 hours=13.1 compute_usd=13.1 total_usd=87.1 09:48:48'
+SPEND runs=72 egress_gb=822.2 egress_usd=74.0 hours=13.1 compute_usd=13.1 total_usd=87.1 09:48:48
++ '[' -n 87.1 ']'
++ python3 -c 'import sys; sys.exit(0 if float('\''87.1'\'') < float('\''260'\'') else 1)'
++ seats_ready
+++ date +%s
++ local t0=1796204928 down
++ :
++ down=
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.186.0.3 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.128.0.3 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.162.0.2 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.182.0.2 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.140.0.2 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.1.5.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.1.7.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.0.1.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.0.2.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.2.3.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.2.4.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.2.5.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.0.6.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.1.6.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ '[' -z '' ']'
++ return 0
+++ date -u +%T
++ echo 'ATTEMPT 1 fork10-grace-reconf-byznode rai-rep2 09:49:14'
+ATTEMPT 1 fork10-grace-reconf-byznode rai-rep2 09:49:14
+++ arm_spec rai
+++ case $1 in
+++ echo rai=/home/fiono8199/bin-fx/rai:--timeout=480:--stall-abort=90:--drain-limit=15:--settle-timeout=600:--fork-grace-stall=180:--hosts=/home/fiono8199/hosts-n14c.txt
++ python3 tools/rai/run_sweep.py doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01 --set final-wan-2000-n12 --blocks 45000 --reps-from 1000 --wait-quiet 120 --snapshot-dir /home/fiono8199/ledgers-n12c-fx --variant fork10-grace-reconf-byznode --arm rai=/home/fiono8199/bin-fx/rai:--timeout=480:--stall-abort=90:--drain-limit=15:--settle-timeout=600:--fork-grace-stall=180:--hosts=/home/fiono8199/hosts-n14c.txt --reps 3 --rep 2
+[09:49:14] fork10-grace-reconf-byznode 2000/s rai rep 2
+  settled in 888 s
+++ date -u +%T
++ echo 'RUN-DONE fork10-grace-reconf-byznode rai-rep2 rc=0 10:04:02'
+RUN-DONE fork10-grace-reconf-byznode rai-rep2 rc=0 10:04:02
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-reconf-byznode rai-rep2 10:04:02'
+PASS fork10-grace-reconf-byznode rai-rep2 10:04:02
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-reconf-byznode rai 2
++ local name=rai
++ '[' 2 -gt 1 ']'
++ name=rai-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/rai-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/rai-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/rai-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/rai-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-reconf-byznode rai-rep2 10:04:02'
+PASS fork5-grace-reconf-byznode rai-rep2 10:04:02
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace-byznode rai 2
++ local name=rai
++ '[' 2 -gt 1 ']'
++ name=rai-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/rai-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/rai-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/rai-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/rai-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-byznode rai-rep2 10:04:02'
+PASS fork10-grace-byznode rai-rep2 10:04:02
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-byznode rai 2
++ local name=rai
++ '[' 2 -gt 1 ']'
++ name=rai-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/rai-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/rai-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/rai-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/rai-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-byznode rai-rep2 10:04:02'
+PASS fork5-grace-byznode rai-rep2 10:04:02
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace-reconf rai 2
++ local name=rai
++ '[' 2 -gt 1 ']'
++ name=rai-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/rai-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/rai-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/rai-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/rai-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-reconf rai-rep2 10:04:02'
+PASS fork10-grace-reconf rai-rep2 10:04:02
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-reconf rai 2
++ local name=rai
++ '[' 2 -gt 1 ']'
++ name=rai-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/rai-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/rai-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/rai-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/rai-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-reconf rai-rep2 10:04:02'
+PASS fork5-grace-reconf rai-rep2 10:04:02
++ return 0
++ for cell in $CELLS
++ until_pass nofork-reconf-byznode rai 2
++ local name=rai
++ '[' 2 -gt 1 ']'
++ name=rai-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/rai-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/rai-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/rai-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/rai-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-reconf-byznode rai-rep2 10:04:02'
+PASS nofork-reconf-byznode rai-rep2 10:04:02
++ return 0
++ for cell in $CELLS
++ until_pass nofork-byznode rai 2
++ local name=rai
++ '[' 2 -gt 1 ']'
++ name=rai-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-byznode rai-rep2 10:04:02'
+PASS nofork-byznode rai-rep2 10:04:02
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace rai 2
++ local name=rai
++ '[' 2 -gt 1 ']'
++ name=rai-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/rai-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/rai-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/rai-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/rai-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace rai-rep2 10:04:02'
+PASS fork10-grace rai-rep2 10:04:02
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace rai 2
++ local name=rai
++ '[' 2 -gt 1 ']'
++ name=rai-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/rai-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/rai-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/rai-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/rai-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace rai-rep2 10:04:02'
+PASS fork5-grace rai-rep2 10:04:02
++ return 0
++ for cell in $CELLS
++ until_pass nofork-reconf rai 2
++ local name=rai
++ '[' 2 -gt 1 ']'
++ name=rai-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/rai-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/rai-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/rai-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/rai-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-reconf rai-rep2 10:04:02'
+PASS nofork-reconf rai-rep2 10:04:02
++ return 0
++ for cell in $CELLS
++ until_pass nofork rai 2
++ local name=rai
++ '[' 2 -gt 1 ']'
++ name=rai-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai-rep2.summary.json ']'
++ grep -qx nofork:rai /home/fiono8199/runs/n12c.skip
++ '[' -e doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai-rep2.summary.json ']'
++ '[' -d doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai-rep2 ']'
++ n=1
++ '[' 1 -gt 2 ']'
++ budget_ok
++ local line usd
+++ python3 /home/fiono8199/egress.py 1796157816 doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01 /home/fiono8199/saved/n12c_fx_outlier_fork10-grace-reconf-byznode_rai-rep2 /home/fiono8199/saved/n12c_fx_outlier_nofork-byznode_rai-rep3 /home/fiono8199/saved/n12c_fx_outlier_nofork_rai-rep2
++ line='runs=73 egress_gb=885.5 egress_usd=79.7 hours=13.3 compute_usd=13.3 total_usd=93.0'
+++ echo 'runs=73 egress_gb=885.5 egress_usd=79.7 hours=13.3 compute_usd=13.3 total_usd=93.0'
+++ sed -n 's/.*total_usd=\([0-9.]*\).*/\1/p'
++ usd=93.0
+++ date -u +%T
++ echo 'SPEND runs=73 egress_gb=885.5 egress_usd=79.7 hours=13.3 compute_usd=13.3 total_usd=93.0 10:04:03'
+SPEND runs=73 egress_gb=885.5 egress_usd=79.7 hours=13.3 compute_usd=13.3 total_usd=93.0 10:04:03
++ '[' -n 93.0 ']'
++ python3 -c 'import sys; sys.exit(0 if float('\''93.0'\'') < float('\''260'\'') else 1)'
++ seats_ready
+++ date +%s
++ local t0=1796205843 down
++ :
++ down=
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.186.0.3 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.128.0.3 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.162.0.2 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.182.0.2 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.140.0.2 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.1.5.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.1.7.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.0.1.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.0.2.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.2.3.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.2.4.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.2.5.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.0.6.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.1.6.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ '[' -z '' ']'
++ return 0
+++ date -u +%T
++ echo 'ATTEMPT 1 nofork rai-rep2 10:04:29'
+ATTEMPT 1 nofork rai-rep2 10:04:29
+++ arm_spec rai
+++ case $1 in
+++ echo rai=/home/fiono8199/bin-fx/rai:--timeout=480:--stall-abort=90:--drain-limit=15:--settle-timeout=600:--fork-grace-stall=180:--hosts=/home/fiono8199/hosts-n14c.txt
++ python3 tools/rai/run_sweep.py doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01 --set final-wan-2000-n12 --blocks 45000 --reps-from 1000 --wait-quiet 120 --snapshot-dir /home/fiono8199/ledgers-n12c-fx --variant nofork --arm rai=/home/fiono8199/bin-fx/rai:--timeout=480:--stall-abort=90:--drain-limit=15:--settle-timeout=600:--fork-grace-stall=180:--hosts=/home/fiono8199/hosts-n14c.txt --reps 3 --rep 2
+[10:04:29] nofork 2000/s rai rep 2
+  settled in 494 s
+++ date -u +%T
++ echo 'RUN-DONE nofork rai-rep2 rc=0 10:12:43'
+RUN-DONE nofork rai-rep2 rc=0 10:12:43
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork rai-rep2 10:12:43'
+PASS nofork rai-rep2 10:12:43
++ return 0
++ for step in $ORDER
++ arm=rai
++ rep=3
++ case " $ARMS " in
++ case " ${REPS:-1 2 3} " in
++ for cell in $CELLS
++ until_pass fork10-grace-reconf-byznode rai 3
++ local name=rai
++ '[' 3 -gt 1 ']'
++ name=rai-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/rai-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-reconf-byznode rai-rep3 10:12:43'
+PASS fork10-grace-reconf-byznode rai-rep3 10:12:43
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-reconf-byznode rai 3
++ local name=rai
++ '[' 3 -gt 1 ']'
++ name=rai-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/rai-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/rai-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/rai-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/rai-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-reconf-byznode rai-rep3 10:12:43'
+PASS fork5-grace-reconf-byznode rai-rep3 10:12:43
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace-byznode rai 3
++ local name=rai
++ '[' 3 -gt 1 ']'
++ name=rai-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/rai-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/rai-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/rai-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/rai-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-byznode rai-rep3 10:12:43'
+PASS fork10-grace-byznode rai-rep3 10:12:43
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-byznode rai 3
++ local name=rai
++ '[' 3 -gt 1 ']'
++ name=rai-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/rai-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/rai-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/rai-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/rai-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-byznode rai-rep3 10:12:43'
+PASS fork5-grace-byznode rai-rep3 10:12:43
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace-reconf rai 3
++ local name=rai
++ '[' 3 -gt 1 ']'
++ name=rai-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/rai-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/rai-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/rai-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/rai-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-reconf rai-rep3 10:12:43'
+PASS fork10-grace-reconf rai-rep3 10:12:43
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-reconf rai 3
++ local name=rai
++ '[' 3 -gt 1 ']'
++ name=rai-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/rai-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/rai-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/rai-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/rai-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-reconf rai-rep3 10:12:43'
+PASS fork5-grace-reconf rai-rep3 10:12:43
++ return 0
++ for cell in $CELLS
++ until_pass nofork-reconf-byznode rai 3
++ local name=rai
++ '[' 3 -gt 1 ']'
++ name=rai-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/rai-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/rai-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/rai-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/rai-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-reconf-byznode rai-rep3 10:12:43'
+PASS nofork-reconf-byznode rai-rep3 10:12:43
++ return 0
++ for cell in $CELLS
++ until_pass nofork-byznode rai 3
++ local name=rai
++ '[' 3 -gt 1 ']'
++ name=rai-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai-rep3.summary.json ']'
++ grep -qx nofork-byznode:rai /home/fiono8199/runs/n12c.skip
++ '[' -e doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai-rep3.summary.json ']'
++ '[' -d doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai-rep3 ']'
++ n=1
++ '[' 1 -gt 2 ']'
++ budget_ok
++ local line usd
+++ python3 /home/fiono8199/egress.py 1796157816 doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01 /home/fiono8199/saved/n12c_fx_outlier_fork10-grace-reconf-byznode_rai-rep2 /home/fiono8199/saved/n12c_fx_outlier_nofork-byznode_rai-rep3 /home/fiono8199/saved/n12c_fx_outlier_nofork_rai-rep2
++ line='runs=74 egress_gb=887.6 egress_usd=79.9 hours=13.5 compute_usd=13.5 total_usd=93.4'
+++ echo 'runs=74 egress_gb=887.6 egress_usd=79.9 hours=13.5 compute_usd=13.5 total_usd=93.4'
+++ sed -n 's/.*total_usd=\([0-9.]*\).*/\1/p'
++ usd=93.4
+++ date -u +%T
++ echo 'SPEND runs=74 egress_gb=887.6 egress_usd=79.9 hours=13.5 compute_usd=13.5 total_usd=93.4 10:12:44'
+SPEND runs=74 egress_gb=887.6 egress_usd=79.9 hours=13.5 compute_usd=13.5 total_usd=93.4 10:12:44
++ '[' -n 93.4 ']'
++ python3 -c 'import sys; sys.exit(0 if float('\''93.4'\'') < float('\''260'\'') else 1)'
++ seats_ready
+++ date +%s
++ local t0=1796206364 down
++ :
++ down=
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.186.0.3 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.128.0.3 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.162.0.2 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.182.0.2 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.140.0.2 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.1.5.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.1.7.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.0.1.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.0.2.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.2.3.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.2.4.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.2.5.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.0.6.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ for ip in $ips
++ timeout 20 ssh -n -o BatchMode=yes -o ConnectTimeout=8 10.1.6.10 'pkill -9 -x rsnano; pkill -9 -f '\''[r]snano-byzantine'\''; true'
++ '[' -z '' ']'
++ return 0
+++ date -u +%T
++ echo 'ATTEMPT 1 nofork-byznode rai-rep3 10:13:10'
+ATTEMPT 1 nofork-byznode rai-rep3 10:13:10
+++ arm_spec rai
+++ case $1 in
+++ echo rai=/home/fiono8199/bin-fx/rai:--timeout=480:--stall-abort=90:--drain-limit=15:--settle-timeout=600:--fork-grace-stall=180:--hosts=/home/fiono8199/hosts-n14c.txt
++ python3 tools/rai/run_sweep.py doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01 --set final-wan-2000-n12 --blocks 45000 --reps-from 1000 --wait-quiet 120 --snapshot-dir /home/fiono8199/ledgers-n12c-fx --variant nofork-byznode --arm rai=/home/fiono8199/bin-fx/rai:--timeout=480:--stall-abort=90:--drain-limit=15:--settle-timeout=600:--fork-grace-stall=180:--hosts=/home/fiono8199/hosts-n14c.txt --reps 3 --rep 3
+[10:13:10] nofork-byznode 2000/s rai rep 3
+  settled in 485 s
+++ date -u +%T
++ echo 'RUN-DONE nofork-byznode rai-rep3 rc=0 10:21:15'
+RUN-DONE nofork-byznode rai-rep3 rc=0 10:21:15
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/rai-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-byznode rai-rep3 10:21:15'
+PASS nofork-byznode rai-rep3 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace rai 3
++ local name=rai
++ '[' 3 -gt 1 ']'
++ name=rai-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/rai-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/rai-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/rai-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/rai-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace rai-rep3 10:21:15'
+PASS fork10-grace rai-rep3 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace rai 3
++ local name=rai
++ '[' 3 -gt 1 ']'
++ name=rai-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/rai-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/rai-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/rai-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/rai-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace rai-rep3 10:21:15'
+PASS fork5-grace rai-rep3 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass nofork-reconf rai 3
++ local name=rai
++ '[' 3 -gt 1 ']'
++ name=rai-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/rai-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/rai-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/rai-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/rai-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-reconf rai-rep3 10:21:15'
+PASS nofork-reconf rai-rep3 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass nofork rai 3
++ local name=rai
++ '[' 3 -gt 1 ']'
++ name=rai-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/rai-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork rai-rep3 10:21:15'
+PASS nofork rai-rep3 10:21:15
++ return 0
++ for step in $ORDER
++ arm=pause
++ rep=1
++ case " $ARMS " in
++ case " ${REPS:-1 2 3} " in
++ for cell in $CELLS
++ until_pass fork10-grace-reconf-byznode pause 1
++ local name=pause
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/pause n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/pause.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/pause.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/pause.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-reconf-byznode pause 10:21:15'
+PASS fork10-grace-reconf-byznode pause 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-reconf-byznode pause 1
++ local name=pause
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/pause n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/pause.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/pause.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/pause.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-reconf-byznode pause 10:21:15'
+PASS fork5-grace-reconf-byznode pause 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace-byznode pause 1
++ local name=pause
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/pause n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/pause.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/pause.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/pause.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-byznode pause 10:21:15'
+PASS fork10-grace-byznode pause 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-byznode pause 1
++ local name=pause
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/pause n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/pause.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/pause.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/pause.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-byznode pause 10:21:15'
+PASS fork5-grace-byznode pause 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace-reconf pause 1
++ local name=pause
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/pause n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/pause.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/pause.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/pause.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-reconf pause 10:21:15'
+PASS fork10-grace-reconf pause 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-reconf pause 1
++ local name=pause
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/pause n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/pause.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/pause.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/pause.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-reconf pause 10:21:15'
+PASS fork5-grace-reconf pause 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass nofork-reconf-byznode pause 1
++ local name=pause
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/pause n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/pause.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/pause.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/pause.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-reconf-byznode pause 10:21:15'
+PASS nofork-reconf-byznode pause 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass nofork-byznode pause 1
++ local name=pause
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/pause n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/pause.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/pause.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/pause.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-byznode pause 10:21:15'
+PASS nofork-byznode pause 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace pause 1
++ local name=pause
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/pause n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/pause.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/pause.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/pause.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace pause 10:21:15'
+PASS fork10-grace pause 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace pause 1
++ local name=pause
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/pause n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/pause.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/pause.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/pause.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace pause 10:21:15'
+PASS fork5-grace pause 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass nofork-reconf pause 1
++ local name=pause
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/pause n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/pause.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/pause.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/pause.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-reconf pause 10:21:15'
+PASS nofork-reconf pause 10:21:15
++ return 0
++ for cell in $CELLS
++ until_pass nofork pause 1
++ local name=pause
++ '[' 1 -gt 1 ']'
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/pause n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/pause.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/pause.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/pause.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork pause 10:21:16'
+PASS nofork pause 10:21:16
++ return 0
++ for step in $ORDER
++ arm=pause
++ rep=2
++ case " $ARMS " in
++ case " ${REPS:-1 2 3} " in
++ for cell in $CELLS
++ until_pass fork10-grace-reconf-byznode pause 2
++ local name=pause
++ '[' 2 -gt 1 ']'
++ name=pause-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/pause-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/pause-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/pause-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/pause-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-reconf-byznode pause-rep2 10:21:16'
+PASS fork10-grace-reconf-byznode pause-rep2 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-reconf-byznode pause 2
++ local name=pause
++ '[' 2 -gt 1 ']'
++ name=pause-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/pause-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/pause-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/pause-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/pause-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-reconf-byznode pause-rep2 10:21:16'
+PASS fork5-grace-reconf-byznode pause-rep2 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace-byznode pause 2
++ local name=pause
++ '[' 2 -gt 1 ']'
++ name=pause-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/pause-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/pause-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/pause-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/pause-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-byznode pause-rep2 10:21:16'
+PASS fork10-grace-byznode pause-rep2 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-byznode pause 2
++ local name=pause
++ '[' 2 -gt 1 ']'
++ name=pause-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/pause-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/pause-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/pause-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/pause-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-byznode pause-rep2 10:21:16'
+PASS fork5-grace-byznode pause-rep2 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace-reconf pause 2
++ local name=pause
++ '[' 2 -gt 1 ']'
++ name=pause-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/pause-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/pause-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/pause-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/pause-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-reconf pause-rep2 10:21:16'
+PASS fork10-grace-reconf pause-rep2 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-reconf pause 2
++ local name=pause
++ '[' 2 -gt 1 ']'
++ name=pause-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/pause-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/pause-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/pause-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/pause-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-reconf pause-rep2 10:21:16'
+PASS fork5-grace-reconf pause-rep2 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass nofork-reconf-byznode pause 2
++ local name=pause
++ '[' 2 -gt 1 ']'
++ name=pause-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/pause-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/pause-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/pause-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/pause-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-reconf-byznode pause-rep2 10:21:16'
+PASS nofork-reconf-byznode pause-rep2 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass nofork-byznode pause 2
++ local name=pause
++ '[' 2 -gt 1 ']'
++ name=pause-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/pause-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/pause-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/pause-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/pause-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-byznode pause-rep2 10:21:16'
+PASS nofork-byznode pause-rep2 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace pause 2
++ local name=pause
++ '[' 2 -gt 1 ']'
++ name=pause-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/pause-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/pause-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/pause-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/pause-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace pause-rep2 10:21:16'
+PASS fork10-grace pause-rep2 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace pause 2
++ local name=pause
++ '[' 2 -gt 1 ']'
++ name=pause-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/pause-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/pause-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/pause-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/pause-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace pause-rep2 10:21:16'
+PASS fork5-grace pause-rep2 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass nofork-reconf pause 2
++ local name=pause
++ '[' 2 -gt 1 ']'
++ name=pause-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/pause-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/pause-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/pause-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/pause-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-reconf pause-rep2 10:21:16'
+PASS nofork-reconf pause-rep2 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass nofork pause 2
++ local name=pause
++ '[' 2 -gt 1 ']'
++ name=pause-rep2
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/pause-rep2 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/pause-rep2.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/pause-rep2.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/pause-rep2.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork pause-rep2 10:21:16'
+PASS nofork pause-rep2 10:21:16
++ return 0
++ for step in $ORDER
++ arm=pause
++ rep=3
++ case " $ARMS " in
++ case " ${REPS:-1 2 3} " in
++ for cell in $CELLS
++ until_pass fork10-grace-reconf-byznode pause 3
++ local name=pause
++ '[' 3 -gt 1 ']'
++ name=pause-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/pause-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/pause-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/pause-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf-byznode/r2000/pause-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-reconf-byznode pause-rep3 10:21:16'
+PASS fork10-grace-reconf-byznode pause-rep3 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-reconf-byznode pause 3
++ local name=pause
++ '[' 3 -gt 1 ']'
++ name=pause-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/pause-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/pause-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/pause-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf-byznode/r2000/pause-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-reconf-byznode pause-rep3 10:21:16'
+PASS fork5-grace-reconf-byznode pause-rep3 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace-byznode pause 3
++ local name=pause
++ '[' 3 -gt 1 ']'
++ name=pause-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/pause-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/pause-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/pause-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-byznode/r2000/pause-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-byznode pause-rep3 10:21:16'
+PASS fork10-grace-byznode pause-rep3 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-byznode pause 3
++ local name=pause
++ '[' 3 -gt 1 ']'
++ name=pause-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/pause-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/pause-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/pause-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-byznode/r2000/pause-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-byznode pause-rep3 10:21:16'
+PASS fork5-grace-byznode pause-rep3 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace-reconf pause 3
++ local name=pause
++ '[' 3 -gt 1 ']'
++ name=pause-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/pause-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/pause-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/pause-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace-reconf/r2000/pause-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace-reconf pause-rep3 10:21:16'
+PASS fork10-grace-reconf pause-rep3 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace-reconf pause 3
++ local name=pause
++ '[' 3 -gt 1 ']'
++ name=pause-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/pause-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/pause-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/pause-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace-reconf/r2000/pause-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace-reconf pause-rep3 10:21:16'
+PASS fork5-grace-reconf pause-rep3 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass nofork-reconf-byznode pause 3
++ local name=pause
++ '[' 3 -gt 1 ']'
++ name=pause-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/pause-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/pause-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/pause-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf-byznode/r2000/pause-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-reconf-byznode pause-rep3 10:21:16'
+PASS nofork-reconf-byznode pause-rep3 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass nofork-byznode pause 3
++ local name=pause
++ '[' 3 -gt 1 ']'
++ name=pause-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/pause-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/pause-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/pause-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-byznode/r2000/pause-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-byznode pause-rep3 10:21:16'
+PASS nofork-byznode pause-rep3 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass fork10-grace pause 3
++ local name=pause
++ '[' 3 -gt 1 ']'
++ name=pause-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/pause-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/pause-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/pause-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork10-grace/r2000/pause-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork10-grace pause-rep3 10:21:16'
+PASS fork10-grace pause-rep3 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass fork5-grace pause 3
++ local name=pause
++ '[' 3 -gt 1 ']'
++ name=pause-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/pause-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/pause-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/pause-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/fork5-grace/r2000/pause-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS fork5-grace pause-rep3 10:21:16'
+PASS fork5-grace pause-rep3 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass nofork-reconf pause 3
++ local name=pause
++ '[' 3 -gt 1 ']'
++ name=pause-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/pause-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/pause-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/pause-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork-reconf/r2000/pause-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork-reconf pause-rep3 10:21:16'
+PASS nofork-reconf pause-rep3 10:21:16
++ return 0
++ for cell in $CELLS
++ until_pass nofork pause 3
++ local name=pause
++ '[' 3 -gt 1 ']'
++ name=pause-rep3
++ local d=doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/pause-rep3 n=0
++ :
++ passes doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/pause-rep3.summary.json
++ '[' -s doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/pause-rep3.summary.json ']'
++ python3 -c '
+import json, sys
+d = json.load(open(sys.argv[1]))
+sys.exit(0 if d.get('\''status'\'') == '\''settled'\'' and d.get('\''client'\'') and d.get('\''node_sha256'\'', '\'''\'').startswith(sys.argv[2]) else 1)' doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01/nofork/r2000/pause-rep3.summary.json 899d8697
+++ date -u +%T
++ echo 'PASS nofork pause-rep3 10:21:16'
+PASS nofork pause-rep3 10:21:16
++ return 0
++ budget_ok
++ local line usd
+++ python3 /home/fiono8199/egress.py 1796157816 doc/benchmarks/gcp-matrix-n12-fix-45k-2026-12-01 /home/fiono8199/saved/n12c_fx_outlier_fork10-grace-reconf-byznode_rai-rep2 /home/fiono8199/saved/n12c_fx_outlier_nofork-byznode_rai-rep3 /home/fiono8199/saved/n12c_fx_outlier_nofork_rai-rep2
++ line='runs=75 egress_gb=889.8 egress_usd=80.1 hours=13.6 compute_usd=13.6 total_usd=93.7'
+++ echo 'runs=75 egress_gb=889.8 egress_usd=80.1 hours=13.6 compute_usd=13.6 total_usd=93.7'
+++ sed -n 's/.*total_usd=\([0-9.]*\).*/\1/p'
++ usd=93.7
+++ date -u +%T
++ echo 'SPEND runs=75 egress_gb=889.8 egress_usd=80.1 hours=13.6 compute_usd=13.6 total_usd=93.7 10:21:17'
+SPEND runs=75 egress_gb=889.8 egress_usd=80.1 hours=13.6 compute_usd=13.6 total_usd=93.7 10:21:17
++ '[' -n 93.7 ']'
++ python3 -c 'import sys; sys.exit(0 if float('\''93.7'\'') < float('\''260'\'') else 1)'
++ result=done
++ echo done
