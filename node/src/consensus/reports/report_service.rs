@@ -687,6 +687,7 @@ impl ReportService {
                                 .is_some_and(|previous| inherited_from(previous, block, entry))
                         },
                         &|block, parent| self.bodies.holds(block, parent),
+                        &|block, parent| self.bodies.excluded(block, parent),
                     );
                     if !bodies.is_empty() {
                         crate::utils::diagnostic!(

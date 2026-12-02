@@ -53,6 +53,9 @@ pub(crate) struct AecFactProcessor {
     /// lacks or has not cemented
     #[cfg(feature = "rai_protocol")]
     pub(crate) checkpoint_follower: Arc<crate::consensus::CheckpointFollower>,
+    /// RAI: the bodies a report may name, kept after their election left
+    #[cfg(feature = "rai_protocol")]
+    pub(crate) block_bodies: Arc<crate::consensus::reports::BlockBodies>,
     pub(crate) plugins: EventHandlerRegistry<AecFact>,
 }
 
@@ -98,6 +101,10 @@ impl BackpressureEventProcessor<AecFact> for AecFactProcessor {
             AecFact::VotingResumed(_) => self.election_schedulers.notify(),
             // RAI: replayed by the vote cache, which handles it on its own
             AecFact::CommitteeDerived(_) => {}
+            #[cfg(feature = "rai_protocol")]
+            AecFact::ForkCandidatesErased(blocks) => self.block_bodies.keep_erased(blocks),
+            #[cfg(not(feature = "rai_protocol"))]
+            AecFact::ForkCandidatesErased(_) => {}
             AecFact::LateBlocksDiscarded { epoch, hashes } => {
                 self.discard_late_blocks(epoch, hashes)
             }

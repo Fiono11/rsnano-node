@@ -1,19 +1,24 @@
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
-use rsnano_ledger::{AnySet, Ledger};
+use rsnano_ledger::{AnySet, ConfirmedSet, Ledger, LedgerSet};
 use rsnano_types::{Account, Block, BlockHash};
 
 use crate::consensus::{
     AecService, CheckpointFollower,
+    bounded_hash_map::BoundedHashMap,
     election::{AccountSlot, CertifiedBlock, Receives},
 };
 
 /// RAI, "Usable reports", body condition: the owner-signed block bodies held
-/// here, in the ledger, as an election's candidate, or rolled back by a late
-/// instance's discard. Blocks reach these only through the block processor,
-/// which checks the owner's signature.
+/// here, in the ledger, as an election's candidate, rolled back by a late
+/// instance's discard, or kept from a forked election that left the AEC.
+/// Blocks reach these only through the block processor, which checks the
+/// owner's signature.
 pub struct BlockBodies {
     source: Option<BodySource>,
+    /// The candidates of forked elections that left the AEC, which the
+    /// ledger does not hold: kept to report and serve them, never forced in
+    erased: Mutex<BoundedHashMap<BlockHash, Block>>,
 }
 
 struct BodySource {
@@ -23,7 +28,7 @@ struct BodySource {
 }
 
 impl BodySource {
-    /// A held block the ledger does not have
+    /// A held block neither the ledger nor this store has
     fn unsaved(&self, hash: &BlockHash) -> Option<Block> {
         self.active_elections
             .candidate_block(hash)
@@ -43,12 +48,41 @@ impl BlockBodies {
                 active_elections,
                 discarded,
             }),
+            erased: Mutex::new(BoundedHashMap::new(Self::MAX_ERASED)),
         }
     }
 
     /// Holds every block a report names, none of them a receive
     pub fn new_null() -> Self {
-        Self { source: None }
+        Self {
+            source: None,
+            erased: Mutex::new(BoundedHashMap::new(Self::MAX_ERASED)),
+        }
+    }
+
+    /// The fork candidates kept after their elections left
+    const MAX_ERASED: usize = 64 * 1024;
+
+    /// Keeps the bodies of a forked election's candidates that the ledger
+    /// does not hold
+    pub fn keep_erased(&self, blocks: impl IntoIterator<Item = Block>) {
+        let Some(source) = &self.source else {
+            return;
+        };
+        let any = source.ledger.any();
+        let mut erased = self.erased.lock().unwrap();
+        for block in blocks {
+            if !any.block_exists(&block.hash()) {
+                erased.insert(block.hash(), block);
+            }
+        }
+    }
+
+    /// A held block the ledger does not have
+    fn unsaved(&self, source: &BodySource, hash: &BlockHash) -> Option<Block> {
+        source
+            .unsaved(hash)
+            .or_else(|| self.erased.lock().unwrap().get(hash).cloned())
     }
 
     /// A block held here
@@ -57,7 +91,7 @@ impl BlockBodies {
         if let Some(saved) = source.ledger.any().get_block(hash) {
             return Some((*saved).clone());
         }
-        source.unsaved(hash)
+        self.unsaved(source, hash)
     }
 
     /// Whether the block a report names is held here at the account, height
@@ -72,7 +106,7 @@ impl BlockBodies {
                 && saved.height() == named.height
                 && saved.previous() == *parent;
         }
-        let Some(block) = source.unsaved(&named.hash) else {
+        let Some(block) = self.unsaved(source, &named.hash) else {
             return false;
         };
         if block.previous() != *parent {
@@ -91,6 +125,43 @@ impl BlockBodies {
         }
     }
 
+    /// Whether the block a report names, at the parent named, conflicts with
+    /// this node's final chain of its account: at its own height, or at its
+    /// parent's. No checkpoint keeps such a block, so its body is not needed.
+    pub fn excluded(&self, named: &CertifiedBlock, parent: &BlockHash) -> bool {
+        let Some(source) = &self.source else {
+            return false;
+        };
+        let confirmed = source.ledger.confirmed();
+        let Some(info) = confirmed.get_conf_info(&named.account) else {
+            return false;
+        };
+        if info.height + 1 < named.height {
+            return false;
+        }
+        // Down the final chain to the named block's height, or its parent's
+        let mut hash = info.frontier;
+        let mut height = info.height;
+        while height > named.height {
+            if info.height - height >= Self::EXCLUSION_WALK {
+                return false;
+            }
+            let Some(block) = confirmed.get_block(&hash) else {
+                return false;
+            };
+            hash = block.previous();
+            height -= 1;
+        }
+        if height == named.height {
+            hash != named.hash
+        } else {
+            hash != *parent
+        }
+    }
+
+    /// How far below the final frontier the exclusion check looks
+    const EXCLUSION_WALK: u64 = 1024;
+
     /// The send a held block receives, at its position
     pub fn receives(&self, hash: &BlockHash) -> Receives {
         let Some(source) = &self.source else {
@@ -99,7 +170,7 @@ impl BlockBodies {
         let any = source.ledger.any();
         let link = match any.get_block(hash) {
             Some(saved) => any.block_dependencies(&saved).link(),
-            None => match source.unsaved(hash) {
+            None => match self.unsaved(source, hash) {
                 Some(block) => any.dependencies_of_unsaved_block(&block).link(),
                 None => return Receives::Unknown,
             },

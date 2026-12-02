@@ -581,13 +581,17 @@ pub(crate) fn unjustified(
 /// once they are: a block kept by a single Byzantine report's vote must be
 /// one every correct installer holds and can vote ("Kept blocks are held and
 /// admissible"). Entries of the predecessor's own state were held when it
-/// kept them. `only` restricts the check to hashes found missing before.
+/// kept them. A block that conflicts with a block final here, or descends
+/// from one that does, needs no body: no checkpoint keeps it (I1), and a
+/// correct reporter may no longer hold it, a fork's loser rolled back.
+/// `only` restricts the check to hashes found missing before.
 pub(crate) fn unheld(
     certified: &CertifiedState,
     residual: &ResidualVotes,
     only: Option<&[BlockHash]>,
     inherited: &dyn Fn(&CertifiedBlock, Certification) -> bool,
     held: &dyn Fn(&CertifiedBlock, &BlockHash) -> bool,
+    excluded: &dyn Fn(&CertifiedBlock, &BlockHash) -> bool,
 ) -> Vec<BlockHash> {
     let only: Option<HashSet<&BlockHash>> = only.map(|only| only.iter().collect());
     let wanted = |hash: &BlockHash| only.as_ref().is_none_or(|only| only.contains(hash));
@@ -599,12 +603,22 @@ pub(crate) fn unheld(
         .map(|(block, entry)| (*block, entry.previous));
     let voted = residual.entries().map(|(block, _, parent)| (block, parent));
     let mut listed = HashSet::new();
-    tagged
+    let mut named: Vec<(CertifiedBlock, BlockHash)> = tagged
         .chain(voted)
-        .filter(|(block, parent)| wanted(&block.hash) && !held(block, parent))
         .filter(|(block, _)| listed.insert(block.hash))
-        .map(|(block, _)| block.hash)
-        .collect()
+        .collect();
+    // Parents first, so that exclusion passes down a branch
+    named.sort_by_key(|(block, _)| (block.account, block.height));
+    let mut out = HashSet::new();
+    let mut missing = Vec::new();
+    for (block, parent) in named {
+        if out.contains(&parent) || excluded(&block, &parent) {
+            out.insert(block.hash);
+        } else if wanted(&block.hash) && !held(&block, &parent) {
+            missing.push(block.hash);
+        }
+    }
+    missing
 }
 
 /// RAI: how many epochs before a report's own an F entry's finality proof
@@ -2132,7 +2146,9 @@ mod tests {
         let previously = |block: &CertifiedBlock, _: Certification| *block == inherited;
         let holds = |block: &CertifiedBlock, _: &BlockHash| *block == held;
 
-        let mut missing = unheld(&certified, &residual, None, &previously, &holds);
+        let mut missing = unheld(&certified, &residual, None, &previously, &holds, &|_, _| {
+            false
+        });
 
         missing.sort();
         assert_eq!(missing, vec![notarized.hash, voted.hash]);
@@ -2153,6 +2169,7 @@ mod tests {
             None,
             &|_, _| false,
             &holds,
+            &|_, _| false,
         );
 
         assert_eq!(missing, vec![voted.hash]);
@@ -2173,9 +2190,36 @@ mod tests {
             Some(&[second.hash]),
             &|_, _| false,
             &|_, _| false,
+            &|_, _| false,
         );
 
         assert_eq!(missing, vec![second.hash]);
+    }
+
+    /// RAI, body condition: a block that conflicts with a block final here
+    /// is never kept, so its body is not needed, nor those of the blocks
+    /// built on it: a correct reporter rolled a fork's loser back
+    #[test]
+    fn a_block_excluded_by_finality_and_its_descendants_need_no_body() {
+        let loser = CertifiedBlock::new(Account::from(1), 2, BlockHash::from(21));
+        let above = CertifiedBlock::new(Account::from(1), 3, BlockHash::from(31));
+        let other = CertifiedBlock::new(Account::from(2), 1, BlockHash::from(41));
+        let mut residual = ResidualVotes::new();
+        residual.record(above, loser.hash, ResidualKind::EarlyFirst);
+        residual.record(loser, BlockHash::from(11), ResidualKind::EarlyFirst);
+        residual.record(other, BlockHash::ZERO, ResidualKind::First);
+        let excluded = |block: &CertifiedBlock, _: &BlockHash| *block == loser;
+
+        let missing = unheld(
+            &CertifiedState::new(),
+            &residual,
+            None,
+            &|_, _| false,
+            &|_, _| false,
+            &excluded,
+        );
+
+        assert_eq!(missing, vec![other.hash]);
     }
 
     #[test]

@@ -933,13 +933,15 @@ impl Node {
             })
         };
         #[cfg(feature = "rai_protocol")]
+        let block_bodies = Arc::new(crate::consensus::reports::BlockBodies::new(
+            ledger.clone(),
+            active_elections.clone(),
+            checkpoint_follower.clone(),
+        ));
+        #[cfg(feature = "rai_protocol")]
         let reports = Arc::new(ReportService::new(
             active_elections.clone(),
-            Arc::new(crate::consensus::reports::BlockBodies::new(
-                ledger.clone(),
-                active_elections.clone(),
-                checkpoint_follower.clone(),
-            )),
+            block_bodies.clone(),
             wallet_reps.clone(),
             message_flooder.clone(),
             steady_clock.clone(),
@@ -1456,6 +1458,8 @@ impl Node {
             vote_cache: vote_cache.clone(),
             #[cfg(feature = "rai_protocol")]
             checkpoint_follower: checkpoint_follower.clone(),
+            #[cfg(feature = "rai_protocol")]
+            block_bodies: block_bodies.clone(),
             plugins: aec_event_handlers,
         };
 

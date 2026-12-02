@@ -4226,6 +4226,16 @@ impl ActiveElectionsContainer {
     fn cleanup_election(&mut self, entry: Entry) {
         let election = &entry.election;
         self.keep_exit_final_vote(election);
+        #[cfg(feature = "rai_protocol")]
+        if election.candidate_blocks().len() > 1 {
+            self.notify(AecFact::ForkCandidatesErased(
+                election
+                    .candidate_blocks()
+                    .values()
+                    .map(|block| Block::from(block.clone()))
+                    .collect(),
+            ));
+        }
         // A late instance's blocks are discarded - never one finalized in
         // another epoch: what an epoch finalized stays finalized
         let discarded: Vec<BlockHash> = if is_late(&self.decided, election) {

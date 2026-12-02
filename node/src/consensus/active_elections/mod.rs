@@ -168,6 +168,12 @@ pub enum AecFact {
     /// the new committee and of the one counted in it as the old - count now
     CommitteeDerived(ConsensusEpoch),
 
+    /// RAI: a forked election left the AEC. A correct reporter must still
+    /// supply the body of every candidate it voted, which its report may
+    /// name ("Usable reports", body condition), and the ledger holds at most
+    /// one of them
+    ForkCandidatesErased(Vec<Block>),
+
     /// RAI: instances of a closed epoch opened after its certificate was
     /// seen got notarized: their blocks are not in the value finalized and
     /// are discarded, rolled back from the ledger
