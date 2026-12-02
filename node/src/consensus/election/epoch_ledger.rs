@@ -1087,6 +1087,11 @@ pub enum Receives {
     /// The block receives this send, which sits at this position of its
     /// account
     Send(AccountSlot, BlockHash),
+    /// The block cannot be inserted on its own parent: its source is not a
+    /// send to its account, it receives another amount than the send's, or
+    /// an ancestor of it received that send already. No correct validator
+    /// can vote it, so no checkpoint keeps it.
+    Invalid,
     /// The block's body, or its send's, is not held here
     Unknown,
 }
@@ -1356,8 +1361,10 @@ pub fn build_state_of<R: ReportView>(
     // nothing is final or retained, the block the predecessor retained there
     // if it is still eligible, otherwise the eligible block with the most
     // settled reporter first-vote weight, ties broken by the smallest hash.
-    // Where no eligible block has a settled vote, the predecessor holds
-    // nothing at the position and the selected reports name a fork there,
+    // Where that keeps nothing (no keepable block has a settled vote: a
+    // settled vote for a block that is ineligible or not admissible does not
+    // count), the predecessor holds nothing at the position and the
+    // selected reports name a fork there,
     // the same choice by early first-vote weight: a fork first-voted only
     // before the predecessor was installed is then kept at once instead of
     // being voted afresh. A position without a named rival is left to the
@@ -1742,8 +1749,8 @@ fn most_supported(
 }
 
 /// RAI, keep pass: a path is kept only if every receive on it that the
-/// predecessor did not keep already has its send in F*, so that every
-/// correct installer can vote it. A block the predecessor kept passed this
+/// predecessor did not keep already is valid on its parent and has its send
+/// in F*, so that every correct installer can vote it. A block the predecessor kept passed this
 /// when it was first kept, and its send stays final.
 fn admissible(
     bodies: Option<&dyn KeepBodies>,
@@ -1764,6 +1771,7 @@ fn admissible(
                     return Ok(false);
                 }
             }
+            Receives::Invalid => return Ok(false),
             Receives::Unknown => return Err(BuildStateError::MissingBody(block.hash)),
         }
     }
@@ -3194,6 +3202,63 @@ mod tests {
         assert_eq!(ledger.notarized(&slot(1, 1)), vec![receive]);
     }
 
+    /// RAI, "Kept blocks are held and admissible": a receive that cannot be
+    /// inserted on its parent is never kept, however many settled votes it
+    /// has: no correct validator could vote it, and the next checkpoint
+    /// would keep it again
+    #[test]
+    fn the_keep_pass_skips_an_invalid_receive() {
+        let mut index = StubIndex::default();
+        let invalid = index.add(1, 1, BlockHash::ZERO);
+        let rival = index.add(1, 1, BlockHash::ZERO);
+        let certified = CertifiedState::new();
+        let (for_invalid, for_rival) = votes_for(&index, invalid, rival);
+        let selection = [
+            reported_by(1, &certified, &for_invalid),
+            reported_by(2, &certified, &for_invalid),
+            reported_by(3, &certified, &for_rival),
+        ];
+        let previous = EpochLedger::new();
+        let receives = invalid_receive(invalid);
+        let bodies = SelectionBodies::new(&previous, &selection, &receives);
+
+        let ledger = build(&previous, &selection, &index, with_bodies(&bodies)).unwrap();
+
+        assert_eq!(ledger.notarized(&slot(1, 1)), vec![rival]);
+    }
+
+    /// RAI, keep pass, fallback (c): a settled vote for a block the keep
+    /// pass cannot keep does not stop the early-vote fallback. One
+    /// Byzantine settled vote for an invalid third sibling would otherwise
+    /// leave a fork first-voted only early unkept for another epoch
+    #[test]
+    fn a_settled_vote_for_an_unkeepable_block_leaves_the_early_fallback() {
+        let mut index = StubIndex::default();
+        let more = index.add(1, 1, BlockHash::ZERO);
+        let fewer = index.add(1, 1, BlockHash::ZERO);
+        let invalid = index.add(1, 1, BlockHash::ZERO);
+        let certified = CertifiedState::new();
+        let mut for_more = ResidualVotes::new();
+        record(&mut for_more, &index, more, ResidualKind::EarlyFirst);
+        let mut for_fewer = ResidualVotes::new();
+        record(&mut for_fewer, &index, fewer, ResidualKind::EarlyFirst);
+        let mut for_invalid = ResidualVotes::new();
+        record(&mut for_invalid, &index, invalid, ResidualKind::First);
+        let selection = [
+            reported_by(1, &certified, &for_more),
+            reported_by(2, &certified, &for_more),
+            reported_by(3, &certified, &for_fewer),
+            reported_by(4, &certified, &for_invalid),
+        ];
+        let previous = EpochLedger::new();
+        let receives = invalid_receive(invalid);
+        let bodies = SelectionBodies::new(&previous, &selection, &receives);
+
+        let ledger = build(&previous, &selection, &index, with_bodies(&bodies)).unwrap();
+
+        assert_eq!(ledger.notarized(&slot(1, 1)), vec![more]);
+    }
+
     /// RAI, keep pass: a body that is not held here stops the derivation
     /// instead of deriving another state than the validators that hold it
     #[test]
@@ -3275,6 +3340,18 @@ mod tests {
         move |hash| {
             if *hash == receive {
                 Receives::Send(at, send)
+            } else {
+                Receives::Nothing
+            }
+        }
+    }
+
+    /// Bodies held here: `invalid` cannot be inserted on its parent, every
+    /// other block receives nothing
+    fn invalid_receive(invalid: BlockHash) -> impl Fn(&BlockHash) -> Receives {
+        move |hash| {
+            if *hash == invalid {
+                Receives::Invalid
             } else {
                 Receives::Nothing
             }
