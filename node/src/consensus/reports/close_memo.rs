@@ -450,6 +450,7 @@ impl CloseMemo {
         let rules = BuildRules {
             epoch: self.epoch,
             many: Amount::MAX,
+            bodies: None,
         };
         let state = build_state_of(&part, views, &index, rules, &|_, _| false).ok()?;
         let outcome = state.account_outcome()?;

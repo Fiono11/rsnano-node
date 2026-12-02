@@ -585,10 +585,11 @@ mod tests {
     /// The weight each test reporter carries
     const REPORTER_WEIGHT: Amount = Amount::raw(10);
 
-    fn rules() -> BuildRules {
+    fn rules() -> BuildRules<'static> {
         BuildRules {
             epoch: ConsensusEpoch::new(1),
             many: Amount::raw(25),
+            bodies: None,
         }
     }
     /// q_report for three reporters of `REPORTER_WEIGHT` each

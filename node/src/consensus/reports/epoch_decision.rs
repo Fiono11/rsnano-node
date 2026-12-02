@@ -17,7 +17,7 @@ use rsnano_types::{Amount, BlockHash, ConsensusEpoch, PublicKey};
 use rsnano_utils::stats::{DetailType, Direction, StatType, Stats};
 
 use super::{
-    ReportExchange,
+    BlockBodies, ReportExchange,
     certificate_memo::CertificateMemo,
     certificate_prefill_enabled,
     checkpoint_fetch::{CheckpointFetch, checkpoint_bytes},
@@ -36,7 +36,8 @@ use crate::{
             AccountSlot, BlockIndex, BuildRules, BuildStateError, CertifiedState, Committee,
             EpochLedger, EpochValue, FreshFinalized, Manifest, ManifestAssembly, MemberOrder,
             ReportIndex, ReportRef, ReportSource, ResidualKind, ResidualVotes, SelectedReport,
-            build_state, fresh_finalized, overlap_certified, overlap_claims, witness_claims,
+            SelectionBodies, build_state, fresh_finalized, overlap_certified, overlap_claims,
+            witness_claims,
         },
     },
     transport::MessageFlooder,
@@ -204,6 +205,8 @@ pub struct EpochDecisionService {
     /// epoch's finalized blocks while it runs
     certificates: Arc<Mutex<CertificateMemo>>,
     active_elections: Arc<AecService>,
+    /// The block bodies the keep pass reads (`SelectionBodies`)
+    bodies: Arc<BlockBodies>,
     wallet_reps: Arc<Mutex<WalletRepresentatives>>,
     flooder: Mutex<MessageFlooder>,
     clock: Arc<SteadyClock>,
@@ -306,6 +309,7 @@ impl EpochDecisionService {
             Arc::new(Mutex::new(ReportExchange::new())),
             Arc::new(Mutex::new(CertificateMemo::default())),
             Arc::new(AecService::new_null()),
+            Arc::new(BlockBodies::new_null()),
             Arc::new(Mutex::new(WalletRepresentatives::new_null())),
             MessageFlooder::new_null(),
             Arc::new(SteadyClock::new_null()),
@@ -317,6 +321,7 @@ impl EpochDecisionService {
         exchange: Arc<Mutex<ReportExchange>>,
         certificates: Arc<Mutex<CertificateMemo>>,
         active_elections: Arc<AecService>,
+        bodies: Arc<BlockBodies>,
         wallet_reps: Arc<Mutex<WalletRepresentatives>>,
         flooder: MessageFlooder,
         clock: Arc<SteadyClock>,
@@ -326,6 +331,7 @@ impl EpochDecisionService {
             exchange,
             certificates,
             active_elections,
+            bodies,
             wallet_reps,
             flooder: Mutex::new(flooder),
             clock,
@@ -830,6 +836,14 @@ impl EpochDecisionService {
         witness: &dyn Fn(ConsensusEpoch, &BlockHash) -> bool,
     ) -> Result<EpochLedger, BuildStateError> {
         let epoch = rules.epoch;
+        // The keep pass reads the bodies the selected reports brought here,
+        // and the finality of sends across every account of the selection
+        let receives = |hash: &BlockHash| self.bodies.receives(hash);
+        let bodies = SelectionBodies::new(previous, states, &receives);
+        let rules = BuildRules {
+            bodies: Some(&bodies),
+            ..rules
+        };
         let full = || {
             let index = self.report_index(epoch, previous, states);
             build_state(previous, states, &index, rules, witness)
@@ -1272,6 +1286,7 @@ impl EpochDecisionService {
                 BuildRules {
                     epoch,
                     many: committee.thresholds().many,
+                    bodies: None,
                 },
                 &states,
                 &previous,
@@ -1417,6 +1432,7 @@ impl EpochDecisionService {
         let rules = BuildRules {
             epoch: value.epoch,
             many: committee.thresholds().many,
+            bodies: None,
         };
         match value.validate_with(&source, committee.thresholds().report, |states| {
             self.build(&derivation, rules, states, &previous, &witness)
@@ -1431,6 +1447,8 @@ impl EpochDecisionService {
                 );
                 if delta_check_enabled() {
                     let index = self.report_index(value.epoch, &previous, &states);
+                    let receives = |hash: &BlockHash| self.bodies.receives(hash);
+                    let bodies = SelectionBodies::new(&previous, &states, &receives);
                     check_reports_flat(
                         value.epoch,
                         &previous,
@@ -1438,7 +1456,10 @@ impl EpochDecisionService {
                         &index,
                         anchor.as_deref(),
                         &ledger,
-                        rules,
+                        BuildRules {
+                            bodies: Some(&bodies),
+                            ..rules
+                        },
                         &witness,
                     );
                 }

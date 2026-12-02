@@ -27,6 +27,9 @@ pub trait AnySet: LedgerSet {
     fn block_dependencies(&self, block: &SavedBlock) -> DependentBlocks;
     fn dependencies_confirmed(&self, block: &SavedBlock) -> bool;
     fn dependencies_confirmed_for_unsaved_block(&self, block: &Block) -> bool;
+    /// The previous block and, for a receive, the send of a block not in the
+    /// ledger, such as a fork candidate
+    fn dependencies_of_unsaved_block(&self, block: &Block) -> DependentBlocks;
     fn block_successor(&self, hash: &BlockHash) -> Option<BlockHash>;
     fn block_successor_by_qualified_root(&self, root: &QualifiedRoot) -> Option<BlockHash>;
 
@@ -220,6 +223,10 @@ impl<'a> AnySet for OwningAnySet<'a> {
             .dependencies_confirmed_for_unsaved_block(block)
     }
 
+    fn dependencies_of_unsaved_block(&self, block: &Block) -> DependentBlocks {
+        self.borrowing_set().dependencies_of_unsaved_block(block)
+    }
+
     fn block_successor(&self, hash: &BlockHash) -> Option<BlockHash> {
         self.borrowing_set().block_successor(hash)
     }
@@ -402,6 +409,10 @@ impl<'a> AnySet for BorrowingAnySet<'a> {
         self.dependent_blocks_for_unsaved_block(block)
             .iter()
             .all(|hash| self.confirmed().block_exists(hash))
+    }
+
+    fn dependencies_of_unsaved_block(&self, block: &Block) -> DependentBlocks {
+        self.dependent_blocks_for_unsaved_block(block)
     }
 
     fn dependencies_confirmed(&self, block: &SavedBlock) -> bool {

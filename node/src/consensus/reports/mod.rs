@@ -1,3 +1,4 @@
+mod block_bodies;
 mod certificate_memo;
 mod checkpoint_fetch;
 mod chunk_window;
@@ -11,6 +12,7 @@ use crate::consensus::election::{
     CodedSymbol, Decoder, Encoder, EpochLedger, ReportCommitment, ResidualKind, ResidualVotes,
     SelectedReport,
 };
+pub use block_bodies::BlockBodies;
 pub use epoch_decision::EpochDecisionService;
 pub(crate) use report_plugin::{ReportPlugin, ReportTicker};
 pub use report_service::ReportService;
@@ -571,6 +573,38 @@ pub(crate) fn unjustified(
         }
     }
     Some(missing)
+}
+
+/// RAI, "Usable reports", body condition: the blocks a reconstructed report
+/// names that are not final, whose owner-signed body is not held here with
+/// the account, height and parent the report names. A report is usable only
+/// once they are: a block kept by a single Byzantine report's vote must be
+/// one every correct installer holds and can vote ("Kept blocks are held and
+/// admissible"). Entries of the predecessor's own state were held when it
+/// kept them. `only` restricts the check to hashes found missing before.
+pub(crate) fn unheld(
+    certified: &CertifiedState,
+    residual: &ResidualVotes,
+    only: Option<&[BlockHash]>,
+    inherited: &dyn Fn(&CertifiedBlock, Certification) -> bool,
+    held: &dyn Fn(&CertifiedBlock, &BlockHash) -> bool,
+) -> Vec<BlockHash> {
+    let only: Option<HashSet<&BlockHash>> = only.map(|only| only.iter().collect());
+    let wanted = |hash: &BlockHash| only.as_ref().is_none_or(|only| only.contains(hash));
+    let tagged = certified
+        .changed_entries()
+        .filter(|(block, entry)| {
+            entry.status != CertifiedStatus::Finalized && !inherited(block, **entry)
+        })
+        .map(|(block, entry)| (*block, entry.previous));
+    let voted = residual.entries().map(|(block, _, parent)| (block, parent));
+    let mut listed = HashSet::new();
+    tagged
+        .chain(voted)
+        .filter(|(block, parent)| wanted(&block.hash) && !held(block, parent))
+        .filter(|(block, _)| listed.insert(block.hash))
+        .map(|(block, _)| block.hash)
+        .collect()
 }
 
 /// RAI: how many epochs before a report's own an F entry's finality proof
@@ -2078,6 +2112,72 @@ mod tests {
     /// them. A notarized entry needs a notarization certificate held here,
     /// a finalized one a finalization or fast certificate or the
     /// predecessor's finality, a residual record the reporter's own vote.
+    /// RAI, body condition: a report is usable only with the bodies of the
+    /// blocks it names that are not final. A final entry needs none, and
+    /// neither does an entry of the predecessor's own state
+    #[test]
+    fn a_report_naming_a_block_not_held_here_is_not_usable() {
+        let notarized = CertifiedBlock::new(Account::from(1), 1, BlockHash::from(11));
+        let finalized = CertifiedBlock::new(Account::from(2), 1, BlockHash::from(12));
+        let inherited = CertifiedBlock::new(Account::from(3), 1, BlockHash::from(13));
+        let voted = CertifiedBlock::new(Account::from(4), 1, BlockHash::from(14));
+        let held = CertifiedBlock::new(Account::from(5), 1, BlockHash::from(15));
+        let mut certified = CertifiedState::new();
+        certified.certify(notarized, BlockHash::ZERO, CertifiedStatus::Notarized);
+        certified.certify(finalized, BlockHash::ZERO, CertifiedStatus::Finalized);
+        certified.certify(inherited, BlockHash::ZERO, CertifiedStatus::Recovery);
+        let mut residual = ResidualVotes::new();
+        residual.record(voted, BlockHash::ZERO, ResidualKind::First);
+        residual.record(held, BlockHash::ZERO, ResidualKind::EarlyFirst);
+        let previously = |block: &CertifiedBlock, _: Certification| *block == inherited;
+        let holds = |block: &CertifiedBlock, _: &BlockHash| *block == held;
+
+        let mut missing = unheld(&certified, &residual, None, &previously, &holds);
+
+        missing.sort();
+        assert_eq!(missing, vec![notarized.hash, voted.hash]);
+    }
+
+    /// RAI, body condition: a body held at another parent than the one the
+    /// report names is not the block the report names
+    #[test]
+    fn a_body_at_another_parent_does_not_count() {
+        let voted = CertifiedBlock::new(Account::from(4), 2, BlockHash::from(14));
+        let mut residual = ResidualVotes::new();
+        residual.record(voted, BlockHash::from(1), ResidualKind::First);
+        let holds = |_: &CertifiedBlock, parent: &BlockHash| *parent == BlockHash::from(2);
+
+        let missing = unheld(
+            &CertifiedState::new(),
+            &residual,
+            None,
+            &|_, _| false,
+            &holds,
+        );
+
+        assert_eq!(missing, vec![voted.hash]);
+    }
+
+    /// RAI, body condition: a recheck looks only at the hashes found missing
+    #[test]
+    fn a_recheck_looks_only_at_the_bodies_missing_before() {
+        let first = CertifiedBlock::new(Account::from(1), 1, BlockHash::from(11));
+        let second = CertifiedBlock::new(Account::from(2), 1, BlockHash::from(12));
+        let mut residual = ResidualVotes::new();
+        residual.record(first, BlockHash::ZERO, ResidualKind::First);
+        residual.record(second, BlockHash::ZERO, ResidualKind::First);
+
+        let missing = unheld(
+            &CertifiedState::new(),
+            &residual,
+            Some(&[second.hash]),
+            &|_, _| false,
+            &|_, _| false,
+        );
+
+        assert_eq!(missing, vec![second.hash]);
+    }
+
     #[test]
     fn a_report_entry_without_evidence_here_is_unjustified() {
         let notarized = CertifiedBlock::new(Account::from(1), 1, BlockHash::from(11));
@@ -3513,10 +3613,11 @@ mod tests {
     const EPOCH: ConsensusEpoch = ConsensusEpoch::new(1);
 
     /// The rules of an epoch's closure; r is three reporters of weight 10
-    fn rules_of(epoch: ConsensusEpoch) -> BuildRules {
+    fn rules_of(epoch: ConsensusEpoch) -> BuildRules<'static> {
         BuildRules {
             epoch,
             many: Amount::raw(25),
+            bodies: None,
         }
     }
 

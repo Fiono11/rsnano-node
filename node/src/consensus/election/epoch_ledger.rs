@@ -1,5 +1,5 @@
 use std::{
-    collections::{BTreeMap, BTreeSet, HashMap},
+    collections::{BTreeMap, BTreeSet, HashMap, HashSet},
     sync::Arc,
 };
 
@@ -1058,16 +1058,86 @@ pub enum BuildStateError {
     ConflictingNotarizations,
     RepeatedReporter,
     InvalidRecoveryEntry,
+    /// The keep pass needs a block's body, or its send's, and it is not held
+    /// here. A usable report brings the bodies of the blocks it names, so a
+    /// derivation from usable reports does not meet this.
+    MissingBody(BlockHash),
 }
 
 /// What BuildState needs besides the predecessor and the selected reports
 #[derive(Clone, Copy)]
-pub struct BuildRules {
+pub struct BuildRules<'a> {
     /// The closing epoch: the origin of every lock record Rules 1 and 2 add
     pub epoch: ConsensusEpoch,
     /// r = f + p + 1 as weight: the settled reporter first votes with which
     /// Rule 2's threshold pass keeps a block
     pub many: Amount,
+    /// The bodies the keep pass reads to keep a receive only with a final
+    /// send. None: every block is taken for one that receives nothing, as
+    /// for a derivation that counts no residual vote.
+    pub bodies: Option<&'a dyn KeepBodies>,
+}
+
+/// RAI, "Kept blocks are held and admissible": what a block's body, held
+/// here, says about the send it receives
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Receives {
+    /// The block receives nothing
+    Nothing,
+    /// The block receives this send, which sits at this position of its
+    /// account
+    Send(AccountSlot, BlockHash),
+    /// The block's body, or its send's, is not held here
+    Unknown,
+}
+
+/// RAI, keep pass: the block bodies a derivation reads, and which sends are
+/// final in the state it builds
+pub trait KeepBodies {
+    fn receives(&self, hash: &BlockHash) -> Receives;
+    /// Whether a send is in F*: final in the predecessor, or shown final by a
+    /// selected report
+    fn send_final(&self, slot: &AccountSlot, send: &BlockHash) -> bool;
+}
+
+/// `KeepBodies` for one selection: the bodies come from `receives`, the
+/// finality from the predecessor and the selected reports' F entries. The
+/// finality of a send is read across accounts here, before a derivation
+/// that reads one account at a time.
+pub struct SelectionBodies<'a> {
+    previous: &'a EpochLedger,
+    finals: HashSet<BlockHash>,
+    receives: &'a dyn Fn(&BlockHash) -> Receives,
+}
+
+impl<'a> SelectionBodies<'a> {
+    pub fn new<R: ReportView>(
+        previous: &'a EpochLedger,
+        selection: &[R],
+        receives: &'a dyn Fn(&BlockHash) -> Receives,
+    ) -> Self {
+        let finals = selection
+            .iter()
+            .flat_map(|report| report.derivation_entries())
+            .filter(|(_, entry)| entry.status == super::CertifiedStatus::Finalized)
+            .map(|(block, _)| block.hash)
+            .collect();
+        Self {
+            previous,
+            finals,
+            receives,
+        }
+    }
+}
+
+impl KeepBodies for SelectionBodies<'_> {
+    fn receives(&self, hash: &BlockHash) -> Receives {
+        (self.receives)(hash)
+    }
+
+    fn send_final(&self, slot: &AccountSlot, send: &BlockHash) -> bool {
+        self.previous.is_finalized(slot, send) || self.finals.contains(send)
+    }
 }
 
 /// Revised BuildState: explicit F entries extend finality, and so does Rule 3
@@ -1320,11 +1390,13 @@ pub fn build_state_of<R: ReportView>(
             .get(&slot)
             .is_none_or(|blocks| blocks.is_empty());
         if let Some(at) = evidence.get(&slot) {
+            let admits =
+                |path: &[(AccountSlot, PlacedBlock)]| admissible(rules.bodies, previous, path);
             if kept.is_none() {
-                kept = most_supported(&ledger, index, slot, &at.first)?;
+                kept = most_supported(&ledger, index, slot, &at.first, &admits)?;
             }
             if kept.is_none() && predecessor_empty && at.shows_fork() {
-                kept = most_supported(&ledger, index, slot, &at.early)?;
+                kept = most_supported(&ledger, index, slot, &at.early, &admits)?;
             }
         }
         if let Some((hash, path)) = kept {
@@ -1652,6 +1724,7 @@ fn most_supported(
     index: &dyn BlockIndex,
     slot: AccountSlot,
     weights: &BTreeMap<BlockHash, Amount>,
+    admits: &dyn Fn(&[(AccountSlot, PlacedBlock)]) -> Result<bool, BuildStateError>,
 ) -> Result<Option<(BlockHash, Vec<(AccountSlot, PlacedBlock)>)>, BuildStateError> {
     let mut voted: Vec<_> = weights
         .iter()
@@ -1659,11 +1732,42 @@ fn most_supported(
         .collect();
     voted.sort_by(|(a, weight_a), (b, weight_b)| weight_b.cmp(weight_a).then(a.cmp(b)));
     for (hash, _) in voted {
-        if let Some(path) = keepable(ledger, selected_path(ledger, index, slot, *hash))? {
+        if let Some(path) = keepable(ledger, selected_path(ledger, index, slot, *hash))?
+            && admits(&path)?
+        {
             return Ok(Some((*hash, path)));
         }
     }
     Ok(None)
+}
+
+/// RAI, keep pass: a path is kept only if every receive on it that the
+/// predecessor did not keep already has its send in F*, so that every
+/// correct installer can vote it. A block the predecessor kept passed this
+/// when it was first kept, and its send stays final.
+fn admissible(
+    bodies: Option<&dyn KeepBodies>,
+    previous: &EpochLedger,
+    path: &[(AccountSlot, PlacedBlock)],
+) -> Result<bool, BuildStateError> {
+    let Some(bodies) = bodies else {
+        return Ok(true);
+    };
+    for (slot, block) in path {
+        if previous.notarized(slot).contains(&block.hash) {
+            continue;
+        }
+        match bodies.receives(&block.hash) {
+            Receives::Nothing => {}
+            Receives::Send(at, send) => {
+                if !bodies.send_final(&at, &send) {
+                    return Ok(false);
+                }
+            }
+            Receives::Unknown => return Err(BuildStateError::MissingBody(block.hash)),
+        }
+    }
+    Ok(true)
 }
 
 fn keepable(
@@ -3039,6 +3143,80 @@ mod tests {
         assert!(kept.lock_records(&b_rival).next().is_none());
     }
 
+    /// RAI, "Kept blocks are held and admissible": the keep pass keeps a
+    /// receive only if its send is final in the state built. A receive with
+    /// the most votes whose send is not final gives way to its rival
+    #[test]
+    fn the_keep_pass_skips_a_receive_whose_send_is_not_final() {
+        let mut index = StubIndex::default();
+        let send = index.add(2, 1, BlockHash::ZERO);
+        let receive = index.add(1, 1, BlockHash::ZERO);
+        let rival = index.add(1, 1, BlockHash::ZERO);
+        let certified = CertifiedState::new();
+        let (for_receive, for_rival) = votes_for(&index, receive, rival);
+        let selection = [
+            reported_by(1, &certified, &for_receive),
+            reported_by(2, &certified, &for_receive),
+            reported_by(3, &certified, &for_rival),
+        ];
+        let previous = EpochLedger::new();
+        let receives = receiving(receive, slot(2, 1), send);
+        let bodies = SelectionBodies::new(&previous, &selection, &receives);
+
+        let ledger = build(&previous, &selection, &index, with_bodies(&bodies)).unwrap();
+
+        assert_eq!(ledger.notarized(&slot(1, 1)), vec![rival]);
+    }
+
+    /// RAI, keep pass: a send a selected report shows final is in F*, so the
+    /// receive with the most votes is kept
+    #[test]
+    fn the_keep_pass_keeps_a_receive_whose_send_a_report_shows_final() {
+        let mut index = StubIndex::default();
+        let send = index.add(2, 1, BlockHash::ZERO);
+        let receive = index.add(1, 1, BlockHash::ZERO);
+        let rival = index.add(1, 1, BlockHash::ZERO);
+        let mut with_send = CertifiedState::new();
+        certify(&mut with_send, &index, send, CertifiedStatus::Finalized);
+        let (for_receive, for_rival) = votes_for(&index, receive, rival);
+        let selection = [
+            reported_by(1, &with_send, &for_receive),
+            reported_by(2, &with_send, &for_receive),
+            reported_by(3, &with_send, &for_rival),
+        ];
+        let previous = EpochLedger::new();
+        let receives = receiving(receive, slot(2, 1), send);
+        let bodies = SelectionBodies::new(&previous, &selection, &receives);
+
+        let ledger = build(&previous, &selection, &index, with_bodies(&bodies)).unwrap();
+
+        assert!(ledger.is_finalized(&slot(2, 1), &send));
+        assert_eq!(ledger.notarized(&slot(1, 1)), vec![receive]);
+    }
+
+    /// RAI, keep pass: a body that is not held here stops the derivation
+    /// instead of deriving another state than the validators that hold it
+    #[test]
+    fn the_keep_pass_needs_the_bodies_it_reads() {
+        let mut index = StubIndex::default();
+        let kept = index.add(1, 1, BlockHash::ZERO);
+        let rival = index.add(1, 1, BlockHash::ZERO);
+        let certified = CertifiedState::new();
+        let (for_kept, for_rival) = votes_for(&index, kept, rival);
+        let selection = [
+            reported_by(1, &certified, &for_kept),
+            reported_by(2, &certified, &for_kept),
+            reported_by(3, &certified, &for_rival),
+        ];
+        let previous = EpochLedger::new();
+        let receives = |_: &BlockHash| Receives::Unknown;
+        let bodies = SelectionBodies::new(&previous, &selection, &receives);
+
+        let built = build(&previous, &selection, &index, with_bodies(&bodies));
+
+        assert_eq!(built, Err(BuildStateError::MissingBody(kept)));
+    }
+
     /* Test helpers */
 
     /// f + p + 1 for the tests. A reporter weighs `REPORTER_WEIGHT`, so one
@@ -3066,16 +3244,55 @@ mod tests {
     }
 
     /// The paper's rules, with no represented NC predecessor-backed
-    fn certificate_rules() -> BuildRules {
+    fn certificate_rules() -> BuildRules<'static> {
         rules_of(1)
     }
 
     /// The rules of the closure of an epoch
-    fn rules_of(epoch: u64) -> BuildRules {
+    fn rules_of(epoch: u64) -> BuildRules<'static> {
         BuildRules {
             epoch: ConsensusEpoch::new(epoch),
             many: MANY,
+            bodies: None,
         }
+    }
+
+    /// The rules of the first closure, with the bodies the keep pass reads
+    fn with_bodies<'a>(bodies: &'a dyn KeepBodies) -> BuildRules<'a> {
+        BuildRules {
+            bodies: Some(bodies),
+            ..rules_of(1)
+        }
+    }
+
+    /// Bodies held here: `receive` receives `send` at `at`, every other
+    /// block receives nothing
+    fn receiving(
+        receive: BlockHash,
+        at: AccountSlot,
+        send: BlockHash,
+    ) -> impl Fn(&BlockHash) -> Receives {
+        move |hash| {
+            if *hash == receive {
+                Receives::Send(at, send)
+            } else {
+                Receives::Nothing
+            }
+        }
+    }
+
+    /// Settled first votes of two reporters for `more` and one for `fewer`:
+    /// below the threshold pass, so the keep pass chooses
+    fn votes_for(
+        index: &StubIndex,
+        more: BlockHash,
+        fewer: BlockHash,
+    ) -> (ResidualVotes, ResidualVotes) {
+        let mut for_more = ResidualVotes::new();
+        record(&mut for_more, index, more, ResidualKind::First);
+        let mut for_fewer = ResidualVotes::new();
+        record(&mut for_fewer, index, fewer, ResidualKind::First);
+        (for_more, for_fewer)
     }
 
     fn report<'a>(

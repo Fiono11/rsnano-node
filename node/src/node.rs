@@ -935,6 +935,10 @@ impl Node {
         #[cfg(feature = "rai_protocol")]
         let reports = Arc::new(ReportService::new(
             active_elections.clone(),
+            Arc::new(crate::consensus::reports::BlockBodies::new(
+                ledger.clone(),
+                active_elections.clone(),
+            )),
             wallet_reps.clone(),
             message_flooder.clone(),
             steady_clock.clone(),
@@ -994,6 +998,7 @@ impl Node {
             reports.exchange(),
             reports.certificates(),
             active_elections.clone(),
+            reports.bodies(),
             wallet_reps.clone(),
             message_flooder.clone(),
             steady_clock.clone(),

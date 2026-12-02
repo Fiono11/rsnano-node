@@ -303,6 +303,17 @@ impl AecService {
         self.aec.write().unwrap().insert_for_vote(block, epoch, now)
     }
 
+    /// RAI: the body of a block an election holds as a candidate, a fork
+    /// candidate the ledger may not hold
+    pub fn candidate_block(&self, block_hash: &BlockHash) -> Option<Block> {
+        let aec = self.aec.read().unwrap();
+        let election = aec.election_for_block(block_hash)?;
+        election
+            .candidate_blocks()
+            .get(block_hash)
+            .map(|block| Block::from(block.clone()))
+    }
+
     pub fn election_for_block(&self, block_hash: &BlockHash) -> Option<Election> {
         self.aec
             .read()

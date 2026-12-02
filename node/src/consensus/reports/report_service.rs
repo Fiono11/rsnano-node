@@ -6,7 +6,8 @@ use std::{
 };
 
 use rsnano_messages::{
-    ConfirmAck, EpochInstalled, EvidenceReq, Message, Report, ReportSymbolsReply, ReportSymbolsReq,
+    ConfirmAck, EpochInstalled, EvidenceReq, Message, Publish, Report, ReportSymbolsReply,
+    ReportSymbolsReq,
 };
 use rsnano_network::{Channel, TrafficType};
 use rsnano_nullable_clock::{SteadyClock, Timestamp};
@@ -14,8 +15,8 @@ use rsnano_types::{BlockHash, ConsensusEpoch, PublicKey};
 use rsnano_utils::stats::{DetailType, Direction, StatType, Stats};
 
 use super::{
-    ReconcileResult, ReportExchange, ReportMessage, Verification,
-    certificate_memo::CertificateMemo, evidence_requests::EvidenceRequests, unjustified,
+    BlockBodies, ReconcileResult, ReportExchange, ReportMessage, Verification,
+    certificate_memo::CertificateMemo, evidence_requests::EvidenceRequests, unheld, unjustified,
     well_formed,
 };
 use crate::{
@@ -42,6 +43,9 @@ pub struct ReportService {
     /// decision, which looks up the epoch's finalized blocks ahead of them
     certificates: Arc<Mutex<CertificateMemo>>,
     active_elections: Arc<AecService>,
+    /// RAI, body condition: the block bodies a report names must be held
+    /// here before it is usable
+    bodies: Arc<BlockBodies>,
     wallet_reps: Arc<Mutex<WalletRepresentatives>>,
     flooder: Mutex<MessageFlooder>,
     /// The missing certificate evidence asked for, so that what is on its
@@ -82,8 +86,10 @@ impl ReportService {
     /// against, is rebuilt from the elections while the epoch closes
     const LIVE_INTERVAL: std::time::Duration = std::time::Duration::from_secs(1);
 
+    #[allow(clippy::too_many_arguments)]
     pub fn new(
         active_elections: Arc<AecService>,
+        bodies: Arc<BlockBodies>,
         wallet_reps: Arc<Mutex<WalletRepresentatives>>,
         flooder: MessageFlooder,
         clock: Arc<SteadyClock>,
@@ -95,6 +101,7 @@ impl ReportService {
             exchange: Arc::new(Mutex::new(ReportExchange::new())),
             certificates: Arc::new(Mutex::new(CertificateMemo::default())),
             active_elections,
+            bodies,
             wallet_reps,
             flooder: Mutex::new(flooder),
             evidence_requests: Mutex::new(EvidenceRequests::new(evidence_retry)),
@@ -189,6 +196,7 @@ impl ReportService {
     pub fn new_null() -> Self {
         Self::new(
             Arc::new(AecService::new_null()),
+            Arc::new(BlockBodies::new_null()),
             Arc::new(Mutex::new(WalletRepresentatives::new_null())),
             MessageFlooder::new_null(),
             Arc::new(SteadyClock::new_null()),
@@ -666,7 +674,27 @@ impl ReportService {
                         })
                     },
                 )
-                .map(Verification::Missing)
+                .map(|mut missing| {
+                    // The bodies of the blocks named are asked for with the
+                    // votes: the evidence reply carries both
+                    let bodies = unheld(
+                        certified,
+                        residual,
+                        only,
+                        &|block, entry| {
+                            previous
+                                .as_ref()
+                                .is_some_and(|previous| inherited_from(previous, block, entry))
+                        },
+                        &|block, parent| self.bodies.holds(block, parent),
+                    );
+                    for hash in bodies {
+                        if !missing.contains(&hash) {
+                            missing.push(hash);
+                        }
+                    }
+                    Verification::Missing(missing)
+                })
             };
             let checked = jobs
                 .into_iter()
@@ -765,7 +793,20 @@ impl ReportService {
             .take(EvidenceReq::MAX_HASHES)
             .collect();
         let votes = self.active_elections.evidence_votes(request.epoch, &hashes);
+        // RAI, body condition: the bodies of the blocks asked about go with
+        // their votes, so that a report naming them becomes usable
+        let blocks: Vec<_> = hashes
+            .iter()
+            .filter_map(|hash| self.bodies.block(hash))
+            .collect();
         let mut flooder = self.flooder.lock().unwrap();
+        for block in blocks {
+            flooder.try_send(
+                channel,
+                &Message::Publish(Publish::new_evidence(block)),
+                TrafficType::VoteReply,
+            );
+        }
         for vote in votes {
             flooder.try_send(
                 channel,
@@ -870,6 +911,12 @@ impl ReportService {
     /// decision fills in ahead of them while an epoch runs
     pub(crate) fn certificates(&self) -> Arc<Mutex<CertificateMemo>> {
         self.certificates.clone()
+    }
+
+    /// RAI: the block bodies held here, which the epoch decision's keep pass
+    /// reads too
+    pub(crate) fn bodies(&self) -> Arc<BlockBodies> {
+        self.bodies.clone()
     }
 
     /// RAI evaluation, a Byzantine member: its own report headers - at the
