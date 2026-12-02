@@ -65,6 +65,8 @@
 (* (listed, not tagged N or final), ties by hash.  The Byzantine report    *)
 (* may list any published block as an early vote (disjoint from its       *)
 (* settled list), which adds behaviours.                                   *)
+(* FORKONLY (CONSTANT FORKONLY <- RuleOn): the fallback applies only where *)
+(* the selected reports name two eligible blocks (prototype 4610e5cea).     *)
 (*                                                                         *)
 (* Invariants: NoConflict, ClosureThm1, OneKept, FlipBound, KeptOrFinal,   *)
 (* RecoveredMany and RecoveredEarly (with READY), Progress, probes.        *)
@@ -83,6 +85,7 @@ ASSUME /\ BLOCKS \in {2, 3} /\ E \in {2, 3, 4}
        /\ OWNER \in {"policy", "any"} /\ R2ORDER \in {"up", "down"}
 
 FALLBACK == FALSE
+FORKONLY == FALSE   \* the fallback only where two eligible blocks have early reporter votes
 RuleOn   == TRUE
 
 C      == 1..5
@@ -354,6 +357,7 @@ Build(e, gc, ge, nc, bG, bE, bN, D, pr) ==
             useFb  == /\ FALLBACK /\ SETTLED /\ PICKRULE = "prev"
                       /\ prevK = {} /\ most = {} /\ mostE # {}
                       /\ Held(prev) \cap At(s) = {}
+                      /\ FORKONLY => Cardinality({x \in cands : UE(x) >= 1}) >= 2
             pick   == CASE PICKRULE = "none" -> {}
                         [] PICKRULE = "hash" -> byHash
                         [] PICKRULE = "prev" -> IF prevK # {} THEN prevK ELSE byHash
