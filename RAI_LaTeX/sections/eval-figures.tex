@@ -81,7 +81,7 @@
 \addplot[color=cNano,line width=0.8pt,densely dotted] table[x=t,y=open] {\matrixdata{wan/forks-fork10-grace-byznode-develop}};
 \end{groupplot}
 \end{tikzpicture}
-\caption{Blocks not yet final on the validator with the most of them, after the load ended: forked positions and the blocks behind them (one run each, sampled from the first check after the load). RAI and pause finalize all of them, identically on every validator; Nano leaves blocks open.}
+\caption{Blocks not yet final on the validator with the most of them, after the load ended: forked positions and the blocks behind them (one run each, sampled from the first check after the load). RAI and pause finalize all of them, identically on every validator; Nano leaves 3 and 1{,}303 open.}
 \label{fig:eval-forks}
 \end{figure}
 
@@ -120,6 +120,6 @@
 \gputbars[hatch]{wan/bars-reconf-develop}{cNano}{6pt}{5pt}
 \end{groupplot}
 \end{tikzpicture}
-\caption{A committee change under load across seven regions at 2{,}000 blocks/s: Montr\'eal hands its weight to Toronto, so the committee of epoch~3 has Toronto in its seat. Top: RAI with 10\% forks, the solid line marking the first validator entering epoch~3, 14\,s into the load (one run). Below: latency and confirmation rate as in Figure~\ref{fig:eval-matrix}, three runs each, without and with a Byzantine validator that keeps its seat.}
+\caption{A committee change under load across seven regions at 2{,}000 blocks/s: Montr\'eal hands its weight to Toronto, so the committee of epoch~3 has Toronto in its seat. Top: RAI with 10\% forks, one run; the line marks the first validator entering epoch~3 (14\,s), and the dip at 17--18\,s ends with epoch~2's close (17.5\,s). Below: as in Figure~\ref{fig:eval-matrix}, three runs each, without and with a Byzantine validator that keeps its seat.}
 \label{fig:eval-rotation}
 \end{figure}

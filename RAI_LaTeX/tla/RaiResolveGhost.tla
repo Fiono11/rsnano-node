@@ -11,6 +11,17 @@
 (* blocks it names, so a usable Byzantine report lists only blocks the   *)
 (* correct validators can hold.  Without it the keep pass retains Z on   *)
 (* one settled Byzantine vote and the position never becomes final.      *)
+(*                                                                         *)
+(* ZHELD = TRUE makes Z a block the correct validators hold but can never  *)
+(* vote: an owner-signed sibling that cannot be inserted on its parent (a  *)
+(* receive of the wrong amount, of a send already received below it, or   *)
+(* whose send is not final).  The body condition then lets the Byzantine   *)
+(* report list Z.  KEEPMODE says how the keep pass treats it: "any" keeps  *)
+(* it like any eligible block (no correct validator can vote it, and the   *)
+(* next checkpoint keeps it again); "late" never keeps it, but a settled  *)
+(* vote for it still counts as "a block has a settled vote", which stops   *)
+(* the early-vote fallback (c); "keepable" is the paper's rule: the keep   *)
+(* pass and its fallback see only keepable blocks (Lemma 11).             *)
 (***************************************************************************)
 (***************************************************************************)
 (* Termination at a forked position: does the position become final?      *)
@@ -93,6 +104,10 @@ FORKONLY  == TRUE   \* ... only where the selected reports name both blocks
                     \* (the prototype since 4610e5cea); RuleOff: anywhere
 NEWRULE   == TRUE   \* newcomers cast no early first votes
 GHOSTFIX  == FALSE  \* a report entry is usable only with a body correct validators then hold
+ZHELD     == FALSE  \* correct validators hold Z, which they can never vote
+KEEPMODE  == "any"  \* "any" | "late" | "keepable": how the keep pass treats Z (see above)
+KeepLate  == "late"
+KeepFix   == "keepable"
 RuleOn    == TRUE
 RuleOff   == FALSE
 Four      == 4
@@ -103,6 +118,9 @@ E        == 3
 Epochs   == 1..E
 Blocks   == {"X", "Y", "Z"}
 Visible  == {"X", "Y"}   \* Z: a block only the Byzantine validator votes; no correct validator holds it
+Held     == IF ZHELD THEN Blocks ELSE Visible   \* the bodies correct validators hold
+\* The blocks the keep pass may keep: Z only if it could be voted
+Keepable == IF ZHELD /\ KEEPMODE # "any" THEN Visible ELSE Blocks
 Q        == N - f - p
 R        == f + p + 1
 FAST     == N - p
@@ -233,20 +251,24 @@ Builds(e, prev) ==
         IN { LET surv    == prev.locks \ D
                  Elig(b) == \A l \in surv : l.b = b
                  Ns      == {b \in Blocks : Elig(b) /\ \E i \in Qs : b \in Nt(i)}
-                 U(b)    == IF Elig(b) THEN {i \in Qs : b \in G(i)} ELSE {}
+                 U(b)    == IF Elig(b) /\ b \in Keepable THEN {i \in Qs : b \in G(i)} ELSE {}
                  Thr     == {b \in Blocks : Cardinality(U(b)) >= R}
                  Most    == {b \in Blocks : Cardinality(U(b)) >= 1 /\
                               \A c \in Blocks : Cardinality(U(c)) <= Cardinality(U(b))}
+                 \* "late": a settled vote for any eligible block stops the fallback
+                 Settled == IF KEEPMODE = "late"
+                            THEN {b \in Blocks : Elig(b) /\ \E i \in Qs : b \in G(i)}
+                            ELSE {b \in Blocks : U(b) # {}}
                  Pick    == IF "X" \in Most THEN "X" ELSE IF "Y" \in Most THEN "Y" ELSE "Z"   \* ties by hash
                  \* early first votes of correct reporters, for the fallback
                  GE(i)   == IF i = byz THEN {}
                             ELSE {b \in Blocks : fv[e][i] = b /\ ~sv[e][i]} \ Nt(i)
-                 UE(b)   == IF Elig(b) THEN {i \in Qs : b \in GE(i)} ELSE {}
+                 UE(b)   == IF Elig(b) /\ b \in Keepable THEN {i \in Qs : b \in GE(i)} ELSE {}
                  MostE   == {b \in Blocks : Cardinality(UE(b)) >= 1 /\
                               \A c \in Blocks : Cardinality(UE(c)) <= Cardinality(UE(b))}
                  PickE   == IF "X" \in MostE THEN "X" ELSE IF "Y" \in MostE THEN "Y" ELSE "Z"
                  \* the predecessor's block, kept by a record discharged or not
-                 PrevB   == {b \in {l.b : l \in prev.locks} : Elig(b)}
+                 PrevB   == {b \in {l.b : l \in prev.locks} : Elig(b) /\ b \in Keepable}
                  \* Rule 2: the threshold pass, then, where nothing is kept,
                  \* the keep pass: the predecessor's block if still eligible,
                  \* else the block with the most settled votes, ties by hash
@@ -256,7 +278,7 @@ Builds(e, prev) ==
                             ELSE IF PrevB # {} THEN {[b |-> CHOOSE b \in PrevB : TRUE, o |-> e]}
                             ELSE IF Most # {} THEN {[b |-> Pick, o |-> e]}
                             \* fallback: no settled vote, predecessor holds nothing
-                            ELSE IF /\ FALLBACK /\ prev.locks = {} /\ MostE # {}
+                            ELSE IF /\ FALLBACK /\ prev.locks = {} /\ MostE # {} /\ Settled = {}
                                     /\ FORKONLY => Cardinality({c \in Blocks : UE(c) # {}}) >= 2
                                  THEN {[b |-> PickE, o |-> e]}
                             ELSE {}
@@ -265,7 +287,7 @@ Builds(e, prev) ==
                 ELSE [done |-> TRUE, fin |-> {}, locks |-> surv \cup new]
              : D \in SUBSET able }
       : bt \in IF byz \in Qs THEN SUBSET {b \in Blocks : NC(e, b)} ELSE {{}} }
-    : bg \in IF byz \in Qs THEN SUBSET (IF GHOSTFIX THEN bf[e] \cap Visible ELSE bf[e]) ELSE {{}} }
+    : bg \in IF byz \in Qs THEN SUBSET (IF GHOSTFIX THEN bf[e] \cap Held ELSE bf[e]) ELSE {{}} }
   : Qs \in {Q2 \in SUBSET (C \cup {byz}) :
              /\ Cardinality(Q2) = NREP /\ Q2 \subseteq Mem(e) \cup {byz}
              /\ \A i \in Q2 \ {byz} : cur[i] > e} }

@@ -1,24 +1,24 @@
 \section{RAI at a Glance}
 \label{sec:glance}
-Figure~\ref{fig:pipeline} shows one epoch transition. Three committees are involved: $K_e$ votes on payments in epoch $e$ and, at the end, decides the checkpoint $S_e$; $K_{e+1}$ is already known (it was fixed by $S_{e-1}$) and votes in epoch $e+1$ while $K_e$ is still closing; $S_e$ fixes $K_{e+2}$. Boundaries are local: each validator ends epoch $e$ on its own clock, freezes its report, and opens $e+1$ at once. Nothing requires the validators to stop together.
+Figure~\ref{fig:pipeline} shows one epoch transition. Three committees are involved: $K_e$ votes on payments in epoch $e$ and, at the end, decides the checkpoint $S_e$; $K_{e+1}$ is already known (it was fixed by $S_{e-1}$) and votes in epoch $e+1$ while $K_e$ is still closing; $S_e$ fixes $K_{e+2}$. Boundaries are local: each validator ends epoch $e$ on its own clock, freezes its report, and opens $e+1$ at once.
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[x=1.0in,y=0.26in,>=Stealth,font=\small]
 \draw[dotted] (1.5,3) -- (1.5,-0.7) node[below] {\footnotesize local boundary};
 \draw[dotted] (2.45,2.6) -- (2.45,-0.7) node[below] {\footnotesize $S_e$ decided};
-\draw[|-|,thick,cRai] (0,3) -- (1.5,3) node[midway,above,fill=white,inner sep=1pt] {epoch $e$ voting, committee $K_e$};
-\draw[|-|,thick,cRai] (1.5,2) -- (3.1,2) node[midway,above,fill=white,inner sep=1pt] {epoch $e+1$ voting, $K_{e+1}$};
-\draw[->,dashed,cPause,thick] (1.5,1) -- (2.45,1) node[midway,below,fill=white,inner sep=1pt] {\footnotesize close $e$: reports $\to$ agree on $S_e$};
-\draw[->,thick,cFinal] (2.45,0) -- (3.1,0) node[midway,below] {\footnotesize install $S_e$};
-\node[font=\footnotesize,align=center,fill=white,inner sep=1pt] at (1.975,1.55) {overlap: rules of \S\ref{sec:pipeline}};
+\draw[|-|,thick,cRai] (0,3) -- (1.5,3) node[midway,above,fill=white,inner sep=1pt] {epoch $e$ voting, $K_e$ (R1, R2)};
+\draw[|-|,thick,cRai] (1.5,2) -- (3.1,2) node[midway,above,fill=white,inner sep=1pt] {epoch $e+1$ voting, $K_{e+1}$ (R1, R2, R5)};
+\draw[->,dashed,cPause,thick] (1.5,1) -- (2.45,1) node[midway,below,fill=white,inner sep=1pt] {\footnotesize close $e$: reports (R3) $\to$ agree on $S_e$ (R4)};
+\draw[->,thick,cFinal] (2.45,0) -- (3.1,0) node[midway,below] {\footnotesize install $S_e$ (R5)};
+\node[font=\footnotesize,align=center,fill=white,inner sep=1pt] at (1.975,1.55) {overlap: R6--R10 (\S\ref{sec:pipeline})};
 \end{tikzpicture}
-\caption{A pipelined transition. Epoch $e+1$ voting starts at each validator's local boundary while epoch $e$ closes. Most new blocks finalize during the overlap under the overlap rule; the rest finalize when $S_e$ is installed.}
+\caption{A pipelined transition, with where each rule acts. Epoch $e+1$ voting starts at each validator's local boundary while epoch $e$ closes. Most new blocks finalize during the overlap under the overlap rule; the rest finalize when $S_e$ is installed.}
 \label{fig:pipeline}
 \end{figure}
 
 \para{Three invariants.}
-RAI's rules keep three invariants. \emph{I1 (closure):} every block an epoch may still finalize is held by the checkpoint that closes it, and no block finalized during the overlap contradicts that checkpoint. \emph{I2 (exposure):} every vote that can count toward a certificate reaches the next close, in a frozen report or as evidence its signer holds and reports. \emph{I3 (decision):} once a checkpoint keeps a block at a position, correct validators vote only for that block there. I1 is safety across the boundary (Theorem~\ref{thm:closure}, Lemma~\ref{lem:verdict}); I2 is what lets any $N-f$ reports check I1 (Lemmas~4 and~5); I3 is termination (Theorem~\ref{thm:live}). Table~\ref{tab:rules} lists each rule with the invariant it serves and what model checking finds without it.
+RAI's rules keep three invariants. \emph{I1 (closure):} every block an epoch may still finalize is held by the checkpoint that closes it, and no block finalized during the overlap contradicts that checkpoint. \emph{I2 (exposure):} every vote that can count toward a certificate reaches the next close, in a frozen report or as evidence its signer holds and reports. \emph{I3 (decision):} once a checkpoint keeps a block at a position, correct validators vote only for that block there. I1 is safety across the boundary (Theorem~\ref{thm:closure}, Lemma~\ref{lem:verdict}); I2 is what lets any $N-f$ reports check I1 (Lemmas~4 and~5); I3 is termination (Theorem~\ref{thm:live}). Table~\ref{tab:rules} lists each rule with the invariant it serves and what model checking finds without it; Table~\ref{tab:terms} defines the terms.
 
 \begin{table}[t]
 \caption{Each rule, the invariant it serves, and the TLA\textsuperscript{+} counterexample without it (length in steps). With its full rule set, every exhaustive run of a model passes (0.28 to 121\,M distinct states; $N=4$ for Prefix, Recovery, and Resolve); no model has every rule (Section~\ref{sec:mc}).}
@@ -27,25 +27,56 @@ RAI's rules keep three invariants. \emph{I1 (closure):} every block an epoch may
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
 \renewcommand{\arraystretch}{1.08}
-\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}p{0.39\columnwidth}@{}}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}p{0.42\columnwidth}@{}}
 \toprule
 Rule & Inv. & Without it \\
 \midrule
-R1 one first vote per position and epoch & I1 & assumed by every model \\
-R2 notarize before the final vote & I1, I2 & assumed by every model \\
-R3 the second set lists fresh votes for kept blocks & I2 & Thm.~1 fails (19); two fast certificates (23) \\
-R4 recovery locks from the highest position down, on settled votes & I1 & Thm.~1 fails (15); both sides final (40) \\
-R4, R7 a lock is released only by evidence of its own origin & I1 & conflicting finality (21) \\
-R4, R5, R10 keep a side; vote only the kept block; no early votes at a contested position & I1, I3 & fork open after three good epochs (sim.) \\
-R10 newcomers first-vote only after installing $S_e$ & I3 & fork split again in every epoch (sim., earlier fallback) \\
-R4 keep only blocks whose bodies the reports carry & I3 & fork open after three good epochs (31) \\
-R5 extend a recovery-locked block only once it is notarized again & I1 & conflicting finality (16) \\
-R6 the gate, or R10 (either suffices) & I1 & verdict changes at install (13) \\
-R7 the check covers the unresolved prefix, each child with its own epoch-$e$ witness & I1 & conflicting finality (12--14) \\
-R8 late supports count as evidence & I2 & the next close cannot verify a correct report (14) \\
+R1, R2 one first vote; final vote once notarized & I1, I2 & assumed by every model \\
+R3 report fresh votes for kept blocks & I2 & Thm.~1 fails (19); two fast certificates (23) \\
+R4 lock top-down, on settled votes & I1 & Thm.~1 fails (15); both sides final (40) \\
+R4, R7 release a lock only by its origin & I1 & conflicting finality (21) \\
+R4, R5, R10 keep a side, vote only it, no early votes there & I1, I3 & fork open after three good epochs (sim.) \\
+R4 keep only held blocks valid on their parent & I3 & fork open after three good epochs (31) \\
+R5 extend a recovery-locked block once re-notarized & I1 & conflicting finality (16) \\
+R6 the gate (R10 alone also suffices) & I1 & verdict changes at install (13) \\
+R7 check the whole unresolved prefix & I1 & conflicting finality (12--14) \\
+R8 late supports count as evidence & I2 & next close cannot verify a correct report (14) \\
 R8 late supports never notarize & I2 & a correct report becomes unusable (9) \\
-R9 early votes stay off the fast path & I2 & Thm.~1 fails (22, 23), also with every other rule (sim.) \\
-Durable notarization across restarts & I2 & both sides final (13, 19) \\
+R9 early votes off the fast path & I2 & Thm.~1 fails (22, 23), even with every other rule (sim.) \\
+R10 newcomers vote after installing & I3 & fork split again every epoch (sim., earlier fallback) \\
+Durable notarization & I2 & both sides final (13, 19) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\caption{Terms, in order of first use. $q$: notarization quorum (4 of 6); $S_e$: the checkpoint closing epoch $e$.}
+\label{tab:terms}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Term & Meaning \\
+\midrule
+latent-final & final by a certificate nobody has assembled yet\\
+first vote & one per validator, position, and epoch (\ref{r:one})\\
+notarized & $q$ first votes; its first voters may then final-vote\\
+final & $q$ final votes, or $N-p$ settled first votes (fast path)\\
+exclusion witness & $q$ supporters in an epoch: no rival is notarized\\
+report & a validator's frozen, signed view of its epoch (\ref{r:report})\\
+usable & a report whose every claim is backed by evidence held\\
+lock & keeps a possibly final block: notarization or recovery\\
+origin & the epoch a lock protects; only its witnesses release it\\
+settled, early & a first vote cast after, or before, installing $S_{e-1}$\\
+eligible & block: no final or locked rival; candidate: inputs check\\
+keep pass & the recipe step keeping one keepable side of a fork\\
+promotion & kept alone and notarized in $e$: final with $S_e$\\
+overlap & from leaving epoch $e$ to installing $S_e$\\
+late support & an epoch-$e$ support signed during the overlap (\ref{r:late})\\
+contested & two blocks seen at the position, or one kept (\ref{r:cross})\\
+newcomer & a member of epoch $e+1$ but not of epoch $e$\\
+good epoch & correct members install, hear all, and vote in time\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -66,7 +97,7 @@ The rules, informally, with the thresholds of the six-validator example in paren
 \para{While the previous epoch closes (Section~\ref{sec:pipeline}).}
 \begin{enumerate}[resume,label=\rulename{R\arabic*},ref=R\arabic*]
 \item\label{r:gate} \emph{Gate.} A block of epoch $e+1$ does not become final before $S_e$ is installed, except under~\ref{r:overlap}.
-\item\label{r:overlap} \emph{Overlap rule.} It may become final early if it, and every unresolved block below it, has $q$ (4) supporters (\ref{r:late}) in epoch $e$ and $q$ (4) first votes and a certificate in epoch $e+1$, and if every older recovery lock it bypasses is released by a witness of that lock's own origin.
+\item\label{r:overlap} \emph{Overlap rule.} It may become final early if (i)~it has a certificate in epoch $e+1$; (ii)~it and every unresolved block below it have $q$ (4) first votes in $e+1$ and an exclusion witness in $e$ (\ref{r:late}); and (iii)~a witness of its own origin releases every older recovery lock it bypasses.
 \item\label{r:late} \emph{Late notarization.} A validator that has left epoch $e$ but not yet installed $S_e$ also signs an epoch-$e$ \emph{support} for each block it first-votes in $e+1$, unless it supported a rival at that position in $e$. They count only toward~\ref{r:overlap}.
 \item\label{r:early} \emph{Early votes.} A first vote cast before its signer installed $S_e$ counts toward notarization and toward~\ref{r:overlap}, never toward the fast path. An early final vote is released only with the witnesses of~\ref{r:overlap} in hand.
 \item\label{r:cross} \emph{Contested positions.} Until $S_e$ is installed, a validator casts no first vote in $e+1$ at a position where it has seen two blocks or a checkpoint keeps one, nor at any position if it was not a member of epoch $e$; so it never switches sides across the boundary.
