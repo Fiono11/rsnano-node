@@ -1,0 +1,44 @@
+TLC2 Version 2.20 of Day Month 20?? (rev: 2cf8424)
+Running breadth-first search Model-Checking with fp 94 and seed 8309606759327665080 with 3 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 44822] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 17.0.7 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file ~/rsnano-node/.claude/worktrees/rai-n12-byzfix/RAI_LaTeX/tla/RaiOverlap.tla
+Parsing file <tmp>/tlc-2898237376670812088/Naturals.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <tmp>/tlc-2898237376670812088/FiniteSets.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <tmp>/tlc-2898237376670812088/TLC.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file <tmp>/tlc-2898237376670812088/_TLCTrace.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file <tmp>/tlc-2898237376670812088/Sequences.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <tmp>/tlc-2898237376670812088/TLCExt.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <tmp>/tlc-2898237376670812088/Integers.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module RaiOverlap
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module RaiOverlap
+Starting... (2026-12-02 19:30:33)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-02 19:30:34.
+Progress(14) at 2026-12-02 19:30:37: 169 470 states generated (169 470 s/min), 34 969 distinct states found (34 969 ds/min), 19 144 states left on queue.
+Progress(19) at 2026-12-02 19:31:37: 5 392 174 states generated (5 222 704 s/min), 1 016 697 distinct states found (981 728 ds/min), 371 533 states left on queue.
+Progress(21) at 2026-12-02 19:32:37: 10 421 207 states generated (5 029 033 s/min), 1 813 255 distinct states found (796 558 ds/min), 549 047 states left on queue.
+Progress(22) at 2026-12-02 19:33:37: 15 422 878 states generated (5 001 671 s/min), 2 532 775 distinct states found (719 520 ds/min), 646 188 states left on queue.
+Progress(23) at 2026-12-02 19:34:37: 20 437 117 states generated (5 014 239 s/min), 3 200 546 distinct states found (667 771 ds/min), 671 812 states left on queue.
+Progress(24) at 2026-12-02 19:35:37: 25 342 611 states generated (4 905 494 s/min), 3 809 440 distinct states found (608 894 ds/min), 628 190 states left on queue.
+Progress(25) at 2026-12-02 19:36:37: 30 450 860 states generated (5 108 249 s/min), 4 412 746 distinct states found (603 306 ds/min), 546 188 states left on queue.
+Progress(26) at 2026-12-02 19:37:37: 35 521 884 states generated (5 071 024 s/min), 4 949 483 distinct states found (536 737 ds/min), 356 757 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 1.0E-5
+  based on the actual fingerprints:  val = 1.4E-6
+40399270 states generated, 5385122 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 34.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 3).
+Finished in 08min 00s at (2026-12-02 19:38:33)
+real 480,89
+user 1411,37
+sys 10,38

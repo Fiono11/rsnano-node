@@ -35,6 +35,11 @@ CONSTANTS C, byz, NCSPLIT, DISCHARGE, LATEEV, MAXKEEP
 CROSS    == TRUE
 CrossOff == FALSE
 
+\* The gate (R6): before installing S1, an epoch-2 block becomes final only
+\* with epoch-1 supporters (the overlap rule).  GATE <- GateOff drops it.
+GATE    == TRUE
+GateOff == FALSE
+
 Blocks  == {"X", "Y"}
 Other(b) == IF b = "X" THEN "Y" ELSE "X"
 Q       == 4
@@ -128,7 +133,7 @@ Final2(v) ==
 \* Some validator that has not installed S1 applies the overlap exception.
 FinalizeOverlap(b) ==
   /\ b \notin ovf /\ \E v \in C : ~inst[v]
-  /\ Cert2(b) /\ MixedNC1(b) /\ NC2(b)
+  /\ Cert2(b) /\ (GATE => MixedNC1(b)) /\ NC2(b)
   /\ ovf' = ovf \cup {b}
   /\ UNCHANGED <<fv1, fn1, left, rep, fv2, late, fn2, S, inst, pof>>
 

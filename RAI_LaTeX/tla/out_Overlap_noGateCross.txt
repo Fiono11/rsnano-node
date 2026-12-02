@@ -1,0 +1,255 @@
+TLC2 Version 2.20 of Day Month 20?? (rev: 2cf8424)
+Running breadth-first search Model-Checking with fp 7 and seed -3475539780075455163 with 3 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 44887] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 17.0.7 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file ~/rsnano-node/.claude/worktrees/rai-n12-byzfix/RAI_LaTeX/tla/RaiOverlap.tla
+Parsing file <tmp>/tlc-13950342110959304467/Naturals.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <tmp>/tlc-13950342110959304467/FiniteSets.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <tmp>/tlc-13950342110959304467/TLC.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file <tmp>/tlc-13950342110959304467/_TLCTrace.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file <tmp>/tlc-13950342110959304467/Sequences.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <tmp>/tlc-13950342110959304467/TLCExt.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <tmp>/tlc-13950342110959304467/Integers.tla (jar:file:~/.vscode/extensions/tlaplus.vscode-ide-2025.9.41422/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module RaiOverlap
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module RaiOverlap
+Starting... (2026-12-02 19:38:43)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-02 19:38:43.
+Progress(13) at 2026-12-02 19:38:46: 188 732 states generated (188 732 s/min), 37 569 distinct states found (37 569 ds/min), 21 653 states left on queue.
+Error: Invariant SameVerdict is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ S = [fin |-> {}, locks |-> {}, done |-> FALSE]
+/\ pof = {}
+/\ ovf = {}
+/\ rep = ( c1 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c2 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c3 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c4 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c5 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] )
+/\ left = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ late = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ inst = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn2 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+
+State 2: <Vote1(c1,"X") line 93, col 3 to line 95, col 68 of module RaiOverlap>
+/\ S = [fin |-> {}, locks |-> {}, done |-> FALSE]
+/\ pof = {}
+/\ ovf = {}
+/\ rep = ( c1 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c2 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c3 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c4 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c5 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] )
+/\ left = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "X" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ late = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ inst = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn2 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+
+State 3: <Vote1(c2,"X") line 93, col 3 to line 95, col 68 of module RaiOverlap>
+/\ S = [fin |-> {}, locks |-> {}, done |-> FALSE]
+/\ pof = {}
+/\ ovf = {}
+/\ rep = ( c1 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c2 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c3 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c4 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c5 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] )
+/\ left = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ late = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ inst = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn2 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+
+State 4: <Leave(c1) line 104, col 3 to line 112, col 62 of module RaiOverlap>
+/\ S = [fin |-> {}, locks |-> {}, done |-> FALSE]
+/\ pof = {}
+/\ ovf = {}
+/\ rep = ( c1 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c2 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c3 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c4 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c5 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] )
+/\ left = (c1 :> TRUE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ late = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ inst = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn2 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+
+State 5: <Vote2(c1,"Y") line 118, col 3 to line 125, col 62 of module RaiOverlap>
+/\ S = [fin |-> {}, locks |-> {}, done |-> FALSE]
+/\ pof = {}
+/\ ovf = {}
+/\ rep = ( c1 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c2 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c3 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c4 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c5 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] )
+/\ left = (c1 :> TRUE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "Y" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ late = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ inst = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn2 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+
+State 6: <Leave(c2) line 104, col 3 to line 112, col 62 of module RaiOverlap>
+/\ S = [fin |-> {}, locks |-> {}, done |-> FALSE]
+/\ pof = {}
+/\ ovf = {}
+/\ rep = ( c1 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c2 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c3 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c4 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c5 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] )
+/\ left = (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "Y" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ late = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ inst = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn2 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+
+State 7: <Vote2(c2,"Y") line 118, col 3 to line 125, col 62 of module RaiOverlap>
+/\ S = [fin |-> {}, locks |-> {}, done |-> FALSE]
+/\ pof = {}
+/\ ovf = {}
+/\ rep = ( c1 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c2 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c3 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c4 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c5 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] )
+/\ left = (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "Y" @@ c2 :> "Y" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ late = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ inst = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn2 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+
+State 8: <Leave(c3) line 104, col 3 to line 112, col 62 of module RaiOverlap>
+/\ S = [fin |-> {}, locks |-> {}, done |-> FALSE]
+/\ pof = {}
+/\ ovf = {}
+/\ rep = ( c1 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c2 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c3 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {}] @@
+  c4 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] @@
+  c5 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] )
+/\ left = (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> TRUE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "Y" @@ c2 :> "Y" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ late = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ inst = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn2 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+
+State 9: <Leave(c4) line 104, col 3 to line 112, col 62 of module RaiOverlap>
+/\ S = [fin |-> {}, locks |-> {}, done |-> FALSE]
+/\ pof = {}
+/\ ovf = {}
+/\ rep = ( c1 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c2 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c3 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {}] @@
+  c4 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {}] @@
+  c5 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] )
+/\ left = (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> TRUE @@ c4 :> TRUE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "Y" @@ c2 :> "Y" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ late = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ inst = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn2 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+
+State 10: <Vote2(c3,"Y") line 118, col 3 to line 125, col 62 of module RaiOverlap>
+/\ S = [fin |-> {}, locks |-> {}, done |-> FALSE]
+/\ pof = {}
+/\ ovf = {}
+/\ rep = ( c1 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c2 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c3 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {}] @@
+  c4 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {}] @@
+  c5 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] )
+/\ left = (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> TRUE @@ c4 :> TRUE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "Y" @@ c2 :> "Y" @@ c3 :> "Y" @@ c4 :> "-" @@ c5 :> "-")
+/\ late = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "-" @@ c5 :> "-")
+/\ inst = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn2 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+
+State 11: <Vote2(c4,"Y") line 118, col 3 to line 125, col 62 of module RaiOverlap>
+/\ S = [fin |-> {}, locks |-> {}, done |-> FALSE]
+/\ pof = {}
+/\ ovf = {}
+/\ rep = ( c1 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c2 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c3 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {}] @@
+  c4 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {}] @@
+  c5 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] )
+/\ left = (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> TRUE @@ c4 :> TRUE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "Y" @@ c2 :> "Y" @@ c3 :> "Y" @@ c4 :> "Y" @@ c5 :> "-")
+/\ late = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "Y" @@ c5 :> "-")
+/\ inst = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn2 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+
+State 12: <FinalizeOverlap("Y") line 135, col 3 to line 138, col 68 of module RaiOverlap>
+/\ S = [fin |-> {}, locks |-> {}, done |-> FALSE]
+/\ pof = {}
+/\ ovf = {"Y"}
+/\ rep = ( c1 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c2 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c3 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {}] @@
+  c4 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {}] @@
+  c5 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] )
+/\ left = (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> TRUE @@ c4 :> TRUE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "Y" @@ c2 :> "Y" @@ c3 :> "Y" @@ c4 :> "Y" @@ c5 :> "-")
+/\ late = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "Y" @@ c5 :> "-")
+/\ inst = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn2 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+
+State 13: <Close line 181, col 3 to line 187, col 70 of module RaiOverlap>
+/\ S = [fin |-> {}, locks |-> {[b |-> "X", o |-> 1]}, done |-> TRUE]
+/\ pof = {}
+/\ ovf = {"Y"}
+/\ rep = ( c1 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c2 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {"X"}] @@
+  c3 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {}] @@
+  c4 :> [T |-> [X |-> "-", Y |-> "-"], G |-> {}] @@
+  c5 :> [T |-> [X |-> "none", Y |-> "none"], G |-> {}] )
+/\ left = (c1 :> TRUE @@ c2 :> TRUE @@ c3 :> TRUE @@ c4 :> TRUE @@ c5 :> FALSE)
+/\ fv1 = (c1 :> "X" @@ c2 :> "X" @@ c3 :> "-" @@ c4 :> "-" @@ c5 :> "-")
+/\ fv2 = (c1 :> "Y" @@ c2 :> "Y" @@ c3 :> "Y" @@ c4 :> "Y" @@ c5 :> "-")
+/\ late = (c1 :> "-" @@ c2 :> "-" @@ c3 :> "Y" @@ c4 :> "Y" @@ c5 :> "-")
+/\ inst = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn1 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+/\ fn2 = (c1 :> FALSE @@ c2 :> FALSE @@ c3 :> FALSE @@ c4 :> FALSE @@ c5 :> FALSE)
+
+232570 states generated, 47912 distinct states found, 27765 states left on queue.
+The depth of the complete state graph search is 13.
+Finished in 04s at (2026-12-02 19:38:47)
+Trace exploration spec path: ./RaiOverlap_TTrace_1796240323.tla
+real 4,58
+user 15,44
+sys 0,44
