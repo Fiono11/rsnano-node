@@ -76,6 +76,8 @@ CROSS     == TRUE
 SETTLED   == TRUE   \* Rule 2 counts settled first votes only
 PREINST   == TRUE   \* S_0 is installed when epoch 1 opens
 FALLBACK  == TRUE   \* keep pass falls back to early votes (see Builds)
+FORKONLY  == TRUE   \* ... only where the selected reports name both blocks
+                    \* (the prototype since 4610e5cea); RuleOff: anywhere
 NEWRULE   == TRUE   \* newcomers cast no early first votes
 RuleOff   == FALSE
 Four      == 4
@@ -239,7 +241,8 @@ Builds(e, prev) ==
                             ELSE IF PrevB # {} THEN {[b |-> CHOOSE b \in PrevB : TRUE, o |-> e]}
                             ELSE IF Most # {} THEN {[b |-> Pick, o |-> e]}
                             \* fallback: no settled vote, predecessor holds nothing
-                            ELSE IF FALLBACK /\ prev.locks = {} /\ MostE # {}
+                            ELSE IF /\ FALLBACK /\ prev.locks = {} /\ MostE # {}
+                                    /\ FORKONLY => \A c \in Blocks : UE(c) # {}
                                  THEN {[b |-> PickE, o |-> e]}
                             ELSE {}
              IN IF prev.fin # {} THEN [done |-> TRUE, fin |-> prev.fin, locks |-> {}]

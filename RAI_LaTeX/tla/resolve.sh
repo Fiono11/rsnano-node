@@ -13,6 +13,18 @@ if [ "${1:-}" = fb ]; then
   run Resolve4_fb_234
   exit 0
 fi
+# `resolve.sh fbfork`: the fallback only where the selected reports name both blocks (FORKONLY, the
+# prototype since 4610e5cea). TwoGood is expected to fail (_two); ThreeGood and TwoGoodKept to hold.
+if [ "${1:-}" = fbfork ]; then
+  run Resolve4_fbfork_early_two
+  run Resolve4_fbfork_early
+  run Resolve4_fbfork_23
+  run Resolve4_fbfork_new_23
+  run Resolve4_fbfork_new_good
+  run Resolve4_fbfork_234
+  run Resolve4_fbfork_sim -simulate num=500000 -depth 150
+  exit 0
+fi
 # `resolve.sh new`: a committee change after the fork epoch (newcomer rule on / off).
 if [ "${1:-}" = new ]; then
   run Resolve4_new_23
