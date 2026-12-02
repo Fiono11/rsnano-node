@@ -26,8 +26,8 @@ The twelve-seat WAN matrix (`final-wan-2000-n12`: 12 cells x RAI and pause x 3 r
 
 | cell | settled | blocks/s new / old | p95 ms new / old | epochs new / old | egress GB new / old |
 |---|---|---|---|---|---|
-| nofork | 3/3 | 1,937 / 1,911 | 618 / 701 | 5 / 5 | 2.2 / 2.3 |
-| nofork-byznode | 3/3 | 1,937 / 1,937 | 658 / 766 | 5 / 5 | 2.2 / 2.2 |
+| nofork | 3/3 | 1,936 / 1,911 | 618 / 701 | 5 / 5 | 2.2 / 2.3 |
+| nofork-byznode | 3/3 | 1,920 / 1,937 | 658 / 766 | 5 / 5 | 2.3 / 2.2 |
 | nofork-reconf | 3/3 | 1,920 / 1,796 | 684 / 2,717 | 5 / 7 | 3.1 / 4.1 |
 | nofork-reconf-byznode | 3/3 | 1,928 / 1,912 | 695 / 804 | 5 / 5 | 3.1 / 3.3 |
 | fork5-grace | 3/3 | 1,936 / 1,920 | 687 / 912 | 6 / 7 | 2.4 / 2.6 |
@@ -37,7 +37,7 @@ The twelve-seat WAN matrix (`final-wan-2000-n12`: 12 cells x RAI and pause x 3 r
 | fork10-grace | 3/3 | 1,871 / 970 | 1,207 / 8,789 | 8 / 20 | 4.2 / 42.0 |
 | fork10-grace-byznode | 3/3 | 1,818 / 197 | 1,394 / 80,076 | 9 / 9 | 9.1 / 57.4 |
 | fork10-grace-reconf | 3/3 | 1,781 / 252 | 3,058 / 32,164 | 16 / 21 | 21.3 / 169.1 |
-| fork10-grace-reconf-byznode | 3/3 | 1,193 / 406 | 14,963 / 54,676 | 13 / 8 | 63.3 / 170.0 |
+| fork10-grace-reconf-byznode | 3/3 | 1,193 / 406 | 14,963 / 54,676 | 12 / 8 | 74.6 / 170.0 |
 
 ### Pause
 
@@ -56,25 +56,27 @@ The twelve-seat WAN matrix (`final-wan-2000-n12`: 12 cells x RAI and pause x 3 r
 | fork10-grace-reconf | 3/3 | 1,123 / 936 | 17,853 / 23,271 | 6 / 6 | 13.9 / 20.4 |
 | fork10-grace-reconf-byznode | 3/3 | 489 / 558 | 53,112 / 50,710 | 6 / 6 | 38.6 / 47.8 |
 
-Total egress (traffic_tcp all out, every node): RAI 486 GB (old 2,084), pause 305 GB (old 546).
+Total egress (traffic_tcp all out, every node): RAI 517 GB (old 2,084), pause 305 GB (old 546).
 
-## Three RAI runs repeated (Dec 2, user)
+## Three RAI runs repeated, not used (Dec 2)
 
-Three RAI runs that settled far from the other runs of their cell were repeated on the same seeds and the
-repeats are in place; the originals are in `set-aside/` (same layout). Values from `confirmation_rate_cps`
-and the client summary:
+Three RAI runs that settled far from the other runs of their cell were repeated on Dec 2 on the same seeds.
+The paper and the tables above use the first attempts, all 72 of which passed (review: replacing passing
+runs is selective reporting); the repeats are kept in `repeats/` (same layout) and no tool reads them.
+Values from `confirmation_rate_cps` and the client summary:
 
-- **fork10-grace-reconf-byznode rai-rep2:** original 166 blocks/s, p95 89.5 s, p99 167 s, a 174 s close,
-  74.6 GB; repeat 913 blocks/s, p95 23.4 s, 21 epochs, a 234 s close, 63.3 GB. The cell stays the most
+- **fork10-grace-reconf-byznode rai-rep2:** first attempt 166 blocks/s, p95 89.5 s, p99 167 s, a 174 s
+  close, 74.6 GB; repeat 913 blocks/s, p95 23.4 s, 21 epochs, a 234 s close, 63.3 GB. The cell is the most
   variable one on this build.
-- **nofork-byznode rai-rep3:** original 1,754 blocks/s, p50 1.2 s, p95 3.1 s, 9 epochs, PR10 finalization
-  p50 11 s, 16.2 GB (a mild laggard episode in a cell without forks); repeat 1,937 blocks/s, p95 0.59 s,
-  5 epochs, 2.1 GB.
-- **nofork rai-rep2:** original 1,803 blocks/s, p95 2.2 s, one 68.5 s close; repeat 1,945 blocks/s,
+- **nofork-byznode rai-rep3:** first attempt 1,754 blocks/s, p50 1.2 s, p95 3.1 s, 9 epochs, PR10
+  finalization p50 11 s, 16.2 GB (a mild laggard episode in a cell without forks); repeat 1,937 blocks/s,
+  p95 0.59 s, 5 epochs, 2.1 GB.
+- **nofork rai-rep2:** first attempt 1,803 blocks/s, p95 2.2 s, one 68.5 s close; repeat 1,945 blocks/s,
   p95 0.69 s, slowest close 3.2 s.
 
-With the originals the paper table's medians (`tools/n12_numbers.py`) differ by at most 17 blocks/s, 15 ms
-in the median latency, and 0.5 s in the slowest close; the 95th-percentile medians are unchanged.
+With the repeats instead, the paper table's medians (`tools/n12_numbers.py`) would differ by at most
+17 blocks/s, 15 ms in the median latency, and 0.5 s in the slowest close, the 95th-percentile medians not
+at all, and the ranges would be narrower.
 
 ## Notable runs (all settled)
 

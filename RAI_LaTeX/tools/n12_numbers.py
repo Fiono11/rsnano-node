@@ -3,7 +3,7 @@
 
   n12_numbers.py <matrix dir> <out dir>
 
-Reads every run of the matrix (result.json.gz; the set-aside/ originals are not read) and writes
+Reads every run of the matrix (result.json.gz; the later repeats in repeats/ are not read) and writes
 <out dir>/numbers.txt (every value the text quotes, per cell and arm: runs, how many passed,
 median and range of the non-fork confirmation rate, median latency, 95th percentile, and the
 slowest close) and <out dir>/table.tex (the rows of the supplement's table: medians).
