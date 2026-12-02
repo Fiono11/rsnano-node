@@ -1,158 +1,158 @@
-nofork rai: p50 (380, 376, 381) p95 (451, 449, 460) goodput (1937.0, 1928.7, 1953.9)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [4.387, 4.8, 5.165]
-  load rate [2001, 1994, 2012] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [2006, 1962, 1963] close-median [2007, 1576, 1741] close-max [2576, 2418, 2431]
-  p99 [530, 536, 543] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
-  fast share of finalized, any node: 0.46-0.78; overlap eligible: 8920-10055
-nofork pause: p50 (386, 381, 414) p95 (3328, 3065, 3422) goodput (1945.5, 1904.0, 1954.0)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [4.959, 4.919, 4.618]
-  load rate [2002, 1813, 2002] zero-seconds [4, 5, 3] longest-gap [2, 2, 2] rate-in-closes [67, 4, 103] close-median [2380.0, 2230, 2119.5] close-max [3138, 3040, 2996]
-  p99 [3844, 3857, 3680] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
+nofork rai: p50 (372, 371, 374) p95 (451, 448, 455) goodput (1945.5, 1945.4, 1945.6)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [4.308, 4.518, 5.017]
+  load rate [1995, 1996, 2000] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1996, 1978, 1924] close-median [1405, 1429, 1663] close-max [2404, 2706, 2390]
+  p99 [516, 505, 522] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
+  fast share of finalized, any node: 0.49-0.78; overlap eligible: 9006-10263
+nofork pause: p50 (393, 386, 396) p95 (3006, 2874, 3268) goodput (1945.6, 1945.5, 1953.8)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [4.515, 4.609, 4.943]
+  load rate [2011, 1997, 1998] zero-seconds [4, 4, 4] longest-gap [2, 2, 2] rate-in-closes [139, 173, 117] close-median [2026.0, 1967.5, 2264.5] close-max [2751, 3029, 2945]
+  p99 [3296, 3741, 3733] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
 nofork develop: p50 (535, 530, 538) p95 (592, 589, 602) goodput (1928.0, 1927.9, 1928.0)
   status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [2.478, 3.013, 2.715]
   load rate [2005, 2005, 2008] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [None, None, None] close-median [None, None, None] close-max [None, None, None]
   p99 [826, 731, 780] node ['478d1750'] from ['gcp-matrix2-45k-2026-11-05', 'gcp-matrix2-45k-2026-11-05', 'gcp-matrix2-45k-2026-11-05']
-fork5-grace rai: p50 (374, 369, 377) p95 (464, 449, 549) goodput (1849.9, 1848.9, 1851.8)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [9.264, 9.281, 9.971]
-  load rate [1903, 1902, 1899] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1888, 1951, 1916] close-median [1611, 1595, 1679] close-max [2315, 3575, 2749]
-  p99 [589, 1366, 573] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
-  fast share of finalized, any node: 0.50-0.79; overlap eligible: 8615-9905
-fork5-grace pause: p50 (390, 384, 410) p95 (3284, 2778, 4160) goodput (1736.9, 1695.7, 1854.2)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [11.791, 9.691, 11.337]
-  load rate [1901, 1895, 1909] zero-seconds [2, 3, 5] longest-gap [1, 2, 3] rate-in-closes [40, 126, 61] close-median [2187, 1642, 1678] close-max [2672, 3042, 3241]
-  p99 [3523, 4084, 4657] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
+fork5-grace rai: p50 (372, 370, 372) p95 (473, 451, 548) goodput (1848.2, 1846.1, 1855.2)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [9.24, 10.038, 9.19]
+  load rate [1898, 1898, 1899] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1924, 1868, 1876] close-median [1559, 1643, 1346] close-max [3530, 2509, 3529]
+  p99 [643, 571, 1199] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
+  fast share of finalized, any node: 0.45-0.77; overlap eligible: 9126-11225
+fork5-grace pause: p50 (385, 377, 404) p95 (3411, 3327, 4459) goodput (1851.5, 1851.0, 1856.8)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [9.471, 9.224, 9.566]
+  load rate [1900, 1899, 1898] zero-seconds [4, 5, 4] longest-gap [2, 3, 2] rate-in-closes [131, 152, 117] close-median [1659, 1254, 1530] close-max [2903, 3173, 3482]
+  p99 [3844, 4238, 5574] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
 fork5-grace develop: p50 (529, 527, 538) p95 (612, 590, 619) goodput (1754.3, 1753.3, 1755.7)
   status ['settled', 'settled', 'settled'] open [683, 341, 626] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [None, None, None]
   load rate [1903, 1910, 1895] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [None, None, None] close-median [None, None, None] close-max [None, None, None]
   p99 [847, 949, 865] node ['478d1750'] from ['gcp-matrix2-45k-2026-11-05', 'gcp-matrix2-45k-2026-11-05', 'gcp-matrix2-45k-2026-11-05']
-fork10-grace rai: p50 (373, 369, 374) p95 (478, 468, 528) goodput (1751.8, 1748.1, 1754.5)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [10.085, 9.527, 14.847]
-  load rate [1797, 1797, 1801] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1722, 1704, 1747] close-median [1684, 1711, 1697.0] close-max [2727, 2851, 2765]
-  p99 [624, 776, 639] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
-  fast share of finalized, any node: 0.51-0.80; overlap eligible: 8344-9194
-fork10-grace pause: p50 (392, 381, 395) p95 (3197, 3145, 3598) goodput (1600.4, 1593.8, 1759.1)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [11.716, 9.712, 17.043]
-  load rate [1799, 1801, 1803] zero-seconds [4, 3, 3] longest-gap [2, 2, 2] rate-in-closes [54, 80, 35] close-median [2219, 1897, 1922.5] close-max [3212, 2968, 3432]
-  p99 [4031, 3942, 3841] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
+fork10-grace rai: p50 (371, 366, 372) p95 (462, 461, 501) goodput (1750.8, 1748.9, 1766.1)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [9.69, 9.283, 9.273]
+  load rate [1806, 1797, 1807] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1826, 1656, 1718] close-median [1704, 1820, 1492] close-max [2309, 2617, 2799]
+  p99 [580, 830, 614] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
+  fast share of finalized, any node: 0.56-0.80; overlap eligible: 8035-9345
+fork10-grace pause: p50 (390, 389, 436) p95 (3058, 3007, 3974) goodput (1752.5, 1720.3, 1757.9)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [9.208, 9.095, 14.697]
+  load rate [1793, 1797, 1803] zero-seconds [5, 4, 3] longest-gap [3, 2, 2] rate-in-closes [89, 157, 155] close-median [1502, 1892, 2457.0] close-max [3695, 2782, 4001]
+  p99 [4843, 3616, 3751] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
 fork10-grace develop: p50 (533, 533, 542) p95 (828, 805, 882) goodput (945.6, 761.3, 983.4)
   status ['settled', 'failed', 'settled'] open [3, 6, 915] cemented-values [1, 2, 1] held-values [1, 1, 1] resolved-after [None, None, None]
   load rate [1780, 1771, 1775] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [None, None, None] close-median [None, None, None] close-max [None, None, None]
   p99 [14179, 18546, 14173] node ['478d1750'] from ['gcp-matrix2-45k-2026-11-05', 'gcp-matrix2-45k-2026-11-05', 'gcp-matrix2-45k-2026-11-05']
-nofork-byznode rai: p50 (386, 382, 386) p95 (459, 452, 512) goodput (1945.6, 1928.5, 1953.9)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [4.603, 4.912, 4.399]
-  load rate [1999, 1998, 2003] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [2042, 2017, 1971] close-median [3630, 2634, 2193.5] close-max [4012, 3599, 2840]
-  p99 [509, 564, 519] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
-  fast share of finalized, any node: 0.37-0.74; overlap eligible: 10606-15623
-nofork-byznode pause: p50 (532, 390, 1764) p95 (4606, 3165, 6254) goodput (1774.4, 1700.0, 1954.2)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [6.867, 4.879, 5.511]
-  load rate [1959, 1999, 1880] zero-seconds [6, 4, 10] longest-gap [3, 2, 5] rate-in-closes [293, 100, 194] close-median [3726, 2347.0, 3923] close-max [4338, 3167, 5580]
-  p99 [5402, 3776, 6696] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
+nofork-byznode rai: p50 (381, 376, 385) p95 (465, 459, 470) goodput (1945.6, 1945.5, 1954.0)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [4.937, 4.514, 4.569]
+  load rate [1998, 2000, 2004] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1930, 2024, 1976] close-median [3900, 3699, 4142.5] close-max [4822, 4035, 4752]
+  p99 [515, 682, 524] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
+  fast share of finalized, any node: 0.36-0.62; overlap eligible: 15654-23440
+nofork-byznode pause: p50 (411, 406, 414) p95 (3162, 3143, 3400) goodput (1674.5, 1668.5, 1700.4)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [7.674, 7.372, 6.599]
+  load rate [1959, 1974, 1973] zero-seconds [6, 5, 5] longest-gap [2, 2, 2] rate-in-closes [134, 368, 342] close-median [3382, 3612, 3044] close-max [3817, 3835, 3887]
+  p99 [3696, 3775, 3536] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
 nofork-byznode develop: p50 (529, 528, 540) p95 (595, 591, 597) goodput (1911.8, 1911.7, 1928.4)
   status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [2.828, 2.897, 3.153]
   load rate [1998, 2013, 2003] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [None, None, None] close-median [None, None, None] close-max [None, None, None]
   p99 [712, 810, 763] node ['478d1750'] from ['gcp-matrix2-45k-2026-11-05', 'gcp-matrix2-45k-2026-11-05', 'gcp-matrix2-45k-2026-11-05']
-fork5-grace-byznode rai: p50 (382, 379, 382) p95 (471, 463, 473) goodput (1854.9, 1848.4, 1857.6)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [14.563, 10.38, 9.543]
-  load rate [1895, 1907, 1900] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1889, 1926, 1917] close-median [3927, 3508, 3579] close-max [4946, 5126, 5046]
-  p99 [535, 705, 625] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
-  fast share of finalized, any node: 0.33-0.64; overlap eligible: 14915-19512
-fork5-grace-byznode pause: p50 (1237, 940, 1666) p95 (6123, 5948, 7650) goodput (1482.5, 1357.6, 1496.9)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [15.928, 12.803, 16.758]
-  load rate [1821, 1692, 1657] zero-seconds [9, 9, 10] longest-gap [5, 4, 5] rate-in-closes [36, 138, 398] close-median [4570.0, 4456.0, 4368.5] close-max [5801, 5375, 7647]
-  p99 [6709, 6861, 8345] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
+fork5-grace-byznode rai: p50 (384, 380, 384) p95 (470, 469, 503) goodput (1853.1, 1846.6, 1853.5)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [14.66, 9.963, 9.876]
+  load rate [1901, 1903, 1902] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1781, 1879, 1903] close-median [3583, 3773, 3611] close-max [4449, 4631, 4527]
+  p99 [779, 580, 614] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
+  fast share of finalized, any node: 0.39-0.61; overlap eligible: 15977-19776
+fork5-grace-byznode pause: p50 (648, 561, 2749) p95 (6052, 5155, 8537) goodput (1466.0, 1303.2, 1467.0)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [14.536, 23.622, 16.672]
+  load rate [1721, 1608, 1803] zero-seconds [8, 13, 6] longest-gap [3, 6, 3] rate-in-closes [105, 621, 117] close-median [3906.0, 5621, 3957.5] close-max [5582, 8737, 5904]
+  p99 [5944, 9420, 6762] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
 fork5-grace-byznode develop: p50 (535, 526, 535) p95 (608, 592, 660) goodput (1769.8, 1745.5, 1784.6)
   status ['failed', 'failed', 'settled'] open [393, 117, 683] cemented-values [2, 2, 1] held-values [1, 1, 1] resolved-after [None, None, None]
   load rate [1899, 1904, 1911] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [None, None, None] close-median [None, None, None] close-max [None, None, None]
   p99 [938, 938, 1042] node ['478d1750'] from ['gcp-matrix2-45k-2026-11-05', 'gcp-matrix2-45k-2026-11-05', 'gcp-matrix2-45k-2026-11-05']
-fork10-grace-byznode rai: p50 (391, 388, 407) p95 (652, 629, 759) goodput (1729.7, 1724.7, 1736.6)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [14.872, 17.115, 15.35]
-  load rate [1798, 1801, 1802] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1740, 1728, 1731] close-median [5091, 3757.5, 3992] close-max [6925, 5830, 6890]
-  p99 [1298, 888, 988] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
-  fast share of finalized, any node: 0.32-0.60; overlap eligible: 15669-22017
-fork10-grace-byznode pause: p50 (480, 415, 845) p95 (4761, 4140, 5980) goodput (1376.3, 1371.2, 1431.4)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [15.462, 15.276, 17.025]
-  load rate [1726, 1776, 1446] zero-seconds [6, 6, 10] longest-gap [3, 3, 4] rate-in-closes [52, 220, 104] close-median [3980.5, 3840.0, 4176] close-max [6369, 6512, 5288]
-  p99 [6576, 6461, 6661] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
+fork10-grace-byznode rai: p50 (379, 378, 382) p95 (598, 564, 616) goodput (1751.3, 1741.7, 1752.4)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [15.067, 19.97, 14.38]
+  load rate [1798, 1800, 1799] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1723, 1702, 1736] close-median [3028, 3840.0, 4147] close-max [4199, 5982, 5093]
+  p99 [729, 972, 840] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
+  fast share of finalized, any node: 0.40-0.67; overlap eligible: 12393-16272
+fork10-grace-byznode pause: p50 (860, 429, 6912) p95 (7022, 4336, 14462) goodput (1297.5, 928.4, 1391.1)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [15.766, 23.068, 16.434]
+  load rate [1774, 939, 1711] zero-seconds [6, 15, 8] longest-gap [3, 7, 5] rate-in-closes [887, 476, 227] close-median [3806.5, 6408, 3895.0] close-max [7262, 13939, 7726]
+  p99 [4859, 15016, 8103] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
 fork10-grace-byznode develop: p50 (533, 533, 540) p95 (1044, 996, 1047) goodput (740.4, 402.1, 923.7)
   status ['failed', 'failed', 'failed'] open [1303, 20, 13] cemented-values [6, 2, 3] held-values [1, 1, 1] resolved-after [None, None, None]
   load rate [1775, 1774, 1683] zero-seconds [0, 0, 2] longest-gap [0, 0, 2] rate-in-closes [None, None, None] close-median [None, None, None] close-max [None, None, None]
   p99 [63557, 23108, 14654] node ['478d1750'] from ['gcp-matrix2-45k-2026-11-05', 'gcp-matrix2-45k-2026-11-05', 'gcp-matrix2-45k-2026-11-05']
-nofork-reconf rai: p50 (378, 375, 382) p95 (530, 521, 539) goodput (1954.1, 1945.4, 1954.1)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [5.464, 5.32, 5.546]
-  load rate [2000, 1996, 2011] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1955, 1911, 1995] close-median [2261, 2387, 2189] close-max [2350, 2799, 2681]
-  p99 [603, 601, 576] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
-  fast share of finalized, any node: 0.40-0.74; overlap eligible: 11047-11761
-nofork-reconf pause: p50 (395, 385, 402) p95 (3170, 3155, 3448) goodput (1803.7, 1760.8, 1810.9)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [7.807, 6.534, 6.672]
-  load rate [2000, 1994, 1992] zero-seconds [3, 4, 5] longest-gap [2, 2, 3] rate-in-closes [62, 33, 18] close-median [2557, 2740, 2674] close-max [3342, 2920, 3248]
-  p99 [3558, 3638, 3872] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
+nofork-reconf rai: p50 (373, 372, 381) p95 (532, 513, 537) goodput (1945.5, 1945.5, 1954.0)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [5.011, 5.425, 5.084]
+  load rate [1995, 2006, 1999] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1976, 1932, 1961] close-median [2217, 2139, 2053] close-max [2811, 2634, 2992]
+  p99 [584, 589, 605] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
+  fast share of finalized, any node: 0.46-0.75; overlap eligible: 10496-12001
+nofork-reconf pause: p50 (398, 385, 398) p95 (3263, 3010, 3443) goodput (1781.9, 1761.1, 1789.2)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [6.909, 7.31, 6.865]
+  load rate [2006, 1997, 1997] zero-seconds [4, 4, 3] longest-gap [2, 2, 2] rate-in-closes [132, 142, 389] close-median [2620, 2712, 2651] close-max [3581, 3296, 2838]
+  p99 [4329, 3604, 3273] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
 nofork-reconf develop: p50 (530, 514, 532) p95 (680, 607, 687) goodput (1928.7, 1928.5, 1937.1)
   status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [3.061, 2.649, 2.66]
   load rate [2040, 2028, 2036] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [None, None, None] close-median [None, None, None] close-max [None, None, None]
   p99 [1726, 1625, 1495] node ['478d1750'] from ['gcp-matrix4-45k-2026-11-06', 'gcp-matrix3-45k-2026-11-06', 'gcp-matrix3-45k-2026-11-06']
-fork5-grace-reconf rai: p50 (371, 368, 371) p95 (542, 537, 545) goodput (1849.7, 1848.6, 1858.5)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [16.636, 16.649, 16.258]
-  load rate [1897, 1887, 1897] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1857, 1874, 1799] close-median [1940.5, 1802.5, 1831.0] close-max [3364, 2587, 2747]
-  p99 [692, 722, 780] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
-  fast share of finalized, any node: 0.45-0.75; overlap eligible: 10380-10898
-fork5-grace-reconf pause: p50 (394, 387, 421) p95 (3343, 3107, 3493) goodput (1711.6, 1692.2, 1734.2)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [13.572, 17.859, 13.147]
-  load rate [1895, 1895, 1893] zero-seconds [3, 3, 3] longest-gap [2, 2, 2] rate-in-closes [39, 40, 66] close-median [1935.0, 2079.5, 2086.0] close-max [2803, 3165, 3193]
-  p99 [3811, 4333, 4074] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
+fork5-grace-reconf rai: p50 (373, 367, 376) p95 (529, 519, 539) goodput (1857.1, 1848.5, 1858.3)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [16.48, 16.742, 16.396]
+  load rate [1889, 1889, 1899] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1935, 1824, 1827] close-median [1838.0, 1786.5, 1771.5] close-max [2669, 2663, 2609]
+  p99 [680, 661, 724] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
+  fast share of finalized, any node: 0.50-0.76; overlap eligible: 10277-10537
+fork5-grace-reconf pause: p50 (388, 388, 393) p95 (3214, 3094, 3312) goodput (1693.3, 1678.8, 1706.1)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [13.956, 18.139, 17.869]
+  load rate [1896, 1894, 1900] zero-seconds [4, 4, 3] longest-gap [2, 2, 2] rate-in-closes [126, 106, 132] close-median [2060.0, 2069.0, 1933.5] close-max [2978, 3612, 2860]
+  p99 [3927, 3910, 3388] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
 fork5-grace-reconf develop: p50 (535, 534, 536) p95 (929, 757, 999) goodput (1756.4, 1217.7, 1775.9)
   status ['settled', 'settled', 'settled'] open [1001, 8, 488] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [None, None, None]
   load rate [1931, 1927, 1932] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [None, None, None] close-median [None, None, None] close-max [None, None, None]
   p99 [2347, 3564, 2363] node ['478d1750'] from ['gcp-matrix3-45k-2026-11-06', 'gcp-matrix3-45k-2026-11-06', 'gcp-matrix3-45k-2026-11-06']
-fork10-grace-reconf rai: p50 (373, 368, 376) p95 (553, 530, 557) goodput (1754.5, 1748.0, 1757.0)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [16.07, 17.198, 17.253]
-  load rate [1792, 1791, 1789] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1682, 1730, 1776] close-median [1868.5, 1947.0, 1892.5] close-max [2943, 2770, 2436]
-  p99 [818, 749, 729] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
-  fast share of finalized, any node: 0.41-0.76; overlap eligible: 9610-10565
-fork10-grace-reconf pause: p50 (396, 394, 400) p95 (3276, 3029, 4041) goodput (1608.0, 1569.4, 1624.4)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [13.512, 18.566, 17.628]
-  load rate [1795, 1796, 1795] zero-seconds [5, 3, 3] longest-gap [3, 2, 2] rate-in-closes [22, 23, 53] close-median [1930.5, 1962.5, 1877.5] close-max [3626, 3021, 3065]
-  p99 [4910, 3996, 3611] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
+fork10-grace-reconf rai: p50 (379, 369, 380) p95 (618, 573, 657) goodput (1761.7, 1756.8, 1764.9)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [17.094, 15.56, 15.658]
+  load rate [1798, 1789, 1795] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1626, 1693, 1660] close-median [1895.0, 1827.5, 1998.0] close-max [3533, 2609, 2689]
+  p99 [1014, 811, 860] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
+  fast share of finalized, any node: 0.49-0.76; overlap eligible: 10364-11820
+fork10-grace-reconf pause: p50 (413, 403, 418) p95 (3387, 3372, 3612) goodput (1586.7, 1571.6, 1591.1)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [13.637, 13.13, 13.257]
+  load rate [1805, 1789, 1793] zero-seconds [4, 4, 3] longest-gap [2, 2, 2] rate-in-closes [134, 160, 150] close-median [1944.5, 1915.5, 2025.5] close-max [4145, 3546, 3436]
+  p99 [3695, 4157, 4456] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
 fork10-grace-reconf develop: p50 (530, 530, 531) p95 (2185, 1883, 2631) goodput (704.2, 479.7, 1004.6)
   status ['failed', 'settled', 'failed'] open [17, 2683, 1] cemented-values [4, 1, 2] held-values [1, 1, 1] resolved-after [None, None, None]
   load rate [1797, 1814, 1523] zero-seconds [0, 0, 2] longest-gap [0, 0, 2] rate-in-closes [None, None, None] close-median [None, None, None] close-max [None, None, None]
   p99 [50604, 11124, 28243] node ['478d1750'] from ['gcp-matrix3-45k-2026-11-06', 'gcp-matrix3-45k-2026-11-06', 'gcp-matrix3-45k-2026-11-06']
-nofork-reconf-byznode rai: p50 (380, 378, 384) p95 (523, 522, 528) goodput (1954.1, 1954.0, 1954.1)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [5.261, 4.921, 4.811]
-  load rate [2014, 1994, 1994] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1941, 1940, 1953] close-median [2278, 3625, 2861] close-max [2788, 5027, 4959]
-  p99 [592, 600, 572] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
-  fast share of finalized, any node: 0.41-0.73; overlap eligible: 11302-14169
-nofork-reconf-byznode pause: p50 (407, 397, 949) p95 (3401, 2998, 6999) goodput (1782.0, 1536.3, 1796.2)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [11.184, 6.933, 6.816]
-  load rate [1852, 2056, 2057] zero-seconds [7, 3, 2] longest-gap [6, 2, 1] rate-in-closes [49, 46, 451] close-median [2647, 3143, 2880] close-max [6927, 3994, 3877]
-  p99 [7415, 3782, 3253] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
+nofork-reconf-byznode rai: p50 (376, 374, 380) p95 (526, 525, 531) goodput (1945.6, 1945.4, 1954.0)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [4.989, 4.695, 4.811]
+  load rate [1995, 1991, 1997] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1957, 1982, 1926] close-median [2858, 2999, 2950] close-max [3684, 4672, 4525]
+  p99 [593, 611, 613] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
+  fast share of finalized, any node: 0.44-0.70; overlap eligible: 12584-16979
+nofork-reconf-byznode pause: p50 (431, 412, 550) p95 (3565, 3319, 4449) goodput (1768.0, 1733.4, 1774.9)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [6.902, 7.269, 8.098]
+  load rate [2045, 1997, 2054] zero-seconds [5, 4, 4] longest-gap [2, 2, 2] rate-in-closes [122, 1230, 414] close-median [3692, 3194, 3609] close-max [3910, 3819, 3847]
+  p99 [5697, 3996, 4000] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
 nofork-reconf-byznode develop: p50 (537, 523, 538) p95 (649, 625, 669) goodput (1936.6, 1920.3, 1936.7)
   status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [3.209, 2.788, 3.378]
   load rate [2031, 2032, 2040] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [None, None, None] close-median [None, None, None] close-max [None, None, None]
   p99 [1509, 1576, 1607] node ['478d1750'] from ['gcp-matrix3-45k-2026-11-06', 'gcp-matrix3-45k-2026-11-06', 'gcp-matrix4-45k-2026-11-06']
-fork5-grace-reconf-byznode rai: p50 (380, 375, 391) p95 (555, 553, 602) goodput (1858.7, 1838.7, 1858.8)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [16.225, 17.416, 15.746]
-  load rate [1899, 1887, 1884] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1919, 1949, 1987] close-median [3709.0, 3905.5, 2761.0] close-max [5426, 4672, 4428]
-  p99 [825, 651, 874] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
-  fast share of finalized, any node: 0.35-0.71; overlap eligible: 11782-19672
-fork5-grace-reconf-byznode pause: p50 (443, 416, 505) p95 (4222, 3931, 4469) goodput (1603.3, 1598.8, 1648.2)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [14.5, 18.555, 13.92]
-  load rate [1956, 1899, 1897] zero-seconds [6, 5, 5] longest-gap [4, 3, 3] rate-in-closes [1247, 25, 35] close-median [3439.0, 3268, 3592.5] close-max [4703, 4558, 4451]
-  p99 [4695, 4428, 4909] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
+fork5-grace-reconf-byznode rai: p50 (377, 371, 383) p95 (541, 536, 547) goodput (1845.9, 1845.2, 1857.3)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [16.809, 17.063, 15.825]
+  load rate [1898, 1883, 1898] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1957, 1798, 1859] close-median [3439.5, 2694.0, 2916.0] close-max [5479, 4099, 5467]
+  p99 [758, 765, 597] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
+  fast share of finalized, any node: 0.40-0.71; overlap eligible: 11231-15760
+fork5-grace-reconf-byznode pause: p50 (658, 633, 810) p95 (5354, 5111, 5417) goodput (1526.2, 1483.8, 1552.8)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [15.319, 15.873, 15.986]
+  load rate [1724, 1937, 1956] zero-seconds [8, 7, 5] longest-gap [4, 4, 3] rate-in-closes [118, 73, 265] close-median [4111.5, 4001.5, 3936.5] close-max [5282, 5627, 6368]
+  p99 [5894, 5846, 6617] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
 fork5-grace-reconf-byznode develop: p50 (536, 526, 539) p95 (803, 783, 1080) goodput (1755.2, 1520.9, 1778.0)
   status ['failed', 'failed', 'failed'] open [1232, 146, 22] cemented-values [2, 6, 3] held-values [1, 1, 1] resolved-after [None, None, None]
   load rate [1933, 1933, 1935] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [None, None, None] close-median [None, None, None] close-max [None, None, None]
   p99 [2128, 1908, 3011] node ['478d1750'] from ['gcp-matrix3-45k-2026-11-06', 'gcp-matrix3-45k-2026-11-06', 'gcp-matrix4-45k-2026-11-06']
-fork10-grace-reconf-byznode rai: p50 (382, 380, 383) p95 (653, 596, 768) goodput (1751.1, 1747.2, 1762.2)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [16.411, 16.401, 16.619]
-  load rate [1779, 1784, 1793] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1730, 1722, 1816] close-median [3674.0, 3989.0, 3716.0] close-max [7049, 7096, 5251]
-  p99 [1048, 936, 855] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
-  fast share of finalized, any node: 0.33-0.63; overlap eligible: 14642-18167
-fork10-grace-reconf-byznode pause: p50 (900, 775, 1040) p95 (5939, 5723, 7034) goodput (1407.4, 1394.2, 1472.0)
-  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [14.592, 15.161, 15.114]
-  load rate [1556, 1555, 1705] zero-seconds [9, 7, 8] longest-gap [4, 4, 5] rate-in-closes [129, 311, 28] close-median [3866, 4013.5, 4028.0] close-max [6150, 6569, 5556]
-  p99 [6724, 8706, 6448] node ['ae672a37'] from ['gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30', 'gcp-matrix5-45k-2026-11-30']
+fork10-grace-reconf-byznode rai: p50 (377, 372, 441) p95 (715, 633, 719) goodput (1749.7, 1742.6, 1756.2)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [21.778, 17.024, 15.914]
+  load rate [1816, 1794, 1792] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [1621, 1772, 1599] close-median [4267.0, 2967.5, 2980.0] close-max [7356, 6252, 5598]
+  p99 [1130, 944, 913] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
+  fast share of finalized, any node: 0.43-0.70; overlap eligible: 11760-18372
+fork10-grace-reconf-byznode pause: p50 (853, 824, 1627) p95 (7176, 6516, 8800) goodput (1356.2, 1251.7, 1420.9)
+  status ['settled', 'settled', 'settled'] open [0, 0, 0] cemented-values [1, 1, 1] held-values [1, 1, 1] resolved-after [21.229, 23.713, 15.365]
+  load rate [1605, 1439, 1625] zero-seconds [6, 12, 8] longest-gap [4, 5, 5] rate-in-closes [475, 224, 343] close-median [3886, 5323.0, 3624.0] close-max [6951, 10208, 5767]
+  p99 [8413, 9526, 7767] node ['899d8697'] from ['gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02', 'gcp-matrix5-fix-45k-2026-12-02']
 fork10-grace-reconf-byznode develop: p50 (536, 534, 537) p95 (2027, 1916, 2431) goodput (784.6, 410.2, 1081.2)
   status ['failed', 'failed', 'failed'] open [20, 429, 28] cemented-values [3, 6, 4] held-values [1, 1, 1] resolved-after [None, None, None]
   load rate [1792, 1786, 1801] zero-seconds [0, 0, 0] longest-gap [0, 0, 0] rate-in-closes [None, None, None] close-median [None, None, None] close-max [None, None, None]
   p99 [17748, 56548, 11827] node ['478d1750'] from ['gcp-matrix3-45k-2026-11-06', 'gcp-matrix4-45k-2026-11-06', 'gcp-matrix3-45k-2026-11-06']
-round trips 8.2-316.9 ms, request floor 317-317 ms
-handoff at 13.9 s
+round trips 7.9-316.3 ms, request floor 317-317 ms
+handoff at 14.0 s
