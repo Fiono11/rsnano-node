@@ -13,7 +13,7 @@ If an epoch-$e$ final certificate for $B$ can be formed from released votes, eve
 \setcounter{lemma}{7}
 \begin{lemma}[Same verdict before and after installation]
 \label{lem:verdict}
-A validator that finalizes $B$ under the overlap rule before installing $S_e$ accepts $B$ if and only if it would accept $B$ by re-checking after installing $S_e$; and a later checkpoint verifies a report that claims $B$ final.
+Let a validator hold the evidence of~\ref{r:overlap} for $B$ before $S_e$ is decided. No eligible $S_e$ finalizes or notarization-locks a rival of $B$, and the evidence releases any recovery lock $S_e$ holds on one; so the verdict on $B$ is the same before and after installing $S_e$, and a later checkpoint verifies a report claiming $B$ final.
 \end{lemma}
 \emph{Why.} The overlap rule asks for exactly the evidence that re-checking consults: the epoch-$e$ witness rules out a final or notarized rival in $S_e$ and releases any origin-$e$ lock on one, and matching-origin witnesses release any older lock.
 
