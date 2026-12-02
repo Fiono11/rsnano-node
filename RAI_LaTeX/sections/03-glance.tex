@@ -21,7 +21,7 @@ Figure~\ref{fig:pipeline} shows one epoch transition. Three committees are invol
 RAI's rules keep three invariants. \emph{I1 (closure):} every block an epoch may still finalize is held by the checkpoint that closes it, and no block finalized during the overlap contradicts that checkpoint. \emph{I2 (exposure):} every vote that can count toward a certificate reaches the next close, in a frozen report or as evidence its signer holds and reports. \emph{I3 (decision):} once a checkpoint keeps a block at a position, correct validators vote only for that block there. I1 is safety across the boundary (Theorem~\ref{thm:closure}, Lemma~\ref{lem:verdict}); I2 is what lets any $N-f$ reports check I1 (Lemmas~4 and~5); I3 is termination (Theorem~\ref{thm:live}). Table~\ref{tab:rules} lists each rule with the invariant it serves and what model checking finds without it; Table~\ref{tab:terms} defines the terms.
 
 \begin{table}[t]
-\caption{Each rule, the invariant it serves, and the TLA\textsuperscript{+} counterexample without it (length in steps). With its full rule set, every exhaustive run of a model passes (0.28 to 121\,M distinct states; $N=4$ for Prefix, Recovery, and Resolve); no model has every rule (Section~\ref{sec:mc}).}
+\caption{Each rule, the invariant it serves, and the TLA\textsuperscript{+} counterexample without it (length in steps). With its full rule set, every exhaustive run of a model passes (0.28 to 121\,M distinct states; $N=4$ for Prefix, Recovery, and Resolve); no model has every rule (Section~\ref{sec:mc}); durability rows in~\cite{extended}.}
 \label{tab:rules}
 \centering
 \footnotesize
@@ -40,11 +40,9 @@ R4 keep only held blocks valid on their parent & I3 & fork open after three good
 R5 extend a recovery-locked block once re-notarized & I1 & conflicting finality (16) \\
 R6 the gate (R10 alone also suffices) & I1 & verdict changes at install (13) \\
 R7 check the whole unresolved prefix & I1 & conflicting finality (12--14) \\
-R8 late supports count as evidence & I2 & next close cannot verify a correct report (14) \\
-R8 late supports never notarize & I2 & a correct report becomes unusable (9) \\
+R8 late supports are evidence only & I2 & a correct report unverifiable (14) or unusable (9) \\
 R9 early votes off the fast path & I2 & Thm.~1 fails (22, 23), even with every other rule (sim.) \\
 R10 newcomers vote after installing & I3 & fork split again every epoch (sim., earlier fallback) \\
-Durable notarization & I2 & both sides final (13, 19) \\
 \bottomrule
 \end{tabularx}
 \end{table}
