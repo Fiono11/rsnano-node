@@ -19,6 +19,7 @@ records=(
   gcp-matrix3-45k-2026-11-06
   gcp-matrix4-45k-2026-11-06
   gcp-matrix5-45k-2026-11-30
+  gcp-matrix5-fix-45k-2026-12-02
   gcp-matrix-n12-45k-2026-11-16
   gcp-matrix-n12-fix-45k-2026-12-01
   gcp-n12-byz-ab-2026-12-01
