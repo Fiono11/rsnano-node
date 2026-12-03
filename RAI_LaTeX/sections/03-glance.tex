@@ -9,7 +9,9 @@ Figure~\ref{fig:pipeline} shows one epoch transition. Three committees are invol
 \draw[dotted] (2.45,2.6) -- (2.45,-0.7) node[below] {\footnotesize $S_e$ decided};
 \draw[|-|,thick,cRai] (0,3) -- (1.5,3) node[midway,above,fill=white,inner sep=1pt] {epoch $e$ voting, $K_e$ (R1, R2)};
 \draw[|-|,thick,cRai] (1.5,2) -- (3.1,2) node[midway,above,fill=white,inner sep=1pt] {epoch $e+1$ voting, $K_{e+1}$ (R1, R2, R5)};
-\draw[->,dashed,cPause,thick] (1.5,1) -- (2.45,1) node[midway,below,fill=white,inner sep=1pt] {\footnotesize close $e$: reports (R3) $\to$ agree on $S_e$ (R4)};
+\draw[dashed,cPause,thick] (1.5,1) -- (2.38,1);
+\draw[-Stealth,cPause,thick] (2.36,1) -- (2.45,1);
+\node[below,cPause,fill=white,inner sep=1pt] at (1.975,0.88) {\footnotesize close $e$: reports (R3) $\to$ agree on $S_e$ (R4)};
 \draw[->,thick,cFinal] (2.45,0) -- (3.1,0) node[midway,below] {\footnotesize install $S_e$ (R5)};
 \node[font=\footnotesize,align=center,fill=white,inner sep=1pt] at (1.975,1.55) {overlap: R6--R10 (\S\ref{sec:pipeline})};
 \end{tikzpicture}
