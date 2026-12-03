@@ -1,0 +1,42 @@
+TLC2 Version 2.20 of Day Month 20?? (rev: 2cf8424)
+Running Random Simulation with seed -8069194610963932103 with 4 workers on 8 cores with 5461MB heap and 64MB offheap memory [pid: 61553] (Mac OS X 27.2.1 aarch64, Eclipse Adoptium 17.0.7 x86_64).
+Parsing file /Users/ruimorais/rsnano-node/.claude/worktrees/rai-n12-byzfix/RAI_LaTeX/tla/RaiResolve.tla
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-15679790638879813829/Integers.tla (jar:file:/Users/ruimorais/.claude/jobs/877fa703/tmp/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-15679790638879813829/FiniteSets.tla (jar:file:/Users/ruimorais/.claude/jobs/877fa703/tmp/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-15679790638879813829/TLC.tla (jar:file:/Users/ruimorais/.claude/jobs/877fa703/tmp/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-15679790638879813829/_TLCTrace.tla (jar:file:/Users/ruimorais/.claude/jobs/877fa703/tmp/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-15679790638879813829/Naturals.tla (jar:file:/Users/ruimorais/.claude/jobs/877fa703/tmp/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-15679790638879813829/Sequences.tla (jar:file:/Users/ruimorais/.claude/jobs/877fa703/tmp/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /private/var/folders/1y/px089b2s6f9d893xp1p4c7wh0000gn/T/tlc-15679790638879813829/TLCExt.tla (jar:file:/Users/ruimorais/.claude/jobs/877fa703/tmp/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module RaiResolve
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module RaiResolve
+Starting... (2026-12-03 09:03:02)
+Computed 1 initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-03 09:03:02.
+Progress: 14816397 states checked, 91484 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 28868455 states checked, 178245 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 42159533 states checked, 260304 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 54561810 states checked, 336883 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 67259908 states checked, 415287 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 80011931 states checked, 494025 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 92361124 states checked, 570270 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 104813696 states checked, 647159 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 117499780 states checked, 725496 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 130405439 states checked, 805188 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 143213002 states checked, 884264 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 155759985 states checked, 961737 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 168324269 states checked, 1039318 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 180673269 states checked, 1115564 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 193003869 states checked, 1191708 traces generated (trace length: mean=127, var(x)=529, sd=23)
+Progress: 205415296 states checked, 1268348 traces generated (trace length: mean=127, var(x)=529, sd=23)
+
+Stopped by hand after the progress line above: no violation of ThreeGood or TwoGoodKept (4 workers, -simulate num=1000000 -depth 150).

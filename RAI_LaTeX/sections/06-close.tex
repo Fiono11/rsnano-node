@@ -15,7 +15,7 @@ An epoch closes in three steps: every outgoing validator freezes a report, the o
 \node[below=3mm of m.south,anchor=north,align=left,text width=0.96\columnwidth,font=\footnotesize] (res) {%
 \textbf{checkpoint $S_e$}: $A_6$ final (inherited); $A$ \emph{locked, notarized}
 ($V_1$ to $V_4$ show it notarized; $A'$, which only $V_6$ voted, conflicts with $A$ and is dropped);\\
-$B$ \emph{locked for recovery, origin $e$} (three reporter first votes, no rival with three); $B'$ dropped.\\
+$B$ \emph{locked for recovery, origin $e$} (three settled reporter first votes, no rival with three); $B'$ dropped.\\
 Promotion: $A$ is the only block kept at position 7 and has an epoch-$e$ notarization $\Rightarrow$ $A$ final in $S_e$.};
 \end{tikzpicture}
 \caption{Five of six reports close epoch $e$ for Alice's account. F = final, N = notarized, voted = first-voted but not notarized (the report's second set). $A$, $A'$ are children of $A_6$ at position 7; $B$, $B'$ children of $A$ at position 8.}
