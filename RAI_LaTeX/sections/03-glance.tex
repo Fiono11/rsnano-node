@@ -38,7 +38,7 @@ R4, R7 release a lock only by its origin & I1 & conflicting finality (21) \\
 R4, R5, R10 keep a side, vote only it, no early votes there & I1, I3 & fork open after three good epochs (sim.) \\
 R4 keep only held blocks valid on their parent & I3 & fork open after three good epochs (31) \\
 R5 extend a recovery-locked block once re-notarized & I1 & conflicting finality (16) \\
-R6 the gate (R10 alone also suffices) & I1 & verdict changes at install (13) \\
+R6 the gate (R10's contested half also suffices) & I1 & verdict changes at install (13) \\
 R7 check the whole unresolved prefix & I1 & conflicting finality (12--14) \\
 R8 late supports are evidence only & I2 & a correct report unverifiable (14) or unusable (9) \\
 R9 early votes off the fast path & I2 & Thm.~1 fails (22, 23), even with every other rule (sim.) \\

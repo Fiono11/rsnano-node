@@ -283,3 +283,15 @@ Weak reject (continue to revision), read on the PDF before the six-validator rer
 - Close size (record `rai-close-size-onehost-2026-12-01`): main text Epoch length paragraph says a close grows by about 0.12 ms per block on one host; extended version paragraph "Epoch size and ledger size" in the close-cost appendix (epoch size, ledger growth on the paper build, the later build `rai_state_share` with persistent maps + LtHash: per-step state work 17-90 ms from 50k to 3.2M entries, closes within 2% on 3 seeds).
 - Twelve-validator reruns not run: their records show 2,630 GB of outbound traffic (~EUR 200 at GCP egress prices) against EUR 52 of credit.
 - Layout: body ends on page 11 (the first version of the main-text sentence pushed two lines onto page 12).
+
+## Review of the Dec 2 22:10 snapshot: text fixes (Dec 3 2026)
+
+Review: ~/Desktop/RAI-DSN2027/review-2026-12-02-2210.md (weak accept). Text-only fixes, no new runs or models:
+- Theorem 3 adds the extended theorem's hypothesis "and a valid block" (a forked position with a final parent and a valid block); the good-epoch definition says "receives in time" (Table II already glossed "vote in time").
+- Section VI: the manifest lists "the blocks and evidence" (as in the extended version: content-addressed blocks), which answers the reviewer's "usable is local" question; keepable adds "of exact amount"; fallback (c) reads "if (b) keeps nothing" (the formal recipe's wording).
+- Table I: "R6 the gate (R10's contested half also suffices)": Overlap_noGate passes because CROSS is on, Overlap_noGateCross fails in 13 steps; the newcomer rule plays no part.
+- Section IX: "13 M and 36 M".
+- Cuts to stay on 11 pages: the one-line "The thresholds make this safe (Theorem 1)." after the recipe, the parenthetical justification of the prototype's two-children check (now just the citation), and a shorter departures sentence in Section X ("so a report must carry the witnesses ...").
+- Extended version: handover table caption says ratios are of the unrounded medians (1,988/150 printed gives 13.25, the paper says 13.2); Theorem 4's proof retains the predecessor's block if still *keepable* and picks the *keepable* block with most settled votes (it said eligible), and says why a correct vote always names a keepable block.
+- Not changed: the introduction's "within two epochs (any fork within three)" is consistent with Theorem 4(b) (S_{e-1} keeps a side -> final by e+1); Figure 6's pause curve in the Byzantine panel is correct (first check at 10.8 s with 15 open, 0 at 15.8 s).
+- Layout: main.pdf 12 pages, body ends on page 11 with a little room before Section XII; supplement 32 pages.
