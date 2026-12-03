@@ -47,12 +47,12 @@
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=1 by 2,vertical sep=3mm,xticklabels at=edge bottom},
   width=\columnwidth,scenarioticks]
-\nextgroupplot[ymode=log,latencyaxis,height=4.2cm,legend style={font=\scriptsize,draw=none,fill=none,at={(0.02,0.98)},anchor=north west,nodes={text height=1.3ex,text depth=0.3ex}},legend columns=3]
+\nextgroupplot[ymode=log,latencyaxis,height=3.7cm,legend style={font=\scriptsize,draw=none,fill=none,at={(0.02,0.98)},anchor=north west,nodes={text height=1.3ex,text depth=0.3ex}},legend columns=3]
 \latbars{wan/bars-rai}{cRai}{-6pt}{5pt}
 \latbars{wan/bars-pause}{cPause}{0pt}{5pt}
 \latbars[hatch]{wan/bars-develop}{cNano}{6pt}{5pt}
 \legend{RAI,pause,Nano}
-\nextgroupplot[goodputaxis,height=3.3cm]
+\nextgroupplot[goodputaxis,height=2.9cm]
 \gputbars{wan/bars-rai}{cRai}{-6pt}{5pt}
 \gputbars{wan/bars-pause}{cPause}{0pt}{5pt}
 \gputbars[hatch]{wan/bars-develop}{cNano}{6pt}{5pt}
@@ -66,7 +66,7 @@
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=2 by 1,horizontal sep=4mm,yticklabels at=edge left},
-  paperaxis,width=0.58\columnwidth,height=4.0cm,xmode=log,xmin=1,xmax=500,ymin=0,ymax=6000,
+  paperaxis,width=0.58\columnwidth,height=3.5cm,xmode=log,xmin=1,xmax=500,ymin=0,ymax=6000,
   restrict y to domain*=0:6000,xtick={1,10,100},xticklabels={1,10,100},ytick={0,2000,4000,6000},yticklabels={0,2k,4k,6k},xmajorgrids,no markers,
   xlabel={time since the load ended (s)}]
 \nextgroupplot[title={10\% forks, 2{,}000 blocks/s},ylabel={blocks not final},
@@ -81,45 +81,29 @@
 \addplot[color=cNano,line width=0.8pt,densely dotted] table[x=t,y=open] {\matrixdata{wan/forks-fork10-grace-byznode-develop}};
 \end{groupplot}
 \end{tikzpicture}
-\caption{Blocks not yet final on the validator with the most of them, after the load ended: forked positions and the blocks behind them (one run each, sampled from the first check after the load). RAI and pause finalize all of them, identically on every validator; Nano leaves 3 and 1{,}303 open.}
+\caption{Blocks not final on the validator with the most, after the load (one run each, from the first check after it): forked positions and the blocks behind them. RAI and pause finalize all, identically everywhere; Nano leaves 3 and 1{,}303, its fewest and most of three runs.}
 \label{fig:eval-forks}
 \end{figure}
-
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=1 by 2,vertical sep=2mm,xticklabels at=edge bottom},
-  timeaxis,xmax=45,width=\columnwidth,height=2.7cm]
-\nextgroupplot[ylabel={RAI\\ confirmed/s},ylabel style={align=center}]
-\timeline{wan}{fork10-byz-rai}{cRai}
-\nextgroupplot[ylabel={pause\\ confirmed/s},ylabel style={align=center},xlabel={time since the first block was published (s)}]
-\timeline{wan}{fork10-byz-pause}{cPause}
-\end{groupplot}
-\end{tikzpicture}
-\caption{Non-fork blocks confirmed per second at 2{,}000 blocks/s offered, with 10\% forks and one Byzantine validator, across six regions (one run each). Shaded: an epoch is closing, from the first validator leaving it to the last one seeing its checkpoint decided; dashed: the end of the load. Pause stops confirming during each close, then catches up in bursts (cut off at 4{,}000/s); RAI keeps confirming through the closes.}
-\label{fig:eval-timeline}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}
-\begin{groupplot}[group style={group size=1 by 3,vertical sep=10mm},width=\columnwidth]
-\nextgroupplot[timeaxis,xmax=40,height=2.7cm,ylabel={RAI\\ confirmed/s},ylabel style={align=center},
+\begin{groupplot}[group style={group size=1 by 3,vertical sep=8mm},width=\columnwidth]
+\nextgroupplot[timeaxis,xmax=40,height=2.3cm,ylabel={RAI\\ confirmed/s},ylabel style={align=center},
   xlabel={time since the first block was published (s)}]
 \timeline{wan}{reconf-fork10-rai}{cRai}
 \addplot[black,line width=0.8pt] table[x=t,y expr=\thisrow{y}*4000] {\matrixdata{wan/handoff-reconf-fork10-rai}};
-\nextgroupplot[ymode=log,latencyaxis,scenarioticks,xticklabels={},height=3.2cm,
+\nextgroupplot[ymode=log,latencyaxis,scenarioticks,xticklabels={},height=2.8cm,
   legend style={font=\scriptsize,draw=none,fill=none,at={(0.02,0.98)},anchor=north west,nodes={text height=1.3ex,text depth=0.3ex}},legend columns=3]
 \latbars{wan/bars-reconf-rai}{cRai}{-6pt}{5pt}
 \latbars{wan/bars-reconf-pause}{cPause}{0pt}{5pt}
 \latbars[hatch]{wan/bars-reconf-develop}{cNano}{6pt}{5pt}
 \legend{RAI,pause,Nano}
-\nextgroupplot[goodputaxis,scenarioticks,height=3.1cm]
+\nextgroupplot[goodputaxis,scenarioticks,height=2.7cm]
 \gputbars{wan/bars-reconf-rai}{cRai}{-6pt}{5pt}
 \gputbars{wan/bars-reconf-pause}{cPause}{0pt}{5pt}
 \gputbars[hatch]{wan/bars-reconf-develop}{cNano}{6pt}{5pt}
 \end{groupplot}
 \end{tikzpicture}
-\caption{A committee change under load across seven regions at 2{,}000 blocks/s: Montr\'eal hands its weight to Toronto, so the committee of epoch~3 has Toronto in its seat. Top: RAI with 10\% forks, one run; the line marks the first validator entering epoch~3 (14\,s), and the dip at 17--18\,s ends with epoch~2's close (17.5\,s). Below: as in Figure~\ref{fig:eval-matrix}, three runs each, without and with a Byzantine validator that keeps its seat.}
+\caption{A committee change across seven regions at 2{,}000 blocks/s: Toronto takes Montr\'eal's seat in epoch~3. Top: RAI, 10\% forks, one run; the line marks the first validator entering epoch~3 (14\,s); the dip at 17--18\,s ends with epoch~2's close. Below: as in Figure~\ref{fig:eval-matrix}, three runs each, without and with a Byzantine validator that keeps its seat.}
 \label{fig:eval-rotation}
 \end{figure}

@@ -72,6 +72,8 @@ settled, early & a first vote cast after, or before, installing $S_{e-1}$\\
 eligible & block: no final or locked rival; candidate: inputs check\\
 keep pass & the recipe step keeping one keepable side of a fork\\
 promotion & kept alone and notarized in $e$: final with $S_e$\\
+close & reports and agreement on $S_e$ (\ref{r:report}, \ref{r:build})\\
+handover & a close's span, first leaving $e$ to last seeing $S_e$ decided; a \emph{transition} adds installing $S_e$\\
 overlap & from leaving epoch $e$ to installing $S_e$\\
 late support & an epoch-$e$ support signed during the overlap (\ref{r:late})\\
 contested & two blocks seen at the position, or one kept (\ref{r:cross})\\
@@ -98,7 +100,7 @@ The rules, informally, with the thresholds of the six-validator example in paren
 \begin{enumerate}[resume,label=\rulename{R\arabic*},ref=R\arabic*]
 \item\label{r:gate} \emph{Gate.} A block of epoch $e+1$ does not become final before $S_e$ is installed, except under~\ref{r:overlap}.
 \item\label{r:overlap} \emph{Overlap rule.} It may become final early if (i)~it has a certificate in epoch $e+1$; (ii)~it and every unresolved block below it have $q$ (4) first votes in $e+1$ and an exclusion witness in $e$ (\ref{r:late}); and (iii)~a witness of its own origin releases every older recovery lock it bypasses.
-\item\label{r:late} \emph{Late notarization.} A validator that has left epoch $e$ but not yet installed $S_e$ also signs an epoch-$e$ \emph{support} for each block it first-votes in $e+1$, unless it supported a rival at that position in $e$. They count only toward exclusion witnesses.
+\item\label{r:late} \emph{Late supports.} A validator that has left epoch $e$ but not yet installed $S_e$ also signs an epoch-$e$ \emph{support} for each block it first-votes in $e+1$, unless it supported a rival at that position in $e$. They count only toward exclusion witnesses.
 \item\label{r:early} \emph{Early votes.} A first vote cast before its signer installed $S_e$ counts toward notarization and toward~\ref{r:overlap}, never toward the fast path. An early final vote is released only with the witnesses of~\ref{r:overlap} in hand.
 \item\label{r:cross} \emph{Contested positions.} Until $S_e$ is installed, a validator casts no first vote in $e+1$ at a position where it has seen two blocks or a checkpoint keeps one, nor at any position if it was not a member of epoch $e$; so it never switches sides across the boundary.
 \end{enumerate}

@@ -309,3 +309,20 @@ Triage: ~/Desktop/RAI-DSN2027/triage-review-2026-12-03-fable.md. Text-only, no r
 - Cuts: intro model-checking sentence, Sec. IV garbage collection (departure 3 in the extended version), Forks as load, Sec. V tie example, Sec. VI second-report-version sentence (supplement.tex:517), late-supports sentence, conclusion clause. Body ends on page 11, main.pdf 12 pages, supplement 32.
 - Follow-up (user asked): abstract states the condition, "RAI removes the handover barrier while few seats change" (150 words with hyphens split, the limit; "model-check them", "pausing's throughput" paid for it). Related work: ABC (arXiv 1909.10926 v3, "ABC: Proof-of-Stake without Consensus"; no committee, delegated stake moves without a stop, a double spend may stay unresolved forever), CryptoConcurrency (CCS 2023, pp. 1556-1570, consensus only when concurrent transfers from a shared account could overspend), Consensus on Demand (Sliwinski, Vonlanthen, Wattenhofer, SSS 2022, LNCS 13751, pp. 299-313; not the Kuznetsov group as the review said). Checked on arXiv, Crossref, and the ACM DOI. "Asynchronous Proof-of-Stake" (SSS 2021) is a different paper by the ABC authors, not cited. Cuts: Section VI's owner-extension sentence (R5 and Section V say it; Table I keeps the counterexample), the Threats sentence on per-block latency (in the extended version's limitations), and a shorter one-writer sentence. Body ends on page 11; references now reach page 13.
 - Seat changes (user: "only p seats are tested but more can change"): the abstract is back to its reviewed wording (149 words), the introduction no longer says "while at most p seats change at a boundary", and Table V's RAI cell says "continues". Section VII states the exact condition: more seats may change, derivation does not cap them; beyond p a block published after the boundary may wait until S_e is installed, blocks with epoch-e votes still skip the gate, and safety is unaffected. The conclusion keeps "Each change we ran replaced at most p seats". Body ends on page 11.
+- The seven remaining text fixes (user: "apply the 7 text fixes"):
+  1. Table II defines close, handover, and transition.
+  2. R8 is renamed "Late supports" in the main text; the extended version maps the old name (formal-account.tex).
+  3. Section IV has a sentence on the three roles of p.
+  4. The conclusion says departed keys must stay secret and the prototype does not erase per-epoch keys.
+  5. Step 3/4 eligibility drops a block shown notarized against a surviving lock on its rival.
+  6. Small text fixes: the intro says "the safety of" other accounts' payments and that Nano is observed up to the harness limit; the Fig. 6 caption says Nano's curves are its fewest and most of three runs; the first latency result points to equal quorum.
+  7. Step 4 is now Algorithm 1 in the main text. Theorem 1 states the closure invariant and hypothesis (W), with R9 via Lemma 5. The per-cell handover table is Table IV in Section X, replacing the number-dense paragraph.
+- Cuts that pay for the changes:
+  - Fig. 7 (the per-second timeline; Table IV covers all twelve cells).
+  - Table V's Pause row.
+  - The Byzantine-cell latency numbers (Fig. 5 shows them) and pause's committee-change numbers.
+  - A shorter older-builds list, Step 4 prose, and committee-change paragraph.
+  - Section IV's signature-storage sentence and Section II's textbook-remedy sentence (the intro has it).
+  - The two-children parenthetical, and shorter Fig. 6 and Fig. 7 captions.
+  - Figure heights: Fig. 5 3.7/2.9 cm, Fig. 6 3.5 cm, Fig. 7 2.3/2.8/2.7 cm.
+- AI Tool Usage names Algorithm 1 and Table IV. The extended version's main-text references now say Table V and Figure 7. The body ends on page 11 and was checked by rendering pages 5, 9, 10, and 11.

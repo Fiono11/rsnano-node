@@ -27,12 +27,34 @@ When a validator's local clock says epoch $e$ is over and it has installed $S_{e
 
 The second set excludes only blocks tagged notarized or final: a fresh vote for a block tagged inherited must still appear, or a latent fast certificate could vanish from the checkpoint (Section~\ref{sec:mc}).
 
+\begin{algorithm}[t]
+\caption{Step~4 for one account; $U(B)$, $E(B)$: selected reporters' settled, early first votes for $B$.}
+\label{alg:step4}
+\footnotesize
+\begin{algorithmic}[1]
+\For{each position, from the highest down}
+ \If{no block there is notarized or kept by a lock placed above}
+  \State lock the eligible $B$ with $|U(B)|\ge r$, if exactly one has it
+ \EndIf
+\EndFor
+\For{each position where nothing is final or kept, from the lowest up}
+ \State $K\gets$ the keepable blocks there
+ \If{$S_{e-1}$ kept a block $B\in K$ there} \State keep $B$
+ \ElsIf{some $B\in K$ has $|U(B)|\ge1$} \State keep the one with most, ties by smaller hash
+ \ElsIf{$S_{e-1}$ kept nothing there and the reports name two eligible blocks}
+  \State keep the $B\in K$ with most $|E(B)|\ge1$, ties by smaller hash
+ \EndIf
+\EndFor
+\State Each lock or kept block: recovery lock of origin $e$, unresolved ancestors kept.
+\end{algorithmic}
+\end{algorithm}
+
 \para{The recipe (\ref{r:build}).}
-A candidate checkpoint names exactly $N-f$ usable reports from distinct members, in a fixed order, plus a manifest of the blocks and evidence behind their claims. From these inputs every validator computes the same state by the following recipe (Algorithm~1 of~\cite{extended}), which is deterministic and never consults the candidate's own certificate. A block is \emph{eligible} if no final block, no surviving lock, and no lock placed earlier in this recipe conflicts with it; Steps~3 and~4 keep only eligible blocks, each with its unresolved ancestors.
+A candidate checkpoint names exactly $N-f$ usable reports from distinct members, in a fixed order, plus a manifest of the blocks and evidence behind their claims. From these inputs every validator computes the same state by the following recipe (in full in~\cite{extended}), which is deterministic and never consults the candidate's own certificate. A block is \emph{eligible} if no final block, no surviving lock, and no lock placed earlier in this recipe conflicts with it; Steps~3 and~4 keep only eligible blocks, each with its unresolved ancestors, so a block a report shows notarized against a surviving lock on its rival is dropped.
 \begin{enumerate}\item \emph{Keep finality.} Every block a selected report shows final, with its ancestors and the sends its receives need, is final.
 \item \emph{Carry old locks.} Every lock of the previous checkpoint is carried forward, unless a final block excludes its block, or, for a recovery lock of origin $o$, the manifest contains an exclusion witness of epoch $o$ for a conflicting block. A witness for an ancestor's rival releases it soundly by Lemma~2, which~\ref{r:install} keeps. Nothing else releases a lock; in particular a newer epoch number never does.
 \item \emph{Lock notarized blocks.} At each position, if a selected report shows a block notarized, backed by $q$ first votes, keep it under a \emph{notarization lock}. Two conflicting blocks cannot both be notarized (Section~\ref{sec:epoch}), so there is at most one.
-\item \emph{Lock for recovery.} Count only \emph{settled} first votes, cast after installing $S_{e-1}$. From the highest position down, where no block is notarized or kept by a lock placed above, lock the eligible block with $r$ (3) settled votes, if exactly one has them (if two do, neither can be fast-final, Lemma~1), under a \emph{recovery lock} of origin $e$. Then the \emph{keep pass}, from the lowest position up, keeps under such a lock, where nothing is kept, the first \emph{keepable} block (eligible, valid on its parent: a send within the balance; a receive's send final here, unreceived below, of exact amount) by: (a)~being the previous checkpoint's; (b)~most settled votes, ties by hash; (c)~if (b) keeps nothing, the previous checkpoint keeps nothing there, and the reports name two eligible blocks, most early votes. A side kept even below three lets the next epoch converge, so every correct installer must hold and can vote it.
+\item \emph{Lock for recovery} (Algorithm~\ref{alg:step4}). Count only \emph{settled} first votes, cast after installing $S_{e-1}$. The threshold pass locks a block with $r$ (3) settled votes under a \emph{recovery lock} of origin $e$ (if two have them, neither can be fast-final, Lemma~1); the \emph{keep pass} keeps one \emph{keepable} block (eligible, valid on its parent: a send within the balance; a receive's send final here, unreceived below, of exact amount) where nothing is kept and a block has a vote. A side kept even below three lets the next epoch converge, so every correct installer must hold and can vote it.
 \item \emph{Promote.} For each account, starting at its last final block, walk up while the next block is the only one kept at its position and has an epoch-$e$ notarization of first votes; those blocks become final with the checkpoint. Promotion never resolves a fork and never promotes a block kept by a recovery lock alone. A promoted receive's send is final by Step~1: $p+1$ selected correct reporters voted the receive and so report the send final.
 \end{enumerate}
 
